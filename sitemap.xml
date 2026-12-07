@@ -151,39 +151,27 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://stedrok.org/login.html</loc>
-    <lastmod>2026-05-03</lastmod>
+    <loc>https://stedrok.org/intrinsic-value-calculator.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://stedrok.org/register.html</loc>
-    <lastmod>2026-05-03</lastmod>
+    <loc>https://stedrok.org/graham-number-calculator.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://stedrok.org/account.html</loc>
-    <lastmod>2026-05-05</lastmod>
+    <loc>https://stedrok.org/roic-calculator.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://stedrok.org/reset-password.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://stedrok.org/reset.html</loc>
-    <lastmod>2026-05-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://stedrok.org/dashboard.html</loc>
-    <lastmod>2026-05-19</lastmod>
+    <loc>https://stedrok.org/margin-of-safety-calculator.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
 </urlset>

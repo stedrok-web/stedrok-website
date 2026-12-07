@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <meta charset="UTF-8">
+  <title>Graham Number Calculator | Free | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free Graham number calculator. Enter earnings per share and book value per share to get Benjamin Graham&#x27;s defensive-investor price ceiling, with a worked example and limits.">
+  <meta name="author" content="Stedrok Research Team">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://stedrok.org/graham-number-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Graham Number Calculator">
+  <meta property="og:description" content="Free Graham number calculator. Enter earnings per share and book value per share to get Benjamin Graham&#x27;s defensive-investor price ceiling, with a worked example and limits.">
+  <meta property="og:url" content="https://stedrok.org/graham-number-calculator.html">
+  <meta property="og:site_name" content="Stedrok">
+  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/main.css?v=20260409c">
+  <link rel="stylesheet" href="css/tokens.css?v=20260316b">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Graham Number Calculator",
+  "url": "https://stedrok.org/graham-number-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Graham number calculator. Enter earnings per share and book value per share to get Benjamin Graham's defensive-investor price ceiling, with a worked example and limits.",
+  "publisher": {
+    "@id": "https://stedrok.org/#organization"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who created the Graham number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is derived from Benjamin Graham's criteria for the defensive investor in The Intelligent Investor: P/E no higher than 15 and P/B no higher than 1.5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a stock below its Graham number mean it is cheap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means it passes Graham's combined price test. The company may still be cheap for a reason, such as falling earnings, so it is a starting point for research."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for banks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is used for banks more than for most sectors, because their book value is meaningful, but check the quality of the loan book and the capital ratios as well."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stedrok.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://stedrok.org/learn.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Graham Number Calculator",
+      "item": "https://stedrok.org/graham-number-calculator.html"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .page-main { padding: 60px 0; }
+    .section--narrow { max-width: 860px; margin: 0 auto; }
+    .section--narrow h1 { font-size: 40px; margin-bottom: 20px; line-height: 1.2; }
+    .section--narrow h2 { font-size: 26px; margin-top: 40px; margin-bottom: 14px; color: var(--text-primary); }
+    .section--narrow p, .calc-list { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 17px; }
+    .calc-list { margin-left: 22px; }
+    .lead { font-size: 19px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.7; }
+    .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
+    .calc-field input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
+    .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
+    .calc-actions { margin-top: 18px; }
+    .calc-result { margin-top: 20px; }
+    .calc-big { font-size: 22px; color: var(--text-primary) !important; }
+    .calc-error { color: #f87171 !important; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .calc-table th, .calc-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid rgba(var(--border-subtle-rgb),0.5); color: var(--text-secondary); }
+    .calc-table th:first-child, .calc-table td:first-child { text-align: left; }
+    .calc-note { font-size: 14px; border-left: 3px solid var(--accent-green); padding: 12px 16px; background: rgba(var(--bg-elevated-rgb),0.92); }
+    .tool-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 28px; }
+    .tool-links a { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(var(--border-subtle-rgb),0.8); color: var(--text-secondary); text-decoration: none; }
+    .tool-links a[aria-current] { color: var(--accent-green); border-color: var(--accent-green); }
+    .section--narrow a { color: var(--accent-green); }
+    @media (max-width: 768px) { .page-main { padding: 36px 0; } .section--narrow h1 { font-size: 28px; } .section--narrow h2 { font-size: 21px; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="auth-buttons" id="authButtons">
+          <a href="login.html" class="btn-secondary" id="loginBtn">Log In</a>
+          <a href="register.html" class="btn-primary" id="registerBtn">Start Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <article class="section section--narrow">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;"><a href="index.html">Home</a> / <a href="learn.html">Learn</a> / Calculators</nav>
+        <h1>Graham Number Calculator</h1>
+        <p class="author-byline" style="color:var(--text-secondary);font-size:14px;">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-08">8 December 2026</time> &middot; Free, no sign-up</p>
+        <p class="lead">Benjamin Graham's quick test for defensive investors: a stock should cost no more than 15 times earnings and 1.5 times book value. The Graham number turns that into a single price ceiling.</p>
+        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+        <form class="calc-card" data-calc="graham" data-output="calc-out" novalidate>
+          <div class="calc-grid"><label class="calc-field"><span>Earnings per share (last 12 months)</span><input name="eps" type="number" inputmode="decimal" step="any" value="4.00" required></label><label class="calc-field"><span>Book value per share</span><input name="bvps" type="number" inputmode="decimal" step="any" value="30.00" required><small>Shareholders' equity divided by shares outstanding.</small></label><label class="calc-field"><span>Current share price (optional)</span><input name="price" type="number" inputmode="decimal" step="any" value="45.00"></label></div>
+          <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
+          <div id="calc-out" class="calc-result" aria-live="polite"></div>
+        </form>
+        <p class="calc-note"><strong>Note:</strong> These calculators are general educational tools. They are not personal financial advice or a recommendation to buy or sell any security. The result is only as good as the numbers you enter, and every input is an estimate. Do your own research and consider a licensed adviser before investing. Everything is calculated in your browser; nothing you type is sent anywhere.</p>
+
+<h2>The formula</h2>
+<p>Graham number = &radic;(22.5 &times; earnings per share &times; book value per share).</p>
+<p>The 22.5 comes from Graham's two limits multiplied together: a price-to-earnings ratio of no more than 15 and a price-to-book ratio of no more than 1.5 (15 &times; 1.5 = 22.5). A price below the Graham number satisfies the combined test.</p>
+<h2>Worked example</h2>
+<p>A company earns $4.00 per share and has $30.00 of book value per share. 22.5 &times; 4 &times; 30 = 2,700, and the square root of 2,700 is about <strong>$51.96</strong>. At a $45 share price the stock trades about 13% below its Graham number.</p>
+<h2>Limits of the Graham number</h2>
+<ul class="calc-list">
+  <li><strong>Losses or negative equity:</strong> the formula breaks down, so the calculator will not give a number.</li>
+  <li><strong>Asset-light businesses:</strong> software, brands and services carry little book value, so excellent companies almost never pass. That says more about accounting than about value.</li>
+  <li><strong>No growth or quality:</strong> it ignores how fast earnings grow and how durable they are. Treat it as a first filter, not a valuation.</li>
+</ul>
+<p>For a fuller estimate, use the <a href="intrinsic-value-calculator.html">intrinsic value (DCF) calculator</a>, and check business quality with the <a href="roic-calculator.html">ROIC calculator</a>.</p>
+
+        <h2>Frequently asked questions</h2>
+        <h3>Who created the Graham number?</h3><p>It is derived from Benjamin Graham&#x27;s criteria for the defensive investor in The Intelligent Investor: P/E no higher than 15 and P/B no higher than 1.5.</p><h3>Does a stock below its Graham number mean it is cheap?</h3><p>It means it passes Graham&#x27;s combined price test. The company may still be cheap for a reason, such as falling earnings, so it is a starting point for research.</p><h3>Can I use it for banks?</h3><p>It is used for banks more than for most sectors, because their book value is meaningful, but check the quality of the loan book and the capital ratios as well.</p>
+        <h2>More free tools</h2>
+        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-left">
+          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+          <p>&copy; 2026 Stedrok. All rights reserved.</p>
+          <p class="footer-tagline">
+            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
+          </p>
+        </div>
+        <nav class="footer-links">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="methodology.html">Methodology</a>
+          <a href="faq.html">FAQ</a>
+          <a href="learn.html">Learn</a>
+          <a href="features.html">Features</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="site-map.html">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/calculators.js?v=20261208"></script>
+</body>
+</html>

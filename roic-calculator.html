@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <meta charset="UTF-8">
+  <title>ROIC Calculator: Return on Invested Capital | Free | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free ROIC calculator. Work out return on invested capital from EBIT, tax rate, debt, equity and cash, and learn what a good ROIC is and why it matters for long-term returns.">
+  <meta name="author" content="Stedrok Research Team">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://stedrok.org/roic-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROIC Calculator (Return on Invested Capital)">
+  <meta property="og:description" content="Free ROIC calculator. Work out return on invested capital from EBIT, tax rate, debt, equity and cash, and learn what a good ROIC is and why it matters for long-term returns.">
+  <meta property="og:url" content="https://stedrok.org/roic-calculator.html">
+  <meta property="og:site_name" content="Stedrok">
+  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/main.css?v=20260409c">
+  <link rel="stylesheet" href="css/tokens.css?v=20260316b">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ROIC Calculator (Return on Invested Capital)",
+  "url": "https://stedrok.org/roic-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free ROIC calculator. Work out return on invested capital from EBIT, tax rate, debt, equity and cash, and learn what a good ROIC is and why it matters for long-term returns.",
+  "publisher": {
+    "@id": "https://stedrok.org/#organization"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between ROIC and ROE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROE divides net profit by equity only, so debt can push it up. ROIC uses operating profit and both debt and equity, so it compares companies with different amounts of debt more fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why subtract cash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash on the balance sheet is not being used to run the business. Leaving it in would understate the return on the capital that is actually working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ROIC be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when operating profit is negative. If invested capital is zero or negative, the ratio has no meaning and the calculator will say so."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stedrok.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://stedrok.org/learn.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ROIC Calculator (Return on Invested Capital)",
+      "item": "https://stedrok.org/roic-calculator.html"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .page-main { padding: 60px 0; }
+    .section--narrow { max-width: 860px; margin: 0 auto; }
+    .section--narrow h1 { font-size: 40px; margin-bottom: 20px; line-height: 1.2; }
+    .section--narrow h2 { font-size: 26px; margin-top: 40px; margin-bottom: 14px; color: var(--text-primary); }
+    .section--narrow p, .calc-list { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 17px; }
+    .calc-list { margin-left: 22px; }
+    .lead { font-size: 19px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.7; }
+    .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
+    .calc-field input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
+    .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
+    .calc-actions { margin-top: 18px; }
+    .calc-result { margin-top: 20px; }
+    .calc-big { font-size: 22px; color: var(--text-primary) !important; }
+    .calc-error { color: #f87171 !important; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .calc-table th, .calc-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid rgba(var(--border-subtle-rgb),0.5); color: var(--text-secondary); }
+    .calc-table th:first-child, .calc-table td:first-child { text-align: left; }
+    .calc-note { font-size: 14px; border-left: 3px solid var(--accent-green); padding: 12px 16px; background: rgba(var(--bg-elevated-rgb),0.92); }
+    .tool-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 28px; }
+    .tool-links a { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(var(--border-subtle-rgb),0.8); color: var(--text-secondary); text-decoration: none; }
+    .tool-links a[aria-current] { color: var(--accent-green); border-color: var(--accent-green); }
+    .section--narrow a { color: var(--accent-green); }
+    @media (max-width: 768px) { .page-main { padding: 36px 0; } .section--narrow h1 { font-size: 28px; } .section--narrow h2 { font-size: 21px; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="auth-buttons" id="authButtons">
+          <a href="login.html" class="btn-secondary" id="loginBtn">Log In</a>
+          <a href="register.html" class="btn-primary" id="registerBtn">Start Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <article class="section section--narrow">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;"><a href="index.html">Home</a> / <a href="learn.html">Learn</a> / Calculators</nav>
+        <h1>ROIC Calculator (Return on Invested Capital)</h1>
+        <p class="author-byline" style="color:var(--text-secondary);font-size:14px;">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-08">8 December 2026</time> &middot; Free, no sign-up</p>
+        <p class="lead">Return on invested capital shows how much after-tax operating profit a company earns on the money tied up in the business. Over long periods it is one of the clearest signs of business quality.</p>
+        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html" aria-current="page">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+        <form class="calc-card" data-calc="roic" data-output="calc-out" novalidate>
+          <div class="calc-grid"><label class="calc-field"><span>EBIT (operating profit)</span><input name="ebit" type="number" inputmode="decimal" step="any" value="120000000" required><small>Earnings before interest and tax, in any currency unit.</small></label><label class="calc-field"><span>Tax rate (%)</span><input name="tax" type="number" inputmode="decimal" step="any" value="25" required></label><label class="calc-field"><span>Total debt</span><input name="debt" type="number" inputmode="decimal" step="any" value="300000000" required></label><label class="calc-field"><span>Shareholders' equity</span><input name="equity" type="number" inputmode="decimal" step="any" value="500000000" required></label><label class="calc-field"><span>Cash and equivalents</span><input name="cash" type="number" inputmode="decimal" step="any" value="100000000" required><small>Subtracted because idle cash is not working in the business.</small></label></div>
+          <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
+          <div id="calc-out" class="calc-result" aria-live="polite"></div>
+        </form>
+        <p class="calc-note"><strong>Note:</strong> These calculators are general educational tools. They are not personal financial advice or a recommendation to buy or sell any security. The result is only as good as the numbers you enter, and every input is an estimate. Do your own research and consider a licensed adviser before investing. Everything is calculated in your browser; nothing you type is sent anywhere.</p>
+
+<h2>The formula</h2>
+<p>ROIC = NOPAT &divide; invested capital, where NOPAT (net operating profit after tax) = EBIT &times; (1 &minus; tax rate) and invested capital = total debt + shareholders' equity &minus; cash.</p>
+<h2>Worked example</h2>
+<p>A company has $120 million of operating profit and a 25% tax rate, so NOPAT is $90 million. It has $300 million of debt, $500 million of equity and $100 million of cash, so invested capital is $700 million. ROIC = 90 &divide; 700 = <strong>12.9%</strong>.</p>
+<h2>What is a good ROIC?</h2>
+<p>Compare ROIC with the company's cost of capital, often 7-10%. A business that earns well above its cost of capital creates value each time it reinvests; one that earns below it destroys value as it grows. Consistently high ROIC (above about 15%) over many years usually points to a durable advantage such as a brand, network or low-cost position.</p>
+<ul class="calc-list">
+  <li><strong>Use averages:</strong> one year can be distorted. Look at five years.</li>
+  <li><strong>Watch acquisitions:</strong> goodwill raises equity and lowers ROIC; companies that grew by buying others often look less efficient than those that grew organically.</li>
+  <li><strong>Not for banks:</strong> use return on equity for banks and insurers.</li>
+</ul>
+<p>ROIC is part of the Quality pillar in the <a href="methodology.html">Stedrok methodology</a>. Pair it with a value estimate from the <a href="intrinsic-value-calculator.html">intrinsic value calculator</a>.</p>
+
+        <h2>Frequently asked questions</h2>
+        <h3>What is the difference between ROIC and ROE?</h3><p>ROE divides net profit by equity only, so debt can push it up. ROIC uses operating profit and both debt and equity, so it compares companies with different amounts of debt more fairly.</p><h3>Why subtract cash?</h3><p>Cash on the balance sheet is not being used to run the business. Leaving it in would understate the return on the capital that is actually working.</p><h3>Can ROIC be negative?</h3><p>Yes, when operating profit is negative. If invested capital is zero or negative, the ratio has no meaning and the calculator will say so.</p>
+        <h2>More free tools</h2>
+        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html" aria-current="page">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-left">
+          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+          <p>&copy; 2026 Stedrok. All rights reserved.</p>
+          <p class="footer-tagline">
+            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
+          </p>
+        </div>
+        <nav class="footer-links">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="methodology.html">Methodology</a>
+          <a href="faq.html">FAQ</a>
+          <a href="learn.html">Learn</a>
+          <a href="features.html">Features</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="site-map.html">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/calculators.js?v=20261208"></script>
+</body>
+</html>
