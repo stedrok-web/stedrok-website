@@ -61,7 +61,25 @@
     return out;
   }
 
-  var api = { num: num, dcf: dcf, grahamNumber: grahamNumber, roic: roic, marginOfSafety: marginOfSafety };
+  // Altman Z-score. model 'original' (public manufacturers, 1968) or 'zpp' (Z'' for non-manufacturers, 1995).
+  // equityValue: market value of equity for 'original', book equity for 'zpp'.
+  function altmanZ(model, workingCapital, retainedEarnings, ebit, equityValue, totalLiabilities, sales, totalAssets) {
+    var need = [workingCapital, retainedEarnings, ebit, equityValue, totalLiabilities, totalAssets];
+    if (model === 'original') need.push(sales);
+    if (!need.every(isFinite)) return { error: 'Fill in every field with a number.' };
+    if (totalAssets <= 0) return { error: 'Total assets must be positive.' };
+    if (totalLiabilities <= 0) return { error: 'Total liabilities must be positive.' };
+    var A = workingCapital / totalAssets, B = retainedEarnings / totalAssets, C = ebit / totalAssets,
+        D = equityValue / totalLiabilities, z, safe, distress;
+    if (model === 'zpp') {
+      z = 6.56 * A + 3.26 * B + 6.72 * C + 1.05 * D; safe = 2.6; distress = 1.1;
+    } else {
+      z = 1.2 * A + 1.4 * B + 3.3 * C + 0.6 * D + 1.0 * (sales / totalAssets); safe = 2.99; distress = 1.81;
+    }
+    return { value: z, zone: z > safe ? 'safe' : (z < distress ? 'distress' : 'grey'), safe: safe, distress: distress };
+  }
+
+  var api = { num: num, dcf: dcf, grahamNumber: grahamNumber, roic: roic, marginOfSafety: marginOfSafety, altmanZ: altmanZ };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.StedrokCalc = api;
 
@@ -105,6 +123,15 @@
       if (r.error) return r;
       return { html: '<p class="calc-big">ROIC: <strong>' + fmtPct(r.value) + '</strong></p>' +
         '<p>After-tax operating profit (NOPAT): ' + fmtMoney(r.nopat) + '. Invested capital: ' + fmtMoney(r.invested) + '.</p>' };
+    },
+    altman: function (f) {
+      var model = f.elements.model ? f.elements.model.value : 'original';
+      var r = altmanZ(model, val(f, 'wc'), val(f, 're'), val(f, 'ebit'), val(f, 'equity'), val(f, 'tl'), val(f, 'sales'), val(f, 'ta'));
+      if (r.error) return r;
+      var label = { safe: 'Safe zone', grey: 'Grey zone', distress: 'Distress zone' }[r.zone];
+      return { html: '<p class="calc-big">Altman Z-score: <strong>' + r.value.toFixed(2) + '</strong> (' + label + ')</p>' +
+        '<p>For this model, above ' + r.safe + ' is the safe zone and below ' + r.distress + ' is the distress zone. ' +
+        'A low score is a warning to look harder at the balance sheet, not a prediction that the company will fail.</p>' };
     },
     mos: function (f) {
       var r = marginOfSafety(val(f, 'value'), val(f, 'price'), pct(f, 'target'));

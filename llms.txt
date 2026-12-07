@@ -25,6 +25,10 @@ Stedrok is an independent value stock research platform that screens undervalued
 - Graham Number Calculator: https://stedrok.org/graham-number-calculator.html
 - ROIC Calculator: https://stedrok.org/roic-calculator.html
 - Margin of Safety Calculator: https://stedrok.org/margin-of-safety-calculator.html
+- Altman Z-Score Calculator: https://stedrok.org/altman-z-score-calculator.html
+- How to Find Undervalued Stocks: https://stedrok.org/how-to-find-undervalued-stocks.html
+- Value Traps: 9 Warning Signs: https://stedrok.org/value-trap-warning-signs.html
+- Free Cash Flow Yield Explained: https://stedrok.org/free-cash-flow-yield.html
 
 ## Sector Research Pages
 - Basic Materials: https://stedrok.org/sector-basic-materials.html

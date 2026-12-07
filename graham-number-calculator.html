@@ -113,7 +113,7 @@
     .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
     .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
-    .calc-field input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
+    .calc-field input, .calc-field select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
     .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
     .calc-actions { margin-top: 18px; }
     .calc-result { margin-top: 20px; }
@@ -164,7 +164,7 @@
         <h1>Graham Number Calculator</h1>
         <p class="author-byline" style="color:var(--text-secondary);font-size:14px;">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-08">8 December 2026</time> &middot; Free, no sign-up</p>
         <p class="lead">Benjamin Graham's quick test for defensive investors: a stock should cost no more than 15 times earnings and 1.5 times book value. The Graham number turns that into a single price ceiling.</p>
-        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
         <form class="calc-card" data-calc="graham" data-output="calc-out" novalidate>
           <div class="calc-grid"><label class="calc-field"><span>Earnings per share (last 12 months)</span><input name="eps" type="number" inputmode="decimal" step="any" value="4.00" required></label><label class="calc-field"><span>Book value per share</span><input name="bvps" type="number" inputmode="decimal" step="any" value="30.00" required><small>Shareholders' equity divided by shares outstanding.</small></label><label class="calc-field"><span>Current share price (optional)</span><input name="price" type="number" inputmode="decimal" step="any" value="45.00"></label></div>
           <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
@@ -188,7 +188,7 @@
         <h2>Frequently asked questions</h2>
         <h3>Who created the Graham number?</h3><p>It is derived from Benjamin Graham&#x27;s criteria for the defensive investor in The Intelligent Investor: P/E no higher than 15 and P/B no higher than 1.5.</p><h3>Does a stock below its Graham number mean it is cheap?</h3><p>It means it passes Graham&#x27;s combined price test. The company may still be cheap for a reason, such as falling earnings, so it is a starting point for research.</p><h3>Can I use it for banks?</h3><p>It is used for banks more than for most sectors, because their book value is meaningful, but check the quality of the loan book and the capital ratios as well.</p>
         <h2>More free tools</h2>
-        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html" aria-current="page">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
       </div>
     </article>
   </main>

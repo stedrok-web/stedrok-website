@@ -105,7 +105,7 @@
     .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
     .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
-    .calc-field input { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
+    .calc-field input, .calc-field select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
     .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
     .calc-actions { margin-top: 18px; }
     .calc-result { margin-top: 20px; }
@@ -156,7 +156,7 @@
         <h1>Margin of Safety Calculator</h1>
         <p class="author-byline" style="color:var(--text-secondary);font-size:14px;">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-08">8 December 2026</time> &middot; Free, no sign-up</p>
         <p class="lead">The margin of safety is the gap between what you think a share is worth and the price you pay. It is the cushion that protects you when your estimate turns out to be too optimistic.</p>
-        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html" aria-current="page">Margin of Safety Calculator</a></div>
+        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html" aria-current="page">Margin of Safety Calculator</a></div>
         <form class="calc-card" data-calc="mos" data-output="calc-out" novalidate>
           <div class="calc-grid"><label class="calc-field"><span>Your intrinsic value estimate per share</span><input name="value" type="number" inputmode="decimal" step="any" value="50.00" required><small>From your own analysis or the intrinsic value calculator.</small></label><label class="calc-field"><span>Current share price</span><input name="price" type="number" inputmode="decimal" step="any" value="38.00" required></label><label class="calc-field"><span>Target margin of safety (%)</span><input name="target" type="number" inputmode="decimal" step="any" value="30" required><small>Many value investors look for 25-50%.</small></label></div>
           <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
@@ -175,7 +175,7 @@
         <h2>Frequently asked questions</h2>
         <h3>Is a higher margin of safety always better?</h3><p>A bigger gap gives more protection, but very large gaps often appear when the market expects bad news. Check why the stock is cheap before relying on the number.</p><h3>What does a negative margin of safety mean?</h3><p>The price is above your value estimate. Buying at that price means you are relying on the estimate being too low.</p>
         <h2>More free tools</h2>
-        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="margin-of-safety-calculator.html" aria-current="page">Margin of Safety Calculator</a></div>
+        <div class="tool-links"><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html" aria-current="page">Margin of Safety Calculator</a></div>
       </div>
     </article>
   </main>
