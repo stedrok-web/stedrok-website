@@ -23,15 +23,15 @@
   <meta property="og:url" content="https://stedrok.org/dashboard.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta property="og:image" content="https://stedrok.org/img/og-stedrok.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta property="og:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stedrok Dashboard | Ranked Value Stock Screener Output">
   <meta name="twitter:description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated each weekday for disciplined long-term research.">
-  <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
-  <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta name="twitter:image" content="https://stedrok.org/img/og-stedrok.png">
+  <meta name="twitter:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://ziysjyzdbmgvmzjcjbjj.supabase.co" crossorigin>
@@ -39,10 +39,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20261228v3">
+  <link rel="stylesheet" href="css/main.css?v=20261228v4">
   <link rel="stylesheet" href="css/tokens.css?v=20261228r2">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v3">
-  <link rel="stylesheet" href="css/dashboard.css?v=20261228v3">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v4">
+  <link rel="stylesheet" href="css/dashboard.css?v=20261228v4">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   
   <script type="application/ld+json">
@@ -207,7 +207,7 @@
         <button type="button" id="moreFilters" class="d-more" aria-expanded="false">Filters</button>
         <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
         <select id="sectorFilter" aria-label="Filter by sector"><option value="">All sectors</option></select>
-        <input type="number" id="minScoreFilter" placeholder="Min score" aria-label="Lowest score allowed, 0 to 100" min="0" max="100">
+        <input type="number" id="minScoreFilter" placeholder="Scores from" title="Show companies whose four scores are all at least this number" aria-label="Show companies whose four scores are all at least this number, 0 to 100" min="0" max="100">
         <select id="decisionFilter" aria-label="Filter by rating">
           <option value="">All ratings</option>
           <option value="BUY">Passed</option>
@@ -257,7 +257,7 @@
         </table>
       </div>
 
-      <p class="d-note"><strong>Not financial advice.</strong> These are model results from public data, for research only. An estimate can be wrong. Prices were collected for the latest list update, usually from the last market close, and are not live. <span class="pro-only">The ! mark means “check data”: a figure is missing, unusual or does not match.</span> Do your own checks before you invest. Companies marked New joined the list recently. US companies are always listed first, then the UK, Europe, Australia, Japan and other markets.</p>
+      <p class="d-note"><strong>Not financial advice.</strong> These are model results from public data, for research only. An estimate can be wrong. Prices were collected for the latest list update, usually from the last market close, and are not live. <span class="pro-only">The ! mark means “check data”: a figure is missing, unusual or does not match.</span> Do your own checks before you invest. Companies marked New joined the list recently. US-listed companies are always shown first, then the UK, Europe, Australia, Japan and other markets.</p>
 
       <p id="tickerInsightHint" class="ticker-insight-hint" style="display:none;">
         Select any company to open the company research note.
@@ -349,7 +349,7 @@
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Quality:</strong> Measures profitability: return on equity, return on assets, and gross, operating and net margins.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Resilience:</strong> Evaluates balance sheet strength, liquidity, and how well profits are backed by cash. Higher scores indicate greater resilience.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Dip (Price Context):</strong> Where the price sits against its past year. A fall of 15 to 35% from the high scores best. A share within 5% of its high scores low, which is why 30 is common.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Confidence:</strong> How many valuation methods could be used, how closely they agree, and how recent the accounts are. 100% is the highest.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Confidence:</strong> How many valuation methods could be used, how closely they agree, and how recent the accounts are. 100% is the highest. This describes the Core list. AI Hybrid has its own confidence figure, and its estimate is an average of analyst targets, which can lag after a sharp price move. Check a very large discount with extra care.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Discount:</strong> One minus the price divided by the estimated value. If the price is at or above the estimated value, the row shows no discount and is not marked Passed.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Estimated value:</strong> On the Core list, the middle of up to five valuation methods. On the AI Hybrid list, the average price target set by analysts. Both are rounded, because no estimate is exact. Price and estimated value are in the currency shown under the price.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Rating:</strong> Passed highlights the strongest current combination of valuation, business quality, resilience, and price context. The list shows companies that passed. Needs checking means the price is not below the estimated value, or a figure is missing.</p>
@@ -389,7 +389,7 @@
   <script src="js/metric-definitions.js?v=20261228v2"></script>
   <script src="js/metric-tooltips.js?v=20261228v2"></script>
   <script src="js/valuation-check.js?v=20261228v2"></script>
-  <script src="js/dashboard.js?v=20261228v3"></script>
-  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/dashboard.js?v=20261228v4"></script>
+  <script src="js/mobile-menu.js?v=20261228v4"></script>
 </body>
 </html>

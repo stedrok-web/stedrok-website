@@ -25,17 +25,17 @@
   <meta property="og:url" content="https://stedrok.org/methodology.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta property="og:image" content="https://stedrok.org/img/og-stedrok.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta property="og:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stedrok Methodology, Value Stock Scoring Framework">
   <meta name="twitter:description" content="Learn how Stedrok ranks stocks: transparent scoring across valuation, quality, resilience and price context using Core and AI Hybrid processes.">
-  <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
-  <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta name="twitter:image" content="https://stedrok.org/img/og-stedrok.png">
+  <meta name="twitter:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v3">
+  <link rel="stylesheet" href="css/site.css?v=20261228v4">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <!-- JSON-LD: TechArticle / methodology -->
@@ -48,9 +48,8 @@
     "datePublished": "2026-02-16",
     "dateModified": "2026-12-28",
     "author": {
-      "@type": "Person",
+      "@type": "Organization",
       "name": "Stedrok Research Team",
-      "jobTitle": "Investment Research Team",
       "url": "https://stedrok.org/authors.html",
       "worksFor": {
         "@type": "Organization",
@@ -72,32 +71,6 @@
 
   
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How the Stedrok framework ranks stocks",
-    "description": "Step-by-step overview of how Stedrok turns market data into ranked research output.",
-    "totalTime": "PT10M",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "Collect and standardize data",
-        "text": "Stedrok gathers and normalizes financial and price data across the tracked universe."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Apply four-pillar scoring",
-        "text": "Each company is scored on value, quality, resilience, and price context using rules-based logic."
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Rank and label outcomes",
-        "text": "The model assigns a rating and updates the ranked output for investor research workflows."
-      }
-    ]
-  }
-  </script>
 
   <!-- JSON-LD: BreadcrumbList -->
   <script type="application/ld+json">
@@ -215,7 +188,7 @@
               A Passed rating usually needs a discount to intrinsic value of at least 20%. The bar is lower for some large or high-quality companies and higher for smaller ones trading near their past-year high. Outlier estimates are capped before aggregation to limit noise. The same inputs always give the same estimate. We do not publish the exact weight of each score.
             </p>
             <p class="pillar-note">
-              <strong>Inputs to the Value score:</strong> discount to the estimate, earnings yield (the P/E ratio turned upside down), free cash flow yield, EV/EBITDA, price-to-book and price against the Graham number. The estimate itself uses trailing and forward earnings, book value per share, analyst price targets, expected growth and the 52-week price range.
+              <strong>Inputs to the Value score:</strong> discount to the estimate, earnings yield (the P/E ratio turned upside down), free cash flow yield, EV/EBITDA, price-to-book, price against the Graham number and the PEG ratio (P/E against expected growth, not used for energy and materials companies). The estimate itself uses trailing and forward earnings, book value per share, analyst price targets, expected growth and the 52-week price range.
             </p>
           </article>
 
@@ -331,7 +304,7 @@
                   Viable candidates that clear the main quality and
                   resilience checks but may need either a more attractive
                   entry point or further improvement in the underlying data.
-                  Many investors use this state as a research watchlist.
+                  Many investors use this state as a research watchlist. A cheap company held back by a high risk of financial distress can also be shown as Watch, so read its Resilience score.
                 </td>
               </tr>
               <tr>
@@ -457,7 +430,7 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v3"></script>
-  <script src="js/public-auth-nav.js?v=20261228v3"></script>
+  <script src="js/mobile-menu.js?v=20261228v4"></script>
+  <script src="js/public-auth-nav.js?v=20261228v4"></script>
 </body>
 </html>

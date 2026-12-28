@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://stedrok.org/etfs.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta property="og:image" content="https://stedrok.org/img/og-stedrok.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Stedrok ETF research coverage preview">
@@ -29,10 +29,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Independent ETF Research for Long-Term Investors">
   <meta name="twitter:description" content="Public ETF research coverage with disciplined guidance on diversification, cost, risk, and long-term portfolio use.">
-  <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta name="twitter:image" content="https://stedrok.org/img/og-stedrok.png">
   <meta name="twitter:image:alt" content="Stedrok ETF research coverage preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v3">
+  <link rel="stylesheet" href="css/site.css?v=20261228v4">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -56,7 +56,7 @@
     "@type": "Dataset",
     "name": "Stedrok ETF Research Coverage",
     "description": "Public ETF research list with research states and factor scores for long-term research workflows.",
-    "url": "https://stedrok-api.stedrok.workers.dev/api/etf-picks",
+    "url": "https://stedrok.org/etfs.html",
     "creator": {
       "@type": "Organization",
       "name": "Stedrok",
@@ -65,7 +65,6 @@
     "license": "https://stedrok.org/terms.html",
     "distribution": {
       "@type": "DataDownload",
-      "contentUrl": "https://stedrok-api.stedrok.workers.dev/api/etf-picks",
       "encodingFormat": "application/json"
     }
   }
@@ -134,21 +133,12 @@
         </p>
 
         </div>
-<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#what-this-page-provides">What This Page Provides</a><a href="#how-to-use-this-research-page">How to Use This Research Page</a><a href="#current-research-coverage">Current Research Coverage</a><a href="#how-to-read-the-coverage">How to Read the Coverage</a><a href="#how-etf-research-differs-from-stock-research">How ETF Research Differs from Stock Research</a><a href="#etf-structure-in-brief">ETF Structure in Brief</a><a href="#why-long-term-investors-use-etfs">Why Long-Term Investors Use ETFs</a><a href="#risks-that-still-matter">Risks That Still Matter</a><a href="#etf-due-diligence-checklist">ETF Due Diligence Checklist</a><a href="#practical-use-in-a-long-term-portfolio">Practical Use in a Long-Term Portfolio</a><a href="#common-questions">Common Questions</a></div></details></nav>
-<div class="prose"><h2 id="what-this-page-provides">What This Page Provides</h2>
-        <ul class="list-clean">
-          <li>ETFs can reduce single-company risk by spreading exposure across many holdings, but product structure still matters.</li>
-          <li>Total cost matters over time, including expense ratio, spread, and currency conversion friction where relevant.</li>
-          <li>Use this research list to narrow the field, not to replace judgment, filings review, or portfolio construction work.</li>
-          <li>Long-term results usually depend more on discipline, sizing, and diversification than on short-term trading activity.</li>
-          <li>Cross-border investors should confirm tax treatment, product access, and regulatory constraints in their own jurisdiction.</li>
-        </ul>
-
-        <div class="status-card" aria-live="polite">
+<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#current-research-coverage">Current Research Coverage</a><a href="#what-this-page-provides">What This Page Provides</a><a href="#how-to-use-this-research-page">How to Use This Research Page</a><a href="#how-to-read-the-coverage">How to Read the Coverage</a><a href="#how-etf-research-differs-from-stock-research">How ETF Research Differs from Stock Research</a><a href="#etf-structure-in-brief">ETF Structure in Brief</a><a href="#why-long-term-investors-use-etfs">Why Long-Term Investors Use ETFs</a><a href="#risks-that-still-matter">Risks That Still Matter</a><a href="#etf-due-diligence-checklist">ETF Due Diligence Checklist</a><a href="#practical-use-in-a-long-term-portfolio">Practical Use in a Long-Term Portfolio</a><a href="#common-questions">Common Questions</a></div></details></nav>
+<div class="prose"><div class="status-card" aria-live="polite">
           <strong>Research Snapshot</strong>
           <div class="status-grid">
             <div class="status-item">
-              <div class="status-label">Snapshot Date</div>
+              <div class="status-label">List Updated</div>
               <div class="status-value" id="asOfValue">Loading...</div>
             </div>
             <div class="status-item">
@@ -162,15 +152,6 @@
           </div>
         </div>
 
-        <h2 id="how-to-use-this-research-page">How to Use This Research Page</h2>
-        <ol class="list-clean">
-          <li>Start with the portfolio role you need to fill: core equity, income support, defensive ballast, or diversification.</li>
-          <li>Review the rating, confidence and timing together before forming a view on portfolio fit.</li>
-          <li>Treat the next step as pacing context rather than an instruction to trade immediately.</li>
-          <li>Check holdings overlap so that multiple ETFs do not create hidden concentration in the same exposures.</li>
-          <li>Confirm tax, currency, liquidity, and product-structure implications before acting through a broker.</li>
-        </ol>
-
         <h2 id="current-research-coverage">Current Research Coverage</h2>
         <p>
           The shortlist below is drawn from the Stedrok ETF research process.
@@ -178,7 +159,7 @@
         </p>
         <p>
           This shortlist covers conventional equity and income ETFs intended for long-term holding.
-          Leveraged, inverse, and synthetic ETFs are excluded from Stedrok ETF coverage.
+          Leveraged, inverse, and synthetic ETFs are excluded from Stedrok ETF coverage. Prices are usually from the last US market close before the update and are not live.
         </p>
 
         <div class="filters etf-filters" role="group" aria-label="ETF coverage filters">
@@ -227,6 +208,24 @@
 </tbody>
           </table>
         </div>
+
+        <h2 id="what-this-page-provides">What This Page Provides</h2>
+        <ul class="list-clean">
+          <li>ETFs can reduce single-company risk by spreading exposure across many holdings, but product structure still matters.</li>
+          <li>Total cost matters over time, including expense ratio, spread, and currency conversion friction where relevant.</li>
+          <li>Use this research list to narrow the field, not to replace judgment, filings review, or portfolio construction work.</li>
+          <li>Long-term results usually depend more on discipline, sizing, and diversification than on short-term trading activity.</li>
+          <li>Cross-border investors should confirm tax treatment, product access, and regulatory constraints in their own jurisdiction.</li>
+        </ul>
+
+        <h2 id="how-to-use-this-research-page">How to Use This Research Page</h2>
+        <ol class="list-clean">
+          <li>Start with the portfolio role you need to fill: core equity, income support, steadier holdings, or diversification.</li>
+          <li>Review the rating, confidence and timing together before forming a view on portfolio fit.</li>
+          <li>Treat the next step as pacing context rather than an instruction to trade immediately.</li>
+          <li>Check holdings overlap so that multiple ETFs do not create hidden concentration in the same exposures.</li>
+          <li>Confirm tax, currency, liquidity, and product-structure implications before acting through a broker.</li>
+        </ol>
 
         <h2 id="how-to-read-the-coverage">How to Read the Coverage</h2>
         <div class="glossary-grid">
@@ -425,15 +424,7 @@
         if (!raw) return 'Unavailable';
         const dt = new Date(raw);
         if (Number.isNaN(dt.getTime())) return String(raw);
-        return dt.toLocaleString(undefined, {
-          year: 'numeric',
-          month: 'short',
-          day: '2-digit',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          timeZoneName: 'short'
-        });
+        return dt.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
       }
 
       function recommendationTag(rec) {
@@ -600,8 +591,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v3"></script>
-  <script src="js/public-auth-nav.js?v=20261228v3"></script>
-  <script src="js/screener-view.js?v=20261228v3" defer></script>
+  <script src="js/mobile-menu.js?v=20261228v4"></script>
+  <script src="js/public-auth-nav.js?v=20261228v4"></script>
+  <script src="js/screener-view.js?v=20261228v4" defer></script>
 </body>
 </html>

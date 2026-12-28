@@ -74,6 +74,7 @@
     if (!need.every(isFinite)) return { error: 'Fill in every field with a number.' };
     if (totalAssets <= 0) return { error: 'Total assets must be positive.' };
     if (totalLiabilities <= 0) return { error: 'Total liabilities must be positive.' };
+    if (model === 'original' && sales < 0) return { error: 'Sales cannot be negative.' };
     var A = workingCapital / totalAssets, B = retainedEarnings / totalAssets, C = ebit / totalAssets,
         D = equityValue / totalLiabilities, z, safe, distress;
     if (model === 'zpp') {
@@ -111,7 +112,7 @@
         '</tbody></table>';
       return { html: '<p class="calc-big">Estimated intrinsic value: <strong>' + fmtMoney(r.value) + '</strong> per share</p>' +
         '<p>Present value of 10 years of cash flow: ' + fmtMoney(r.pvCashFlows) + '. Present value of the terminal value: ' + fmtMoney(r.terminalPv) +
-        ' (' + fmtPct(r.terminalShare) + ' of the total' + (r.terminalShare > 0.5 ? ', so the result leans heavily on the long-run assumptions' : '') + ').</p>' + extra + table };
+        ' (' + fmtPct(r.terminalShare) + ' of the total' + (r.terminalShare > 0.85 ? '. <strong>Treat this result with caution:</strong> almost all of it comes from the years after year 10, usually because the discount rate is close to the terminal growth rate' : r.terminalShare > 0.5 ? ', so the result leans heavily on the long-run assumptions' : '') + ').</p>' + extra + table };
     },
     graham: function (f) {
       var r = grahamNumber(val(f, 'eps'), val(f, 'bvps'));

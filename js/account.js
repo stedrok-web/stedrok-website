@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Delete account
   document.getElementById('deleteAccountBtn')?.addEventListener('click', async () => {
     const confirmed = confirm(
-      'Are you sure you want to delete your account? This cannot be undone — all your data will be permanently removed.'
+      'To delete your account you need to send us an email. Continue to see the steps? You will be signed out. Nothing is deleted until we confirm your email.'
     );
     if (!confirmed) return;
 

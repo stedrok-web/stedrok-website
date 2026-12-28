@@ -24,17 +24,17 @@
   <meta property="og:url" content="https://stedrok.org/pricing.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta property="og:image" content="https://stedrok.org/img/og-stedrok.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta property="og:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stedrok Pricing, Value Stock Screener Subscription">
   <meta name="twitter:description" content="Stedrok Pro: full access to the value stock screener for US$5/month. Core and AI Hybrid views. Free tier includes 3 stocks that passed the screen.">
-  <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
-  <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
+  <meta name="twitter:image" content="https://stedrok.org/img/og-stedrok.png">
+  <meta name="twitter:image:alt" content="Stedrok, a value stock screener for long-term investors">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v3">
+  <link rel="stylesheet" href="css/site.css?v=20261228v4">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <!--JSON-LD: SoftwareApplication / Product -->
@@ -245,7 +245,7 @@
             <p class="price-note">No credit card required. No time limit.</p>
             <ul class="benefits">
               <li>Access to 3 stocks that passed the screen, from the current daily list</li>
-              <li>See the overall rating</li>
+              <li>See the name, country, sector and a short note for each one</li>
               <li>Updates with each new data batch</li>
               <li>Read full methodology documentation</li>
               <li class="disabled">No full stock list access</li>
@@ -302,7 +302,7 @@
             <tr>
               <th scope="col">Feature</th>
               <th scope="col">Free</th>
-              <th scope="col">Pro (US$5/month)</th>
+              <th scope="col">Pro</th>
             </tr>
           </thead>
           <tbody>
@@ -312,8 +312,8 @@
               <td>Full daily list</td>
             </tr>
             <tr>
-              <th scope="row">Overall rating</th>
-              <td class="check-yes">Yes</td>
+              <th scope="row">Rating, price, estimated value and discount</th>
+              <td class="check-no">No</td>
               <td class="check-yes">Yes</td>
             </tr>
             <tr>
@@ -379,9 +379,9 @@
           </div>
 
           <div class="use-case-card">
-            <h3>Track Changes Over Time</h3>
+            <h3>Compare Your Own Exports</h3>
             <p>
-              See how company ratings evolve as new data arrives. Export the list when you like and compare one date with another in your own spreadsheet, to identify which businesses are improving fundamentals versus those deteriorating.
+              Stedrok shows the current list. Export it when you like, then compare one date with another in your own spreadsheet to see what changed.
             </p>
           </div>
         </div>
@@ -555,8 +555,8 @@
   <!-- Supabase Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v3"></script>
-  <script src="js/public-auth-nav.js?v=20261228v3"></script>
+  <script src="js/mobile-menu.js?v=20261228v4"></script>
+  <script src="js/public-auth-nav.js?v=20261228v4"></script>
 
   <script>
     const client = window.supabaseClient;

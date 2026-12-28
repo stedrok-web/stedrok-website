@@ -1571,7 +1571,7 @@ function buildFallbackSummary(stock) {
     return {
       symbol: '',
       company_name: '',
-      decision: 'WATCH',
+      decision: '',
       headline: 'Summary is not available yet for this ticker.',
       summary_short: 'No summary record was found. Please use the score columns and methodology page for details.',
       news_guidance: '',
@@ -1582,7 +1582,7 @@ function buildFallbackSummary(stock) {
     };
   }
 
-  const decision = String(stock.decision || 'WATCH').toUpperCase();
+  const decision = String(stock.decision || '').toUpperCase();
   const discountText = stock.discount_pct != null
     ? `${stock.discount_pct.toFixed(1)}%`
     : 'not available';
@@ -1748,7 +1748,7 @@ function renderTickerInsight(summary, stock) {
 
   const symbol = summary?.symbol || stock?.ticker || activeInsightTicker || '';
   const company = summary?.company_name || stock?.company_name || '';
-  const decisionLabel = String(stock?.decision || summary?.decision_display || summary?.decision || 'WATCH').trim() || 'WATCH';
+  const decisionLabel = String(stock?.decision || summary?.decision_display || summary?.decision || '').trim();
   const decision = decisionLabel.toUpperCase();
   const isPreview = Boolean(summary?.__preview);
 
@@ -1756,6 +1756,8 @@ function renderTickerInsight(summary, stock) {
   if (subheadEl) subheadEl.textContent = company ? symbol : 'Ticker detail';
 
   if (decisionEl) {
+    // Show no rating when none is known
+    decisionEl.style.display = decisionLabel ? '' : 'none';
     decisionEl.textContent = ratingDisplayLabel(decisionLabel);
     decisionEl.classList.remove('badge-buy', 'badge-watch', 'badge-avoid');
     decisionEl.classList.add(decisionClassFromValue(decision));
@@ -1896,7 +1898,7 @@ async function showTickerInsight(ticker, triggerEl = null) {
     {
       symbol: normalizedTicker,
       company_name: stock?.company_name || '',
-      decision: stock?.decision || 'WATCH',
+      decision: stock?.decision || '',
       headline: 'Loading summary...',
       summary_short: 'Fetching secured paid-user insight from the server.',
       news_guidance: '',
@@ -1923,8 +1925,8 @@ async function showTickerInsight(ticker, triggerEl = null) {
       return;
     }
     const fallback = buildFallbackSummary(stock);
-    fallback.headline = 'Ticker insight is temporarily unavailable.';
-    fallback.summary_short = 'The ticker insight service could not be reached. Please retry shortly.';
+    fallback.headline = 'The company note is temporarily unavailable.';
+    fallback.summary_short = 'The note could not be loaded. Please try again shortly.';
     renderTickerInsight(fallback, stock);
   }
 }
@@ -2002,6 +2004,10 @@ function fillFilterMenus() {
     select.dataset.signature = signature;
     select.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${_escHtml(v)}">${_escHtml(v)}</option>`).join('');
     select.value = values.includes(keep) ? keep : '';
+  });
+  // Offer only the ratings that are in the current list.
+  document.querySelectorAll('#decisionFilter option[value]:not([value=""])').forEach(option => {
+    option.hidden = option.disabled = !allStocks.some(s => s.decision === option.value);
   });
 }
 
@@ -2753,7 +2759,7 @@ function setupSorting() {
     }
     headers.forEach(h => {
       const col = h.getAttribute('data-sort');
-      if (col === currentSortColumn) {
+      if (col === currentSortColumn && userProfile?.subscription_status !== 'free') {
         h.dataset.sortState = currentSortDirection;
         h.setAttribute('aria-sort', currentSortDirection === 'desc' ? 'descending' : 'ascending');
         h.style.color = 'var(--table-header-active, var(--accent-green))';

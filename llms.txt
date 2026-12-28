@@ -50,7 +50,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 
 ## Data Surfaces
 - [Public demo](https://stedrok.org/demo.html): a dated example that shows what the screener can do
-- [ETF picks API (public)](https://stedrok-api.stedrok.workers.dev/api/etf-picks)
+- [ETF ideas](https://stedrok.org/etfs.html)
 - [Authenticated dashboard](https://stedrok.org/dashboard.html)
 
 ## Scoring Framework
