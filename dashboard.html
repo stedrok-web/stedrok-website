@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <title>Dashboard | Stedrok</title>
-    <meta name="description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated twice daily for disciplined long-term research.">
+    <meta name="description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated each weekday for disciplined long-term research.">
   <link rel="canonical" href="https://stedrok.org/dashboard.html">
   <link rel="alternate" hreflang="en" href="https://stedrok.org/dashboard.html">
   <link rel="alternate" hreflang="x-default" href="https://stedrok.org/dashboard.html">
 
   <meta name="stedrok:data-source" content="Authenticated Stedrok API endpoints: /api/picks, /api/hybrid-picks, and /api/ticker-summary.">
-  <meta name="stedrok:data-refresh-cadence" content="At least once per trading day; usually twice daily.">
+  <meta name="stedrok:data-refresh-cadence" content="Each weekday.">
   <meta name="stedrok:data-point-in-time" content="Scores reflect the latest completed batch and are for research workflows only.">
   <meta name="stedrok:data-last-updated-utc" id="dashboardDataLastUpdatedMeta" content="">
   <meta name="stedrok:data-lane" id="dashboardLaneMeta" content="core">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Stedrok Dashboard | Ranked Value Stock Screener Output">
-  <meta property="og:description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated twice daily for disciplined long-term research.">
+  <meta property="og:description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated each weekday for disciplined long-term research.">
   <meta property="og:url" content="https://stedrok.org/dashboard.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:locale" content="en_US">
@@ -29,7 +29,7 @@
   <meta property="og:image:alt" content="Stedrok value stock screener dashboard preview">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stedrok Dashboard | Ranked Value Stock Screener Output">
-  <meta name="twitter:description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated twice daily for disciplined long-term research.">
+  <meta name="twitter:description" content="Browse Stedrok ranked stock output with value, quality, resilience, and price context scores, updated each weekday for disciplined long-term research.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,8 +40,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="stylesheet" href="css/tokens.css?v=20261228r2">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228r7">
+  <link rel="stylesheet" href="css/dashboard.css?v=20261228r7">
   
   <script type="application/ld+json">
   {
@@ -181,32 +182,14 @@
 
   <main id="main">
     <div class="container">
-      <div class="dashboard-hero">
-        <h1>STEDROK DASHBOARD</h1>
-      </div>
-
-    <div class="dashboard-header">
-        <h2 id="dashboardTitle">Current Ranked Stock Coverage</h2>
-        <div id="dashboardLaneToggle" class="dashboard-lane-toggle" role="group" aria-label="Dashboard mode selector" style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; justify-content:center;">
+      <div class="d-head">
+        <h1 id="dashboardTitle">Core list</h1>
+        <div id="dashboardLaneToggle" class="dashboard-lane-toggle" role="group" aria-label="Choose a list">
           <button type="button" id="laneToggleCore" class="btn-secondary is-active" data-dashboard-lane="core" aria-pressed="true">Core</button>
-          <button type="button" id="laneToggleHybrid" class="btn-secondary" data-dashboard-lane="hybrid" aria-pressed="false" aria-label="AI Hybrid (Beta)" title="AI Hybrid (Beta)">AI Hybrid <span style="font-size:0.65em;font-weight:700;letter-spacing:0.03em;background:var(--accent-orange,#e07000);color:#fff;border-radius:3px;padding:1px 5px;vertical-align:middle;margin-left:3px;">BETA</span></button>
+          <button type="button" id="laneToggleHybrid" class="btn-secondary" data-dashboard-lane="hybrid" aria-pressed="false" aria-label="AI Hybrid (Beta)" title="AI Hybrid (Beta)">AI Hybrid</button>
         </div>
-        <p id="dashboardLaneDescription" style="color: var(--text-secondary); margin-top: 10px; font-size: 14px;">Core: Deterministic, rule-based picks from the production fundamental value and quality engine.</p>
-        <p class="last-updated">Last updated: <span id="lastUpdated">Pending refresh</span></p>
-        <div id="dashStatBar" class="dash-stat-bar" style="display:none;"></div>
-        <p style="color: var(--text-secondary); margin-top: 12px; font-size: 15px; line-height: 1.7;">
-          This table is the current ranked output of the Stedrok engine. Behind it are 5,900+ companies scanned twice daily - cleaned, scored across four pillars and filtered down to the names with the strongest combined profiles.
-        </p>
-        <p style="color: var(--text-secondary); margin-top: 10px; font-size: 14px;">
-          Newly identified names are marked <span class="badge badge-new">NEW</span> and pinned to the top of the table.
-        </p>
-        <p style="color: var(--text-primary); margin-top: 12px; font-size: 15px;">
-          Scores are model outputs based on public data and are designed for research, not automatic decisions.
-        </p>
-        
-        <div class="callout callout--warning">
-          <strong>Not financial advice.</strong> Scores are for screening and research only. Always do your own due diligence before making investment decisions.
-        </div>
+        <p id="dashboardLaneDescription">The same fixed rules for every company, using published accounts, share prices and analyst targets.</p>
+        <div class="d-meta"><div id="dashStatBar" class="dash-stat-bar" style="display:none;"></div><p class="last-updated">Updated <span id="lastUpdated">Pending refresh</span></p></div>
       </div>
 
       <!-- Subscription gate -->
@@ -214,53 +197,64 @@
 
       <!-- Loading state -->
       <div id="loadingState" style="text-align:center; padding:40px; color:var(--text-secondary);">
-        Loading current research coverage...
+        Loading the list...
       </div>
 
       <div class="filters">
-        <input type="text" id="searchInput" placeholder="Search symbol or company...">
-        <input type="text" id="countryFilter" placeholder="Country...">
-        <input type="text" id="sectorFilter" placeholder="Sector...">
-        <input type="number" id="minScoreFilter" placeholder="Min score" min="0" max="100">
-        <select id="decisionFilter" aria-label="Filter by decision">
-          <option value="">All Research States</option>
-          <option value="BUY">BUY</option>
-          <option value="WATCH">WATCH</option>
-          <option value="AVOID">AVOID</option>
+        <input type="text" id="searchInput" placeholder="Search company or symbol" aria-label="Search company or symbol">
+        <button type="button" id="moreFilters" class="d-more" aria-expanded="false">Filters</button>
+        <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
+        <select id="sectorFilter" aria-label="Filter by sector"><option value="">All sectors</option></select>
+        <input type="number" id="minScoreFilter" placeholder="Min score" aria-label="Lowest score allowed, 0 to 100" min="0" max="100">
+        <select id="decisionFilter" aria-label="Filter by rating">
+          <option value="">All ratings</option>
+          <option value="BUY">Passed</option>
+          <option value="WATCH">Watch</option>
+          <option value="AVOID">Did not pass</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort the list">
+          <option value="" hidden>Sort by column</option>
+          <option value="discount_pct" selected>Biggest gap first</option>
+          <option value="quality_score">Best quality first</option>
+          <option value="value_score">Best value score first</option>
+          <option value="risk_score">Most resilient first</option>
+          <option value="company_name">Company A to Z</option>
+          <option value="region">Grouped by region</option>
         </select>
       </div>
+
+      <label id="hideFlaggedRow" class="d-hide" hidden><input type="checkbox" id="hideFlagged"><span>Hide <span id="hideFlaggedCount">0</span> with data warnings <span class="d-warn" aria-hidden="true">!</span></span></label>
 
       <div id="tableStatus" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
       <div id="tableLaneLabel" class="table-lane-label" style="display:none;"></div>
       <div class="table-container" style="overflow-x:auto;-webkit-overflow-scrolling:touch;" role="region" aria-label="Scrollable stock rankings table" tabindex="0">
-        <table class="stock-table" id="stocksTable">
-          <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Current ranked stock coverage table with sortable columns for symbol, company, country, sector, rating, scores, and price context.</caption>
+        <table class="d-table" id="stocksTable">
+          <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Current ranked stock coverage table with sortable columns for company, price, estimate, gap, scores, confidence, company size and rating.</caption>
           <thead>
             <tr>
-              <th scope="col" data-sort="ticker">Symbol</th>
               <th scope="col" data-sort="company_name">Company</th>
-              <th scope="col" data-sort="country">Country</th>
-              <th scope="col" data-sort="sector">Sector</th>
-              <th scope="col" data-sort="decision">Rating</th>
-              <th scope="col" data-sort="market_cap">Mkt Cap</th>
-              <th scope="col" data-sort="confidence">Confidence</th>
+              <th scope="col" data-sort="current_price">Price</th>
+              <th scope="col" data-sort="fair_value">Estimate</th>
+              <th scope="col" data-sort="discount_pct">Gap</th>
               <th scope="col" data-sort="value_score">Value</th>
               <th scope="col" data-sort="quality_score">Quality</th>
               <th scope="col" data-sort="risk_score">Resilience</th>
-              <th scope="col" data-sort="dip_score">Dip</th>
-              <th scope="col" data-sort="current_price">Price</th>
-              <th scope="col" data-sort="fair_value">Fair Value</th>
-              <th scope="col" data-sort="discount_pct">Discount</th>
+              <th scope="col" data-sort="dip_score">Price context</th>
+              <th scope="col" data-sort="confidence">Confidence</th>
+              <th scope="col" data-sort="market_cap">Size</th>
+              <th scope="col" data-sort="decision">Rating</th>
             </tr>
           </thead>
           <tbody id="stocksTableBody">
-            <tr><td colspan="15" style="text-align:center;padding:30px;color:var(--text-secondary);">Loading current batch...</td></tr>
+            <tr><td colspan="11" class="d-empty">Loading the list...</td></tr>
           </tbody>
         </table>
       </div>
 
+      <p class="d-note"><strong>Not financial advice.</strong> These are model results from public data, for research only. An estimate can be wrong. <span class="pro-only">The ! mark means “check data”: two sources disagree or a figure looks unusual.</span> Do your own checks before you invest. Companies marked New joined the list recently.</p>
+
       <p id="tickerInsightHint" class="ticker-insight-hint" style="display:none;">
-        Select any symbol to open the company research note.
+        Select any company to open the company research note.
       </p>
 
       <div class="export-section">
@@ -279,7 +273,7 @@
           </div>
 
           <div class="ticker-insight-meta">
-            <span id="tickerInsightDecision" class="badge badge-watch">WATCH</span>
+            <span id="tickerInsightDecision" class="badge badge-watch">Watch</span>
             <span id="tickerInsightTheme" class="ticker-insight-chip">Theme: model-driven</span>
             <span id="tickerInsightNewsTone" class="ticker-insight-chip">Tone: neutral</span>
             <span id="tickerInsightNewsFreshness" class="ticker-insight-chip">Freshness: model-estimated</span>
@@ -287,6 +281,7 @@
             <span id="tickerInsightMarketCap" class="ticker-insight-chip" style="display:none;"></span>
           </div>
 
+          <div id="noteFigures"></div>
           <p id="tickerInsightHeadline" class="ticker-insight-headline"></p>
           <div id="tickerInsightSummary" class="ticker-insight-summary"></div>
           <div id="tickerPillarBars" class="pillar-bars" style="display:none;">
@@ -306,7 +301,7 @@
               <span id="pillarValRisk" class="pillar-value-label">—</span>
             </div>
             <div class="pillar-item">
-              <span class="pillar-label">Dip</span>
+              <span class="pillar-label">Price context</span>
               <div class="pillar-track"><div id="pillarFillDip" class="pillar-fill dip" style="width:0%"></div></div>
               <span id="pillarValDip" class="pillar-value-label">—</span>
             </div>
@@ -321,16 +316,16 @@
       <section class="exchange-globe-panel" id="exchangeGlobePanel" aria-label="Exchange globe filter">
         <div class="exchange-globe-head">
           <div>
-            <h2>Global Exchange Filter</h2>
-            <p>Drag the globe and tap a dot to filter by exchange. Use chips for precise selection on dense regions.</p>
+            <h2>Filter by exchange</h2>
+            <p>Tap a dot on the globe, or pick an exchange from the list.</p>
           </div>
-          <button id="clearExchangeFilterBtn" class="btn-secondary" type="button">Show All Exchanges</button>
+          <button id="clearExchangeFilterBtn" class="btn-secondary" type="button">Show all</button>
         </div>
         <div class="exchange-globe-layout">
           <div id="exchangeGlobe" class="exchange-globe-canvas" role="img" aria-label="Interactive globe to filter exchanges"></div>
           <aside class="exchange-globe-sidebar">
             <div class="exchange-selected">
-              <span>Selected Exchange</span>
+              <span>Showing</span>
               <strong id="selectedExchangeLabel">All Exchanges</strong>
             </div>
             <div id="exchangeChipList" class="exchange-chip-list"></div>
@@ -338,24 +333,19 @@
         </div>
       </section>
 
-      <div style="margin-top: 14px; text-align: center;">
-        <a href="etfs.html" class="btn-secondary" style="position: relative; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; width: min(100%, 320px); min-width: 0; padding: 11px 20px; border-color: rgba(0, 255, 153, 0.38);">
-          <span style="display: inline-block; width: 100%; text-align: center;">Explore ETF Research Coverage</span>
-          <span style="position: absolute; top: -8px; right: -8px; font-size: 10px; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 800; color: #062b1f; background: #34d399; border: 1px solid #6ee7b7; border-radius: 999px; padding: 3px 6px; pointer-events: none;">Free</span>
-        </a>
-      </div>
+      <p class="d-note"><a href="etfs.html">See our ETF research coverage</a>. It is free.</p>
 
       <!-- Metrics Legend -->
-      <details open class="metrics-legend-panel" style="margin: 32px 0 24px; border-radius: 8px; padding: 16px;">
-        <summary class="metrics-legend-summary" style="cursor: pointer; font-weight: 600; margin-bottom: 12px; user-select: none;">Understanding the Metrics</summary>
+      <details class="metrics-legend-panel" style="margin: 32px 0 24px; border-radius: 8px; padding: 16px;">
+        <summary class="metrics-legend-summary" style="cursor: pointer; font-weight: 600; margin-bottom: 12px; user-select: none;">What the columns mean</summary>
         <div style="font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin-top: 12px;">
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Value:</strong> Quantifies undervaluation relative to intrinsic worth. Higher scores reflect deeper discounts to fair value.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Quality:</strong> Measures financial health, competitive positioning, and operational efficiency.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Resilience:</strong> Evaluates balance sheet strength and earnings stability. Higher scores indicate greater resilience in downturns.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Dip:</strong> Captures recent price weakness from historical peaks and highlights pullbacks that may be interesting for further research.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Confidence:</strong> Indicates the strength of the data behind the score on a 0 to 100 scale. Higher values reflect more complete and consistent financial data.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Discount:</strong> Current price versus estimated fair value. Positive percentages indicate undervaluation.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Research Status:</strong> BUY highlights the strongest current combination of valuation, business quality, resilience, and price context. WATCH warrants further review. AVOID sits outside the preferred range under current conditions.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Price context:</strong> Where the price sits against its past year. A fall of 15 to 35% from the high scores best. A share within 5% of its high scores low, which is why 30 is common.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Confidence:</strong> How many valuation methods could be used, how closely they agree, and how recent the accounts are. 100% is the highest.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Gap:</strong> Current price versus estimated fair value. Positive percentages indicate undervaluation.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Research Status:</strong> Passed highlights the strongest current combination of valuation, business quality, resilience, and price context. Watch means it came close. Did not pass sits outside the preferred range under current conditions.</p>
           <p class="metrics-legend-footnote" style="margin-top: 16px; padding-top: 12px; font-size: 14px;">
             Scores are model outputs for research purposes only, not advice. 
             <a href="methodology.html" style="color: var(--accent-green); text-decoration: underline;">How the model works</a> &middot; 
@@ -365,7 +355,7 @@
       </details>
       
       <p style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 14px;">
-        Data is refreshed at least once per trading day. The engine usually runs twice daily. Scores may change as new market data arrives.
+        Data is refreshed each weekday. Scores may change as new market data arrives.
         <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">How the model works</a> &middot; 
         <a href="dashboard-guide.html" style="color:var(--accent-green);text-decoration:underline;">How to use this page</a>
       </p>
@@ -404,7 +394,7 @@
   <script src="js/config.js?v=20260317b"></script>
   <script src="js/metric-definitions.js?v=20260317b"></script>
   <script src="js/metric-tooltips.js?v=20260317b"></script>
-  <script src="js/dashboard.js?v=20260519b"></script>
+  <script src="js/dashboard.js?v=20261228r7"></script>
   <script src="js/mobile-menu.js?v=20260409c"></script>
 </body>
 </html>

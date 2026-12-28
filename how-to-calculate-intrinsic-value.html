@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <meta charset="UTF-8">
+  <title>How to Calculate the Intrinsic Value of a Stock | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to calculate the intrinsic value of a stock in five steps, with the DCF formula, a worked example, and how much the answer moves when assumptions change.">
+  <meta name="author" content="Stedrok Research Team">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://stedrok.org/how-to-calculate-intrinsic-value.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Calculate the Intrinsic Value of a Stock">
+  <meta property="og:description" content="How to calculate the intrinsic value of a stock in five steps, with the DCF formula, a worked example, and how much the answer moves when assumptions change.">
+  <meta property="og:url" content="https://stedrok.org/how-to-calculate-intrinsic-value.html">
+  <meta property="og:site_name" content="Stedrok">
+  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://stedrok.org/how-to-calculate-intrinsic-value.html#article",
+  "headline": "How to Calculate the Intrinsic Value of a Stock",
+  "description": "How to calculate the intrinsic value of a stock in five steps, with the DCF formula, a worked example, and how much the answer moves when assumptions change.",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://stedrok.org/img/og-home.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://stedrok.org/#organization",
+    "name": "Stedrok",
+    "url": "https://stedrok.org/"
+  },
+  "publisher": {
+    "@id": "https://stedrok.org/#organization"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "intrinsic value"
+    },
+    {
+      "@type": "Thing",
+      "name": "discounted cash flow"
+    },
+    {
+      "@type": "Thing",
+      "name": "stock valuation"
+    }
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://stedrok.org/how-to-calculate-intrinsic-value.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the easiest way to calculate intrinsic value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A two-stage DCF needs only free cash flow per share, two growth rates, a terminal growth rate and a discount rate. The Graham number is quicker, but it ignores growth and suits fewer companies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is intrinsic value the same as market price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The market price is what buyers and sellers agree on today. Intrinsic value is an estimate of what the business is worth, and two careful people can reach different answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a DCF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is only as accurate as its inputs. Small changes to the discount rate or growth can move the result by 10% or more, so use a range and a margin of safety."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stedrok.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://stedrok.org/learn.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Calculate the Intrinsic Value of a Stock",
+      "item": "https://stedrok.org/how-to-calculate-intrinsic-value.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="auth-buttons" id="authButtons">
+          <a href="login.html" class="btn-secondary" id="loginBtn">Log In</a>
+          <a href="register.html" class="btn-primary" id="registerBtn">Start Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <article class="section section--narrow">
+      <div class="container art">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="learn.html">Learn</a> / Guides</nav>
+        <h1>How to Calculate the Intrinsic Value of a Stock</h1>
+<div class="intro">
+        <p>By <a href="authors.html">Stedrok</a> &middot; <time datetime="2026-12-28">28 December 2026</time></p>
+        <p class="lead">Intrinsic value is an estimate of what a share is worth based on the cash the business can produce, whatever the market price says today. You can work one out with a few inputs and a calculator. The hard part is choosing sensible inputs.</p>
+        <p class="disclosure"><strong>Disclosure:</strong> This article is general education only. It is not personal financial advice or a recommendation to buy or sell any security. Investing involves risk, including loss of capital. Do your own research and consider a licensed adviser.</p>
+
+</div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#the-intrinsic-value-formula">The intrinsic value formula</a><a href="#how-to-calculate-intrinsic-value-in-five-steps">How to calculate intrinsic value in five steps</a><a href="#worked-example">Worked example</a><a href="#how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to calculate intrinsic value of a stock in Excel</a><a href="#how-much-the-assumptions-matter">How much the assumptions matter</a><a href="#when-this-method-does-not-work">When this method does not work</a><a href="#what-to-do-with-the-number">What to do with the number</a><a href="#frequently-asked-questions">Frequently asked questions</a><a href="#related-guides-and-tools">Related guides and tools</a></div></details></nav>
+<div class="prose"><h2 id="the-intrinsic-value-formula">The intrinsic value formula</h2>
+<p>The usual method is a discounted cash flow (DCF) model. It adds up the cash a business should produce in future and reduces each year's amount, because money received later is worth less than money today:</p>
+<p><strong>Present value of one year's cash = cash flow &divide; (1 + discount rate)<sup>number of years</sup></strong></p>
+<p>Add the present values together, add a terminal value for everything after the forecast, then adjust for cash and debt. The result per share is your estimate.</p>
+<h2 id="how-to-calculate-intrinsic-value-in-five-steps">How to calculate intrinsic value in five steps</h2>
+<h3>1. Find free cash flow per share</h3>
+<p>Free cash flow is operating cash flow minus capital spending. Both are in the cash flow statement. Divide by diluted shares outstanding. If the latest year was unusual, use an average of three to five years.</p>
+<h3>2. Choose growth rates</h3>
+<p>Many investors use one rate for years one to five and a lower one for years six to ten, because fast growth rarely lasts. Compare your rate with what the company has achieved, and lean towards the cautious end.</p>
+<h3>3. Choose a discount rate</h3>
+<p>This is the yearly return you would need to own the stock. Many investors use 8-10% for large, steady companies and more for smaller or riskier ones. A higher rate gives a lower value.</p>
+<h3>4. Add a terminal value</h3>
+<p>After year ten, assume slow growth that continues indefinitely, usually 2-3% and no more than the long-run growth of the economy. The formula is year-ten cash flow &times; (1 + terminal growth) &divide; (discount rate &minus; terminal growth). Discount that back ten years.</p>
+<h3>5. Adjust for cash and debt</h3>
+<p>Add cash per share and subtract debt per share. What is left is the estimated value of one share.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A made-up company has free cash flow of $4.00 per share and net debt of $3.00 per share. Assume 5% growth for five years, 3% for the next five, 2% after that and a 9% discount rate.</p>
+<ul class="article-list">
+  <li><strong>Year 1:</strong> cash flow is $4.20, worth $3.85 today.</li>
+  <li><strong>Year 10:</strong> cash flow is $5.92, worth $2.50 today.</li>
+  <li><strong>All ten years together:</strong> $31.95.</li>
+  <li><strong>Terminal value, discounted to today:</strong> $36.43.</li>
+  <li><strong>Less net debt:</strong> $3.00.</li>
+</ul>
+<p>The estimate is about <strong>$65.37 per share</strong>. You can enter the same numbers in the <a href="intrinsic-value-calculator.html">intrinsic value calculator</a>, using &minus;3 for net cash, and see every year.</p>
+<h2 id="how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to calculate intrinsic value of a stock in Excel</h2>
+<p>The same model fits on one small sheet in Excel, Google Sheets or Numbers. <a href="files/intrinsic-value-template.xlsx" download>Download the free template</a>, or build it yourself:</p>
+<ol class="article-list">
+<li>In B1 to B6, enter free cash flow per share, growth for years 1-5, growth for years 6-10, terminal growth, the discount rate and net cash per share (negative for net debt).</li>
+<li>Number the years 1 to 10 in A9 to A18.</li>
+<li>In B9 enter <code>=B1*(1+B2)</code>. In B10 to B13, multiply the cell above by <code>(1+$B$2)</code>. In B14 to B18, multiply it by <code>(1+$B$3)</code>.</li>
+<li>In C9 enter <code>=B9/(1+$B$5)^A9</code> and copy it down to C18.</li>
+<li>In C19, the terminal value, enter <code>=B18*(1+B4)/(B5-B4)/(1+B5)^10</code>.</li>
+<li>In C20, the estimate, enter <code>=SUM(C9:C19)+B6</code>.</li>
+</ol>
+<p>With the numbers from the example above, C20 shows about $65.37.</p>
+<h2 id="how-much-the-assumptions-matter">How much the assumptions matter</h2>
+<p>Change one input at a time and the answer moves a lot:</p>
+<div class="table-wrap"><table class="guide-table"><thead><tr><th scope="col">Change</th><th scope="col">Estimated value</th></tr></thead><tbody>
+<tr><td>Starting case</td><td>$65.37</td></tr>
+<tr><td>Discount rate 8% instead of 9%</td><td>$77.10</td></tr>
+<tr><td>Discount rate 10% instead of 9%</td><td>$56.59</td></tr>
+<tr><td>First five years grow 3% instead of 5%</td><td>$59.77</td></tr>
+<tr><td>First five years grow 7% instead of 5%</td><td>$71.39</td></tr>
+</tbody></table></div>
+<p>So treat intrinsic value as a range. Run a cautious case and a hopeful case, and be wary if the stock only looks cheap in the hopeful one.</p>
+<h2 id="when-this-method-does-not-work">When this method does not work</h2>
+<ul class="article-list">
+  <li><strong>Companies with negative or erratic cash flow:</strong> there is nothing stable to project.</li>
+  <li><strong>Banks and insurers:</strong> debt is part of how they operate, so free cash flow means little. Investors often look at book value and return on equity instead.</li>
+  <li><strong>Cyclical companies at a peak or a low:</strong> starting from one extreme year skews everything after it.</li>
+</ul>
+<h2 id="what-to-do-with-the-number">What to do with the number</h2>
+<p>Compare it with the share price and leave room for error. The gap between the two is the <a href="what-is-margin-of-safety.html">margin of safety</a>. Then check whether the business is sound, because a low price can be a fair price for a company in decline. Our guide to <a href="value-trap-warning-signs.html">value traps</a> covers the warning signs.</p>
+
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <h3>What is the easiest way to calculate intrinsic value?</h3><p>A two-stage DCF needs only free cash flow per share, two growth rates, a terminal growth rate and a discount rate. The Graham number is quicker, but it ignores growth and suits fewer companies.</p><h3>Is intrinsic value the same as market price?</h3><p>No. The market price is what buyers and sellers agree on today. Intrinsic value is an estimate of what the business is worth, and two careful people can reach different answers.</p><h3>How accurate is a DCF?</h3><p>It is only as accurate as its inputs. Small changes to the discount rate or growth can move the result by 10% or more, so use a range and a margin of safety.</p>
+        <h2 id="related-guides-and-tools">Related guides and tools</h2>
+        <ul class="article-list"><li><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a></li><li><a href="what-is-margin-of-safety.html">What Is Margin of Safety in Investing?</a></li><li><a href="free-cash-flow-yield.html">Free Cash Flow Yield Explained</a></li><li><a href="how-to-pick-stocks.html">How to Pick Stocks: A Checklist for Long-Term Investors</a></li></ul>
+      </div>
+</div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-left">
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
+</body>
+</html>

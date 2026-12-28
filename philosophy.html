@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
     <meta charset="UTF-8">
   <title>Investment Philosophy for Long-Term Investors | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,12 +26,8 @@
   <meta name="twitter:description" content="A transparent, disciplined framework for long-term value investors who want to avoid concentration risk and guesswork.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,94 +81,14 @@
     ]
   }
   </script>
-
-  <style>
-    .page-main { padding: 40px 0; }
-    .section--narrow { max-width: 900px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 42px; margin-bottom: 24px; }
-    .section--narrow h2 { font-size: 28px; margin-top: 40px; margin-bottom: 16px; color: var(--text-primary); }
-    .section--narrow h3 { font-size: 22px; margin-top: 26px; margin-bottom: 10px; color: var(--text-primary); }
-    .section--narrow p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 17px; }
-    .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 32px; line-height: 1.8; }
-    .highlight-box {
-      margin: 28px 0;
-      padding: 20px 24px;
-      border-radius: 10px;
-      border-left: 4px solid var(--accent-green);
-      background: rgba(var(--bg-elevated-rgb), 0.55);
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--text-secondary);
-    }
-    .risk-box {
-      border-left-color: #facc15;
-      background: rgba(var(--accent-amber-rgb, 245, 158, 11), 0.10);
-    }
-    .broker-list {
-      margin: 16px 0 10px;
-      padding-left: 24px;
-      list-style: disc;
-    }
-    .broker-list li {
-      margin: 8px 0;
-      color: var(--text-secondary);
-    }
-    .broker-list li::marker {
-      color: var(--accent-green);
-    }
-    .pillars-inline {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .philosophy-pull-quote {
-      margin: 20px auto 16px;
-      padding: 24px 26px;
-      border-radius: 14px;
-      border: 1px solid rgba(var(--accent-green-rgb, 74, 222, 128), 0.35);
-      border-left: 4px solid var(--accent-green);
-      background: linear-gradient(135deg, rgba(var(--accent-green-rgb, 74, 222, 128), 0.10), rgba(59, 130, 246, 0.08));
-      max-width: 780px;
-    }
-    .philosophy-pull-quote p {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.8;
-      color: var(--text-primary);
-      font-style: italic;
-    }
-    .philosophy-pull-quote cite {
-      display: block;
-      margin-top: 10px;
-      font-size: 13px;
-      font-style: normal;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent-green);
-    }
-@media (max-width: 768px) {
-      .section--narrow h1 { font-size: 32px; }
-      .section--narrow h2 { font-size: 24px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .section--narrow h1 { font-size: 26px; }
-      .section--narrow h2 { font-size: 20px; }
-      .philosophy-pull-quote p { font-size: 17px; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -180,10 +96,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html" class="active">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -196,22 +112,25 @@
 
   <main class="page-main" id="main">
     <section class="section section--narrow">
-      <div class="container">
+      <div class="container art">
         <h1>Our Investment Philosophy</h1>
+<div class="intro">
           <blockquote class="philosophy-pull-quote">
           <p>“Price is what you pay. Value is what you get.”</p>
           <cite>Warren Buffett</cite>
         </blockquote>
-        <p style="margin-top:0;max-width:760px;">Stedrok exists to make the gap between those two things visible - systematically, at scale, every trading day.</p>
-        <p class="author-byline" style="margin-top:10px; color:var(--text-secondary); font-size:14px;">By <a href="authors.html" style="color:var(--accent-green); text-decoration:underline;">Stedrok Research Team</a></p>
+        <p>Stedrok exists to make the gap between those two things visible - systematically, at scale, every trading day.</p>
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
         <p class="lead">
           Value investing has a consistent logic: identify businesses trading at a genuine discount to their long-run worth, and hold until the gap closes. The difficulty has never been the theory — it has been running those checks reliably across thousands of companies without institutional infrastructure. That is what Stedrok does.
         </p>
 
-                  <div style="padding:24px 28px;background:rgba(var(--accent-green-rgb, 74, 222, 128), 0.06);border:1px solid rgba(var(--accent-green-rgb, 74, 222, 128), 0.2);border-radius:12px;margin:32px 0;">
-            <p style="font-size:16px;color:var(--text-secondary);line-height:1.8;margin:0;"><strong style="color:var(--accent-green);">The core belief:</strong> Most companies trading on public markets at any given moment are priced approximately correctly. A small number are not. The task of a value investor is not to predict the future — it is to identify that small number of companies where the current price represents a genuine discount to long-run intrinsic worth, and where the business is strong enough to survive until the market recognises it.</p>
+                  <div>
+            <p><strong>The core belief:</strong> Most companies trading on public markets at any given moment are priced approximately correctly. A small number are not. The task of a value investor is not to predict the future — it is to identify that small number of companies where the current price represents a genuine discount to long-run intrinsic worth, and where the business is strong enough to survive until the market recognises it.</p>
           </div>
-        <h2>The Case for Looking Beyond Index Concentration</h2>
+        </div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#the-case-for-looking-beyond-index-concentration">The Case for Looking Beyond Index Concentration</a><a href="#which-value-investing-strategies-work-over-the-long-term">Which value investing strategies work over the long term?</a><a href="#what-stedrok-does-instead">What Stedrok Does Instead</a><a href="#how-investors-use-stedrok">How Investors Use Stedrok</a><a href="#a-rules-based-framework-not-a-black-box">A Rules-Based Framework, Not a Black Box</a><a href="#what-stedrok-is-and-what-it-is-not">What Stedrok Is and What It Is Not</a></div></details></nav>
+<div class="prose"><h2 id="the-case-for-looking-beyond-index-concentration">The Case for Looking Beyond Index Concentration</h2>
         <p>
           Most investors are told that broad index funds give simple diversification.
           In practice, a large share of the S&amp;P 500 today sits in a small group of mega-cap names.
@@ -229,10 +148,15 @@
           </p>
         </div>
 
-        <h2>What Stedrok Does Instead</h2>
+        <h2 id="which-value-investing-strategies-work-over-the-long-term">Which value investing strategies work over the long term?</h2>
+<p>
+No strategy works all the time. Value shares have had long good spells and long poor ones, including much of the 2010s, when growth companies did better.
+What a value investor can control is the process: pay less than a cautious estimate of worth, avoid weak balance sheets, spread the risk, and be patient.
+</p>
+<h2 id="what-stedrok-does-instead">What Stedrok Does Instead</h2>
         <p>
-          Stedrok tracks 5,900+ listed companies across major markets.
-          Twice each trading day our automated engine refreshes prices and fundamentals, then applies a disciplined model that scores every stock on four simple ideas:
+          Stedrok tracks 5,000+ listed companies across major markets.
+          Each weekday our automated engine refreshes prices and fundamentals, then applies a disciplined model that scores every stock on four simple ideas:
           <span class="pillars-inline">value</span>,
           <span class="pillars-inline">quality</span>,
           <span class="pillars-inline">resilience</span>,
@@ -250,10 +174,10 @@
           </p>
         </div>
 
-        <h2>How Investors Use Stedrok</h2>
+        <h2 id="how-investors-use-stedrok">How Investors Use Stedrok</h2>
         <p>
           Stedrok is a research engine, not a tip sheet.
-          The model narrows the field and gives a clear written explanation for each score.
+          The model narrows the field and shows the scores behind each result.
           You then run your own two or three minute sanity check on news and filings and decide if the idea deserves deeper work.
         </p>
         <p>
@@ -261,10 +185,10 @@
         </p>
 
 
-        <h2>A Rules-Based Framework, Not a Black Box</h2>
+        <h2 id="a-rules-based-framework-not-a-black-box">A Rules-Based Framework, Not a Black Box</h2>
         <p>
-          The scoring model is fully transparent.
-          <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">The Methodology page</a> shows the pillars, the inputs behind them and how they roll up into a simple rating such as Buy, Watch, or Avoid.
+          The scoring model is published in outline.
+          <a href="methodology.html">The Methodology page</a> shows the pillars, the inputs behind them and how they roll up into a simple rating such as Passed, Watch or Did not pass.
           Every company shares the same rule set which keeps the process repeatable.
         </p>
         <p>
@@ -273,10 +197,10 @@
           The result is a cleaner rule book that focuses on what actually matters to a long-term value investor.
         </p>
 
-        <h2>What Stedrok Is and What It Is Not</h2>
+        <h2 id="what-stedrok-is-and-what-it-is-not">What Stedrok Is and What It Is Not</h2>
         <p>
           Stedrok is an independent stock research platform for value-oriented investors.
-          It is a quantitative filter backed by real data and a clear written explanation for every rated company.
+          It is a quantitative filter backed by real data and a short note on each company.
         </p>
         <p>
           Stedrok is not personal financial advice and it is not a trading signal service.
@@ -292,17 +216,18 @@
           </p>
         </div>
       </div>
+</div>
     </section>
 
-  <section class="cta-section" style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);">
+  <section class="cta-section">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   </main>
@@ -311,24 +236,14 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -336,7 +251,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

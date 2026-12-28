@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <title>Value Investing Playbooks for Long-Term Investors | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn value investing with practical playbooks on cash flow yield, value traps, balance sheet risk and disciplined BUY or WATCH decision-making.">
+  <meta name="description" content="Learn value investing with practical playbooks on cash flow yield, value traps, balance sheet risk and disciplined decision-making.">
   <meta name="author" content="Stedrok">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://stedrok.org/learn.html">
@@ -26,12 +26,8 @@
   <meta name="twitter:description" content="Practical value investing playbooks with direct links to glossary terms, methodology gates, and demo workflow.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
 {
@@ -105,71 +101,14 @@
   ]
 }
   </script>
-
-  <style>
-    .page-main { padding: 60px 0; }
-    .section--narrow { max-width: 920px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 42px; margin-bottom: 20px; line-height: 1.2; }
-    .section--narrow h2 { font-size: 28px; margin-top: 36px; margin-bottom: 14px; color: var(--text-primary); }
-    .section--narrow h3 { font-size: 20px; margin-top: 20px; margin-bottom: 8px; color: var(--text-primary); }
-    .section--narrow p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 17px; }
-    .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 34px; line-height: 1.7; }
-    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 18px; margin: 18px 0 12px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 24px; }
-    .card h3 { margin-top: 0; font-size: 24px; }
-    .card p { margin-bottom: 10px; font-size: 16px; }
-    .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(280px, 1fr)); gap: 18px; margin: 20px 0; }
-    .hub-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 22px; }
-    .hub-card h3 { margin-top: 0; margin-bottom: 10px; font-size: 22px; line-height: 1.35; }
-    .intent-label {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 255, 153, 0.22);
-      background: rgba(0, 255, 153, 0.08);
-      color: var(--text-primary);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-    .hub-links { margin-top: 12px; font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
-    .hub-links a { color: var(--accent-green); text-decoration: underline; }
-    .hub-cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .hub-cta { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
-    .small-note { font-size: 15px; color: var(--text-secondary); margin-top: 22px; }
-    .faq-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; }
-    .faq-card h3 { margin-top: 0; margin-bottom: 8px; }
-    .faq-card p { margin: 0; }
-    .callout { margin-top: 26px; border: 1px solid rgba(0, 255, 153, 0.22); background: rgba(0, 255, 153, 0.06); border-radius: 10px; padding: 16px 18px; color: var(--text-primary); }
-    .list-clean { margin-left: 20px; color: var(--text-secondary); line-height: 1.8; }
-    .list-clean li { margin-bottom: 8px; }
-    @media (max-width: 900px) { .card-grid, .hub-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 768px) {
-      .section--narrow h1 { font-size: 34px; }
-      .section--narrow h2 { font-size: 24px; }
-      .section--narrow p { font-size: 16px; }
-      .lead { font-size: 18px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .section--narrow h1 { font-size: 26px; }
-      .section--narrow h2 { font-size: 20px; }
-      .lead { font-size: 16px; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -177,10 +116,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="learn.html" class="active">Learn</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -191,20 +130,23 @@
     </div>
   </header>
   <main class="page-main" id="main">
-    <section class="section section--narrow">
+    <section class="section learn">
       <div class="container">
         <h1>Learn Value Investing with Practical Investor Playbooks</h1>
-        <p class="author-byline" style="margin-top:10px; color:var(--text-secondary); font-size:14px;">By <a href="authors.html" style="color:var(--accent-green); text-decoration:underline;">Stedrok Research Team</a></p>
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
         <p class="lead">
           The Stedrok Learn Hub is built for long-term investors who want a repeatable research process.
           It combines core principles with practical playbooks linked directly to the glossary, methodology, and live demo workflow.
         </p>
 
-        <h2>How to Use This Hub</h2>
+        <a class="feat" href="how-to-find-undervalued-stocks.html"><span><b>Start with this guide</b><strong>How to find undervalued stocks</strong><small>Six steps, from a cheap-looking list to a margin of safety, with a worked example.</small></span>
+<svg viewBox="0 0 520 260" role="img" aria-label="Illustration: a share price moving above and below its estimated value. The shaded part is where the price is below the estimate."><path class="f" d="M196 110C232 150 262 206 306 200S372 142 404 110Z"/><path class="e" d="M0 110H520"/><path class="l" d="M0 84C40 40 84 34 118 52S168 82 196 110C232 150 262 206 306 200S372 142 404 110S470 62 520 70"/><text x="0" y="134">Estimated value</text><text x="520" y="52" text-anchor="end">Price</text><text class="s" x="304" y="164" text-anchor="middle">Priced below</text></svg></a>
+
+        <h2>New to investing in stocks? Start here</h2>
         <ul class="list-clean">
-          <li>Start with core principles, then move into the playbooks that match your current decision problem.</li>
-          <li>Use glossary links for term precision, then cross-check each idea against the scoring framework in Methodology.</li>
-          <li>Validate every concept against real examples in the Demo before applying it to portfolio decisions.</li>
+          <li>Read <a href="value-investing-for-beginners.html">value investing for beginners</a>. It covers the main ideas in plain words.</li>
+          <li>Look up any term you do not know in the <a href="value-investing-glossary.html">glossary</a>.</li>
+          <li>See the ideas used on real companies in the <a href="demo.html">demo</a>.</li>
         </ul>
 
         <h2>Core Concepts to Anchor Every Decision</h2>
@@ -223,231 +165,58 @@
           </article>
           <article class="card">
             <h3>How Stedrok Applies This</h3>
-            <p>Stedrok combines value, quality, resilience, and price context to support disciplined BUY or WATCH investment decisions.</p>
+            <p>Stedrok combines value, quality, resilience, and price context to support disciplined research.</p>
           </article>
         </div>
 
-        <p style="font-size:13px;color:var(--text-muted);border-left:3px solid rgba(239,68,68,0.4);padding:6px 10px;margin:16px 0 12px;">Research only &#8212; not financial advice. BUY and WATCH are model research states, not personal investment recommendations.</p>
-        <h2>Free Valuation Calculators</h2>
+        <p>Research only &#8212; not financial advice. Passed and Watch are model research states, not personal investment recommendations.</p>
+        <h2 id="free-tools">Free Valuation Calculators</h2>
         <p>Work through the numbers yourself. Each calculator runs in your browser, shows a worked example and explains when the method breaks down.</p>
-        <div class="hub-grid">
-          <article class="hub-card">
-            <span class="intent-label">Calculator</span>
-            <h3>Intrinsic Value Calculator (DCF)</h3>
-            <p>Two-stage discounted cash flow with a year-by-year table and the margin of safety at today's price.</p>
-            <div class="hub-cta-row">
-              <a href="intrinsic-value-calculator.html" class="btn-primary hub-cta">Open calculator</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Calculator</span>
-            <h3>Graham Number Calculator</h3>
-            <p>Benjamin Graham's defensive-investor price ceiling from earnings and book value per share.</p>
-            <div class="hub-cta-row">
-              <a href="graham-number-calculator.html" class="btn-primary hub-cta">Open calculator</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Calculator</span>
-            <h3>ROIC Calculator</h3>
-            <p>Return on invested capital from EBIT, tax, debt, equity and cash, with what counts as good.</p>
-            <div class="hub-cta-row">
-              <a href="roic-calculator.html" class="btn-primary hub-cta">Open calculator</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Calculator</span>
-            <h3>Margin of Safety Calculator</h3>
-            <p>Compare price with your value estimate and find the maximum price for the margin you want.</p>
-            <div class="hub-cta-row">
-              <a href="margin-of-safety-calculator.html" class="btn-primary hub-cta">Open calculator</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Calculator</span>
-            <h3>Altman Z-Score Calculator</h3>
-            <p>Quick balance-sheet distress check with both the original and Z'' models.</p>
-            <div class="hub-cta-row">
-              <a href="altman-z-score-calculator.html" class="btn-primary hub-cta">Open calculator</a>
-            </div>
-          </article>
+        <div class="linkrow lk3">
+          <a href="intrinsic-value-calculator.html"><h3>Intrinsic Value Calculator (DCF)</h3><p>Two-stage discounted cash flow with a year-by-year table and the margin of safety at today's price.</p></a>
+          <a href="graham-number-calculator.html"><h3>Graham Number Calculator</h3><p>Benjamin Graham's defensive-investor price ceiling from earnings and book value per share.</p></a>
+          <a href="roic-calculator.html"><h3>ROIC Calculator</h3><p>Return on invested capital from EBIT, tax, debt, equity and cash, with what counts as good.</p></a>
+          <a href="margin-of-safety-calculator.html"><h3>Margin of Safety Calculator</h3><p>Compare price with your value estimate and find the maximum price for the margin you want.</p></a>
+          <a href="altman-z-score-calculator.html"><h3>Altman Z-Score Calculator</h3><p>Quick balance-sheet distress check with both the original and Z'' models.</p></a>
         </div>
 
         <h2>In-Depth Guides</h2>
-        <div class="hub-grid">
-          <article class="hub-card">
-            <span class="intent-label">Guide</span>
-            <h3>How to Find Undervalued Stocks</h3>
-            <p>A six-step screening process from cheap-looking list to margin of safety, with a worked example.</p>
-            <div class="hub-cta-row">
-              <a href="how-to-find-undervalued-stocks.html" class="btn-primary hub-cta">Read the guide</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Guide</span>
-            <h3>Value Traps: 9 Warning Signs</h3>
-            <p>The checks that separate a genuine bargain from a stock that is cheap for a reason.</p>
-            <div class="hub-cta-row">
-              <a href="value-trap-warning-signs.html" class="btn-primary hub-cta">Read the guide</a>
-            </div>
-          </article>
-          <article class="hub-card">
-            <span class="intent-label">Guide</span>
-            <h3>Free Cash Flow Yield Explained</h3>
-            <p>Formula, what counts as a good level, and the pitfalls that make the number misleading.</p>
-            <div class="hub-cta-row">
-              <a href="free-cash-flow-yield.html" class="btn-primary hub-cta">Read the guide</a>
-            </div>
-          </article>
+        <div class="linkrow lk3">
+          <a href="how-to-calculate-intrinsic-value.html"><h3>How to Calculate the Intrinsic Value of a Stock</h3><p>Discount future cash flow, step by step.</p></a>
+          <a href="what-is-margin-of-safety.html"><h3>What Is Margin of Safety in Investing?</h3><p>Why value investors leave room for error.</p></a>
+          <a href="what-is-the-graham-number.html"><h3>What Is the Graham Number?</h3><p>A quick price ceiling, and when to ignore it.</p></a>
+          <a href="lists/stocks-below-intrinsic-value.html"><h3>Stocks Trading Below Intrinsic Value</h3><p>Ten examples from one past screening run, with debt and quality.</p></a>
+          <a href="lists/stocks-below-graham-number.html"><h3>Stocks Below Their Graham Number</h3><p>Six examples from one past date, with the working.</p></a>
+          <a href="what-is-a-good-roic.html"><h3>What Is a Good ROIC?</h3><p>How to judge return on invested capital.</p></a>
+          <a href="value-investing-for-beginners.html"><h3>Value Investing for Beginners</h3><p>The main ideas and a simple way to start.</p></a>
+          <a href="how-to-pick-stocks.html"><h3>How to Pick Stocks: A Checklist for Long-Term Investors</h3><p>Ten checks to run before you decide.</p></a>
+          <a href="how-to-find-undervalued-stocks.html"><h3>How to Find Undervalued Stocks</h3><p>A six-step screening process from cheap-looking list to margin of safety, with a worked example.</p></a>
+          <a href="value-trap-warning-signs.html"><h3>Value Traps: 9 Warning Signs</h3><p>The checks that separate a genuine bargain from a stock that is cheap for a reason.</p></a>
+          <a href="free-cash-flow-yield.html"><h3>Free Cash Flow Yield Explained</h3><p>Formula, what counts as a good level, and the pitfalls that make the number misleading.</p></a>
         </div>
 
         <h2>Practical Investing Playbooks</h2>
         <p>
           Each playbook addresses a practical investor decision. Every guide links directly to glossary definitions, methodology gates, and the hands-on demo workflow.
         </p>
-        <div class="hub-grid">
-          <article class="hub-card">
-            <span class="intent-label">Cash Flow and Valuation</span>
-            <h3>How to Read Free Cash Flow Yield Without Overpaying for Growth</h3>
-            <p>Separate high-quality cash generation from one-off spikes. Pair free cash flow yield with reinvestment quality, capital intensity, and valuation discipline before sizing.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>,
-              <a href="value-investing-glossary.html#free-cash-flow-yield">Free Cash Flow Yield</a>,
-              <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+        <div class="plays">
+          <details><summary><h3>How to Read Free Cash Flow Yield Without Overpaying for Growth</h3></summary><p>Separate high-quality cash generation from one-off spikes. Pair free cash flow yield with reinvestment quality, capital intensity, and valuation discipline before sizing.</p><p>Glossary terms: <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>, <a href="value-investing-glossary.html#free-cash-flow-yield">Free Cash Flow Yield</a>, <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Trap Detection</span>
-            <h3>How to Avoid Value Traps When a Stock Looks Cheap</h3>
-            <p>Distinguish temporary sentiment pressure from structural deterioration. Focus on balance sheet stress, cash conversion, and weakening business quality behind low multiples.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#pe-ratio">Price to Earnings Ratio</a>,
-              <a href="value-investing-glossary.html#drawdown">Drawdown</a>,
-              <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Avoid Value Traps When a Stock Looks Cheap</h3></summary><p>Distinguish temporary sentiment pressure from structural deterioration. Focus on balance sheet stress, cash conversion, and weakening business quality behind low multiples.</p><p>Glossary terms: <a href="value-investing-glossary.html#pe-ratio">Price to Earnings Ratio</a>, <a href="value-investing-glossary.html#drawdown">Drawdown</a>, <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Balance Sheet Risk</span>
-            <h3>How to Judge Balance Sheet Risk Before You Average Down</h3>
-            <p>Evaluate leverage, liquidity coverage, and refinancing pressure before adding to a declining position. Cheap entry points do not offset fragile capital structures.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>,
-              <a href="value-investing-glossary.html#current-ratio">Current Ratio</a>,
-              <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Judge Balance Sheet Risk Before You Average Down</h3></summary><p>Evaluate leverage, liquidity coverage, and refinancing pressure before adding to a declining position. Cheap entry points do not offset fragile capital structures.</p><p>Glossary terms: <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>, <a href="value-investing-glossary.html#current-ratio">Current Ratio</a>, <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Valuation Ranges</span>
-            <h3>How to Interpret Discount to Estimated Value as a Range</h3>
-            <p>Treat discount signals as a probability range across base, bull, and downside cases. Decision quality improves when valuation is tied to evidence strength and resilience risk.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>,
-              <a href="value-investing-glossary.html#free-cash-flow-yield">Free Cash Flow Yield</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Interpret Discount to Estimated Value as a Range</h3></summary><p>Treat discount signals as a probability range across base, bull, and downside cases. Decision quality improves when valuation is tied to evidence strength and resilience risk.</p><p>Glossary terms: <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>, <a href="value-investing-glossary.html#free-cash-flow-yield">Free Cash Flow Yield</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Drawdown Analysis</span>
-            <h3>How to Separate Temporary Drawdowns from Structural Decline</h3>
-            <p>Use drawdown context with cash flow and profitability quality to avoid catching falling knives. A lower price helps only if business durability remains intact.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#drawdown">Drawdown</a>,
-              <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>,
-              <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Separate Temporary Drawdowns from Structural Decline</h3></summary><p>Use drawdown context with cash flow and profitability quality to avoid catching falling knives. A lower price helps only if business durability remains intact.</p><p>Glossary terms: <a href="value-investing-glossary.html#drawdown">Drawdown</a>, <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>, <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Quality Confirmation</span>
-            <h3>How to Use ROE with Cash Flow Quality to Confirm Strength</h3>
-            <p>High ROE can be strong or misleading depending on leverage and cash conversion. Confirm quality by testing whether reported profitability translates into repeatable free cash flow.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>,
-              <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>,
-              <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Use ROE with Cash Flow Quality to Confirm Strength</h3></summary><p>High ROE can be strong or misleading depending on leverage and cash conversion. Confirm quality by testing whether reported profitability translates into repeatable free cash flow.</p><p>Glossary terms: <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>, <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>, <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Capital Allocation</span>
-            <h3>How to Evaluate Management Capital Allocation Discipline</h3>
-            <p>Assess whether cash is allocated to high-return reinvestment, prudent debt reduction, and shareholder-aware policy. Strong allocation compounds intrinsic value over time.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>,
-              <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>,
-              <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Evaluate Management Capital Allocation Discipline</h3></summary><p>Assess whether cash is allocated to high-return reinvestment, prudent debt reduction, and shareholder-aware policy. Strong allocation compounds intrinsic value over time.</p><p>Glossary terms: <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>, <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>, <a href="value-investing-glossary.html#debt-to-equity">Debt to Equity Ratio</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Long-Term Portfolio Strategy</span>
-            <h3>How to Build a Long-Term Value Portfolio: A Complete Guide</h3>
-            <p>A step-by-step framework for constructing a concentrated, quality-first portfolio. Covers position sizing, diversification logic, entry discipline, and how to hold through volatility without abandoning the thesis.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>,
-              <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>,
-              <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="guide-long-term-value-portfolio.html" class="btn-primary hub-cta">Read Full Guide</a>
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Build a Long-Term Value Portfolio: A Complete Guide</h3></summary><p>A step-by-step framework for constructing a concentrated, quality-first portfolio. Covers position sizing, diversification logic, entry discipline, and how to hold through volatility without abandoning the thesis.</p><p>Glossary terms: <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>, <a href="value-investing-glossary.html#free-cash-flow">Free Cash Flow</a>, <a href="value-investing-glossary.html#return-on-equity">Return on Equity</a>.</p><p><a href="guide-long-term-value-portfolio.html">Read the full guide</a>, or see <a href="methodology.html">how the model checks this</a>.</p></details>
 
-          <article class="hub-card">
-            <span class="intent-label">Execution Discipline</span>
-            <h3>How to Turn WATCH Candidates into Disciplined BUY Decisions</h3>
-            <p>Upgrade from WATCH to BUY only when valuation support, evidence quality, and risk posture align. Use pre-defined triggers to avoid impulsive decision drift.</p>
-            <p class="hub-links">
-              Glossary terms:
-              <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>,
-              <a href="value-investing-glossary.html#drawdown">Drawdown</a>,
-              <a href="value-investing-glossary.html#current-ratio">Current Ratio</a>.
-            </p>
-            <div class="hub-cta-row">
-              <a href="methodology.html" class="btn-secondary hub-cta">Apply in Methodology</a>
-              <a href="demo.html" class="btn-primary hub-cta">Try in Demo</a>
-            </div>
-          </article>
+          <details><summary><h3>How to Review a Company on Your Watchlist</h3></summary><p>Write down beforehand what would change your mind about price, evidence and risk. Check against that list, so that a price move alone does not decide for you.</p><p>Glossary terms: <a href="value-investing-glossary.html#margin-of-safety">Margin of Safety</a>, <a href="value-investing-glossary.html#drawdown">Drawdown</a>, <a href="value-investing-glossary.html#current-ratio">Current Ratio</a>.</p><p>See <a href="methodology.html">how the model checks this</a> or <a href="demo.html">try it in the demo</a>.</p></details>
         </div>
 
         <div class="callout">
@@ -456,17 +225,17 @@
 
 
         <!-- Sector Stock Pages -->
-        <h2 style="margin-top:48px;">Explore Stocks by Sector</h2>
-        <p style="font-size:15px;color:var(--text-secondary);margin-bottom:20px;">Browse AI-screened value picks across 8 sectors. Each sector page highlights the top fundamental-scoring companies from Stedrok's 5,900+ global stock universe.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;">
-          <a href="sector-basic-materials.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">⛏️ Basic Materials</a>
-          <a href="sector-communication-services.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">📡 Communication Services</a>
-          <a href="sector-consumer-cyclical.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">🛍️ Consumer Cyclical</a>
-          <a href="sector-consumer-defensive.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">🛒 Consumer Defensive</a>
-          <a href="sector-financial-services.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">🏦 Financial Services</a>
-          <a href="sector-healthcare.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">🏥 Healthcare</a>
-          <a href="sector-industrials.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">🏭 Industrials</a>
-          <a href="sector-technology.html" style="padding:9px 16px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:14px;font-weight:600;color:var(--text-primary);text-decoration:none;">💻 Technology</a>
+        <h2>Explore Stocks by Sector</h2>
+        <p>See sample companies from 8 sectors. Each sector page highlights the top fundamental-scoring companies from the 5,000+ companies Stedrok tracks.</p>
+        <div class="linkrow">
+          <a href="sector-basic-materials.html">Basic Materials</a>
+          <a href="sector-communication-services.html">Communication Services</a>
+          <a href="sector-consumer-cyclical.html">Consumer Cyclical</a>
+          <a href="sector-consumer-defensive.html">Consumer Defensive</a>
+          <a href="sector-financial-services.html">Financial Services</a>
+          <a href="sector-healthcare.html">Healthcare</a>
+          <a href="sector-industrials.html">Industrials</a>
+          <a href="sector-technology.html">Technology</a>
         </div>
         <h2>Quick FAQ</h2>
         <div class="faq-card"><h3>What does value investing focus on?</h3><p>Durable fundamentals, sensible pricing, and downside risk control over the long run.</p></div>
@@ -474,27 +243,27 @@
         <div class="faq-card"><h3>Why does margin of safety matter?</h3><p>It provides a cushion when assumptions are imperfect or macro conditions become unfavorable.</p></div>
 
         <p class="small-note">
-          Related pages: <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">Methodology</a> &middot;
-          <a href="philosophy.html" style="color:var(--accent-green);text-decoration:underline;">Philosophy</a> &middot;
-          <a href="demo.html" style="color:var(--accent-green);text-decoration:underline;">Demo</a> &middot;
-          <a href="dashboard-guide.html" style="color:var(--accent-green);text-decoration:underline;">Dashboard Guide</a> &middot;
-          <a href="guide-long-term-value-portfolio.html" style="color:var(--accent-green);text-decoration:underline;">Long-Term Portfolio Guide</a> &middot;
-          <a href="etfs.html" style="color:var(--accent-green);text-decoration:underline;">ETF Ideas and Guide</a> &middot;
-          <a href="value-investing-glossary.html" style="color:var(--accent-green);text-decoration:underline;">Glossary</a> &middot;
-          <a href="research-trust-disclosures.html" style="color:var(--accent-green);text-decoration:underline;">Trust and Disclosures</a>
+          Related pages: <a href="methodology.html">Methodology</a> &middot;
+          <a href="philosophy.html">Philosophy</a> &middot;
+          <a href="demo.html">Demo</a> &middot;
+          <a href="dashboard-guide.html">Dashboard Guide</a> &middot;
+          <a href="guide-long-term-value-portfolio.html">Long-Term Portfolio Guide</a> &middot;
+          <a href="etfs.html">ETF Ideas and Guide</a> &middot;
+          <a href="value-investing-glossary.html">Glossary</a> &middot;
+          <a href="research-trust-disclosures.html">Trust and Disclosures</a>
         </p>
       </div>
     </section>
 
-  <section class="cta-section" style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);">
+  <section class="cta-section">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   </main>
@@ -503,31 +272,21 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
 </body>
 </html>

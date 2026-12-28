@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <title>Transparent Value Stock Scoring Methodology | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,6 @@
         content="Learn how Stedrok ranks stocks: transparent scoring across valuation, quality, resilience and price context using Core and AI Hybrid processes.">
   <meta name="author" content="Stedrok">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="keywords"
-        content="stock screener methodology, value investing model, fundamental scoring, downside risk framework">
 
   <link rel="canonical" href="https://stedrok.org/methodology.html">
   <link rel="alternate" hreflang="en" href="https://stedrok.org/methodology.html">
@@ -36,13 +34,8 @@
   <meta name="twitter:description" content="Learn how Stedrok ranks stocks: transparent scoring across valuation, quality, resilience and price context using Core and AI Hybrid processes.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <!-- JSON-LD: TechArticle / methodology -->
   <script type="application/ld+json">
@@ -126,97 +119,14 @@
     ]
   }
   </script>
-  <style>
-    /* Hero section */
-    .hero-inner { max-width: 800px; margin: 0 auto; text-align: center; }
-    .hero h1 { font-size: 42px; margin-bottom: 20px; }
-    .hero-tagline { font-size: 20px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.6; }
-    .hero-subtext { font-size: 15px; color: var(--text-secondary); font-style: italic; opacity: 0.85; }
-
-    /* Section layouts */
-    .section--border-top { border-top: 1px solid var(--border-color); }
-    .section h2 { font-size: 32px; margin-bottom: 20px; }
-    .section-lead { font-size: 18px; color: var(--text-secondary); text-align: center; max-width: 700px; margin: 0 auto 48px; line-height: 1.7; }
-
-    /* Four pillars grid */
-    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
-    .pillar-card { padding: 32px; border-radius: 12px; border: 1px solid; background: var(--bg-card); }
-    .pillar-card h3 { margin-bottom: 16px; font-size: 22px; }
-    .pillar-card p { color: var(--text-secondary); margin-bottom: 14px; line-height: 1.8; }
-    .pillar-note { font-size: 14px; margin-top: 20px; font-style: italic; opacity: 0.85; border-left: 3px solid currentColor; padding-left: 16px; }
-    .pillar-card--value { border-color: rgba(var(--accent-green-rgb),0.6); color: var(--text-primary); }
-    .pillar-card--quality { border-color: rgba(59,130,246,0.6); color: var(--text-primary); }
-    .pillar-card--resilience { border-color: rgba(239,68,68,0.6); color: var(--text-primary); }
-    .pillar-card--price { border-color: rgba(250,204,21,0.6); color: var(--text-primary); }
-
-    /* Rating table */
-    .table-container { overflow-x: auto; margin: 32px 0; }
-    .rating-table { width: 100%; border-collapse: collapse; }
-    .rating-table th { text-align: left; padding: 16px; background: var(--bg-card); border-bottom: 2px solid var(--border-color); }
-    .rating-table td { padding: 20px 16px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
-    .rating-table td:first-child { width: 120px; }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .badge-buy { background: var(--accent-green); color: var(--text-primary); }
-    .badge-watch { background: rgba(250,204,21,0.2); color: var(--watch, #f59e0b); border: 1px solid rgba(250,204,21,0.4); }
-    .badge-avoid { background: rgba(239,68,68,0.15); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.3); }
-
-    /* Usage grid */
-    .usage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
-    .usage-card { padding: 28px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; }
-    .usage-card h3 { font-size: 18px; margin-bottom: 12px; }
-    .usage-card p { color: var(--text-secondary); line-height: 1.8; }
-
-    /* Two column layout */
-    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 32px 0; }
-    .two-column h3 { font-size: 20px; margin-bottom: 12px; }
-    .two-column p { color: var(--text-secondary); margin-bottom: 16px; line-height: 1.8; }
-
-    /* Disclaimer card */
-    .disclaimer-card { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 32px; margin-top: 40px; }
-    .disclaimer-card h3 { color: var(--accent-red); margin-bottom: 12px; }
-    .disclaimer-card p { color: var(--text-secondary); line-height: 1.8; }
-
-    .text-muted { color: var(--text-muted); font-style: italic; }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .pillars-grid { grid-template-columns: 1fr; }
-      .usage-grid { grid-template-columns: 1fr; }
-      .two-column { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 32px; }
-    }
-    @media (min-width: 769px) and (max-width: 900px) {
-      .usage-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) { .section h2 { font-size: 26px; } }
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 26px; }
-      .hero-tagline { font-size: 16px; }
-      .section h2 { font-size: 24px; }
-    }
-  
-    /* W9: Paragraph alignment consistency */
-    .section .container p:not(.section-lead):not(.lead) {
-      max-width: 780px;
-      margin-left: auto;
-      margin-right: auto;
-      text-align: left;
-      margin-bottom: 18px;
-      line-height: 1.8;
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -224,10 +134,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
-          <li><a href="methodology.html" class="active">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -241,93 +151,64 @@
   <main id="main">
     <!-- Hero / Intro -->
     <section class="hero">
-      <div class="container hero-inner">
+      <div class="container hero-inner mhero">
         <div class="hero-copy">
           <h1>How the Stedrok Value Framework Works</h1>
-      <p class="lead">A transparent, rules-based model that scores every company on fundamental quality — no black boxes, no guesswork.</p>
-        <p class="author-byline" style="margin-top:10px; color:var(--text-secondary); font-size:14px;">By <a href="authors.html" style="color:var(--accent-green); text-decoration:underline;">Stedrok Research Team</a></p>
-          <p class="hero-tagline">
-            Stedrok scans 5,900+ listed companies across 40+ global exchanges twice daily, cleans the data, and applies a rules-based value lens. The goal is simple — surface sound businesses at sensible prices and avoid fragile balance sheets. The system is clear enough to follow and strict enough to repeat. Alongside this Core process, AI Hybrid adds a separate layer of internet validation and integrity checks before results are published.
-          </p>
+      <p class="lead">A transparent, rules-based model that scores every company on the same published checks. Fair values are estimates, not facts.</p>
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
           <p class="hero-subtext">
             Stedrok does not provide personal financial advice. The scores are
             research tools to help you focus your own analysis.
           </p>
         </div>
+        <figure class="mfig"><p>One company, four checks</p><div class="bars"><div><span>Value</span><i><u style="width:58%"></u></i><b>58</b></div><div><span>Quality</span><i><u style="width:68%"></u></i><b>68</b></div><div><span>Resilience</span><i><u style="width:93%"></u></i><b>93</b></div><div><span>Price context</span><i><u style="width:83%"></u></i><b>83</b></div></div><figcaption>Grand Canyon Education on 17 November 2026: price $119.31, estimate $159.47, result Passed. A past model result, not a recommendation.</figcaption></figure>
       </div>
     </section>
 
     <!-- Philosophy -->
     <section class="section section--light">
-      <div class="container">
-        <h2>Investment Philosophy</h2>
-        <p>
-          Stedrok is built for patient, conservative investors who care more about downside risk and fundamentals than momentum or stories. We scan a universe of 5,900+ listed companies across 40+ global exchanges twice daily. We clean noisy fields, then apply a research-backed set of rules that point to value and resilience. The output is a simple ranked view and a clear label that guides your work. The model is open enough to understand, yet strict enough to stay consistent.
-        </p>
-        <p>
-          Rather than chasing themes or short-term noise, we concentrate on the
-          relationship between quality, resilience,
-          valuation, and where the current price sits in its recent history.
-        </p>
+      <div class="container two-m">
+        <div><h2 id="investment-philosophy">Investment Philosophy</h2>
+        <p>Stedrok is built for patient investors who care more about what can go wrong than about momentum or stories. The aim is to find sound businesses at sensible prices and to keep fragile balance sheets out.</p>
+        <p>The model looks at how quality, resilience, valuation and the recent share price fit together. It does not try to guess tomorrow's move.</p></div>
+        <div><h2>Universe and Refresh Cycle</h2>
+        <p>The model tracks 5,000+ listed companies across 30+ global exchanges. It runs once each weekday and applies the same checks everywhere, with some limits adjusted by sector.</p>
+        <p>Shares that trade too thinly are left out before scoring. Where two data sources disagree or a figure looks unusual, the company can stay on the list, but it should be checked against its latest report.</p></div>
       </div>
     </section>
 
-    <!-- Universe and refresh cycle -->
-    <section class="section">
-      <div class="container">
-        <h2>Universe and Refresh Cycle</h2>
-        <p class="section-lead">
-          Behind each rating sits a wide universe and a strict refresh routine.
-          The aim is not to guess tomorrow's move but to keep a clean, timely snapshot of fundamentals and price context.
-        </p>
-        <p>
-          The model tracks 5,900+ listed companies across 40+ global exchanges.
-          Prices and fundamentals are pulled into our data tables then standardised so the same rules apply across regions, sectors and sizes.
-        </p>
-        <p>
-          The scoring scripts run twice daily.
-          Fresh data flows through the value, quality, resilience and price context layers, and the rankings update on the dashboard.
-          This approach keeps the list current without encouraging constant trading or overreaction to intraday noise.
-        </p>
-        <p>
-          The universe itself is filtered for liquidity and basic data quality before any scoring begins.
-          Illiquid names and companies with missing or inconsistent financials are pushed out of the main ranked list so that the remaining ideas are practical for most self-directed investors.
-        </p>
-      </div>
-    </section>
+    <!-- How the estimate is made -->
+    <section class="deep"><div class="container"><h2>How one estimate is made</h2><p class="lead" style="margin-top:16px">Up to five methods, then the middle answer. Two of them, analyst targets and the past year of prices, reflect what other investors think. That is why the other checks matter.</p>
+<div class="est"><div class="est-k"><div><span style="left:32%">Price $64</span><span style="left:50.5%">Estimate $101</span></div></div><div style="position:relative"><div class="est-r"><span>Earnings</span><div class="est-x mid" data-v="101"><b style="left:50.5%"></b><em style="left:50.5%">$101</em></div></div><div class="est-r"><span>Book value</span><div class="est-x" data-v="78"><b style="left:39.0%"></b><em class="lo" style="left:39.0%">$78</em></div></div><div class="est-r"><span>Past year of prices</span><div class="est-x" data-v="92"><b style="left:46.0%"></b><em class="lo" style="left:46.0%">$92</em></div></div><div class="est-r"><span>Growth</span><div class="est-x" data-v="128"><b style="left:64.0%"></b><em style="left:64.0%">$128</em></div></div><div class="est-r"><span>Analyst target</span><div class="est-x" data-v="110"><b style="left:55.00000000000001%"></b><em style="left:55.00000000000001%">$110</em></div></div><div class="est-l"><i class="pr0" style="left:32%"></i><i style="left:50.5%"></i></div></div></div>
+<p class="lead" style="margin-top:28px;font-size:17px">Made-up company, to show the arithmetic.</p></div></section>
 
     <!-- Core and AI Hybrid Process -->
-    <section class="section section--border-top">
+    <section class="section">
       <div class="container">
         <h2>Core and AI Hybrid Process</h2>
-        <p>
-          Stedrok Core is the primary rules-based process. It applies the same valuation, quality, resilience, and price context logic consistently across the tracked universe. Every rating produced by Core follows a deterministic, auditable set of gates — no discretion, no overrides.
-        </p>
-        <p>
-          AI Hybrid runs as a separate AI-assisted process on top of Core output. It adds live internet validation, multi-source news checks, cross-source consistency checks, and a confidence-ranking layer before candidates are published. An AI language model layer powers the real-time RSS and news-check layer; Gemini supports source-linked consistency checks where available. Results are promoted when internal integrity and confidence thresholds indicate sufficient support.
-        </p>
+        <p>Core is the main process. Every company goes through the same checks, and the same numbers always give the same result. Nobody overrides a rating by hand.</p>
+        <p>AI Hybrid is a separate, AI-assisted check of the companies Core has shortlisted. It compares them with current data and news from more than one source, and publishes only those with enough support.</p>
       </div>
     </section>
 
     <!-- Four Pillars -->
     <section class="section section--light">
       <div class="container">
-        <h2>The Four Pillars of the Stedrok Model</h2>
+        <h2 id="four-pillars">The Four Pillars of the Stedrok Model</h2>
         <p class="section-lead">
           Every company in Stedrok is evaluated through four main lenses:
           value, quality, resilience, and price context.
-          Each pillar brings together several underlying metrics. No single
-          ratio is ever decisive on its own.
+          Each pillar brings together several underlying metrics. Ratios are read together, but two limits apply to every company: a minimum discount to the estimate, and a cap on the rating when financial distress risk is high.
         </p>
 
         <div class="pillars-grid">
           <article class="pillar-card pillar-card--value">
             <h3>Value — What You Pay</h3>
             <p>
-              The model estimates fair value using five independent methods: PE-based, PB-based, analyst consensus target, 52-week range anchor, and PEG-based. These are combined using a median aggregation that prevents any single method from dominating. A confidence score reflects how much the five methods agree with each other.
+              The model estimates fair value using up to five methods, depending on the data available: PE-based, PB-based, analyst consensus target, 52-week range anchor, and PEG-based. These are combined using a median aggregation that prevents any single method from dominating. A confidence score reflects how many methods could be used, how closely they agree, and how recent the accounts are.
             </p>
             <p>
-              A discount to intrinsic value of at least 20% is typically required for a BUY rating. Outlier estimates are capped before aggregation to limit noise. There is no black box — each method and its weight in the final estimate is deterministic and reproducible.
+              A Passed rating needs a discount to intrinsic value of at least 20%, or 12% when quality and resilience scores are strong. Outlier estimates are capped before aggregation to limit noise. The same inputs always give the same estimate. We do not publish the exact weight of each score.
             </p>
             <p class="pillar-note">
               Typical inputs include trailing and forward earnings, book value per share, analyst price targets, and the 52-week price range.
@@ -340,15 +221,14 @@
               The model looks for steady margins and healthy reinvestment. It prefers durable economics over spikes. It avoids stories that only work in perfect conditions.
             </p>
             <p class="pillar-note">
-              We give greater emphasis to enduring performance and returns on
-              capital than to short bursts of growth.
+              We give greater emphasis to enduring performance and returns on equity and assets than to short bursts of growth.
             </p>
           </article>
 
           <article class="pillar-card pillar-card--resilience">
             <h3>Resilience — Can the Balance Sheet Cope</h3>
             <p>
-              The model checks debt, liquidity, and solvency using academically grounded methods, including the Altman Z-Score. Companies in the distress zone are capped at WATCH or AVOID regardless of how cheap they appear. Cheap and weak is not a bargain.
+              The model checks debt, liquidity, and solvency using academically grounded methods, including the Altman Z-Score. Companies in the distress zone are capped at Watch or Did not pass regardless of how cheap they appear. Cheap and weak is not a bargain.
             </p>
             <p class="pillar-note">
               If a company fails to meet basic resilience expectations, its
@@ -359,8 +239,7 @@
           <article class="pillar-card pillar-card--price">
             <h3>Price Context — How the Market Behaves</h3>
             <p>
-              The model places today's price in a calm historical view. It avoids clear collapse while still allowing drawdowns that may be interesting for further research. It does not try to predict short-term moves.
-            </p>
+              The model places today's price in a calm historical view. It avoids clear collapse while still allowing drawdowns that may be interesting for further research. It does not try to predict short-term moves. Shares moderately below their past-year high score best. A low score often means the price is still close to that high.</p>
             <p class="pillar-note">
               The aim is to highlight situations where sentiment has softened
               while the underlying business remains sound.
@@ -373,12 +252,12 @@
     <!-- Overall Score -->
     <section class="section section--border-top">
       <div class="container">
-        <h2>From Pillars to a Single Rating</h2>
+        <h2 id="single-rating">From Pillars to a Single Rating</h2>
         <p>
           Each pillar maps to a common internal scale. The system combines them with valuation given the strongest voice. Resilience acts as a guard. If balance sheet checks fail, the rating stays capped even when other parts look good.
         </p>
         <p>
-          In practice, most investors open the dashboard each morning, review the top-ranked names, then spend two minutes checking earnings dates, recent news and liquidity before placing a small, repeatable order. The model does the scanning; you make the final call.
+          A practical way to use it: look through the top-ranked names, then check earnings dates, recent news and how easily the shares trade. The model does the scanning and you make the final call.
         </p>
         <p class="text-muted">
           The rating is a tool for prioritisation. It is not a shortcut around
@@ -391,32 +270,32 @@
           <p>Stedrok is an independent stock research platform. The method does not consider your personal situation. It is not advice.</p>
         </div>
 
-        <div style="margin-top: 24px; font-size: 15px;">
-          <a href="learn.html" style="color:var(--accent-green);text-decoration:none;">Learn hub</a>
-          <span style="color:var(--text-secondary); margin: 0 8px;">&middot;</span>
-          <a href="philosophy.html" style="color:var(--accent-green);text-decoration:none;">Read the Stedrok philosophy</a>
-          <span style="color:var(--text-secondary); margin: 0 8px;">&middot;</span>
-          <a href="value-investing-glossary.html" style="color:var(--accent-green);text-decoration:none;">Glossary of terms</a>
-          <span style="color:var(--text-secondary); margin: 0 8px;">&middot;</span>
-          <a href="research-trust-disclosures.html" style="color:var(--accent-green);text-decoration:none;">Trust and disclosures</a>
+        <div>
+          <a href="learn.html">Learn hub</a>
+          <span>&middot;</span>
+          <a href="philosophy.html">Read the Stedrok philosophy</a>
+          <span>&middot;</span>
+          <a href="value-investing-glossary.html">Glossary of terms</a>
+          <span>&middot;</span>
+          <a href="research-trust-disclosures.html">Trust and disclosures</a>
         </div>
       </div>
     </section>
 
 
     <!-- Mid-page CTA -->
-    <div style="margin:0 auto 8px;max-width:900px;background:rgba(var(--accent-green-rgb),.07);border:1px solid rgba(var(--accent-green-rgb),.25);border-radius:12px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div class="strip">
       <div>
-        <strong style="color:var(--accent-green);">Access the full ranked list</strong>
-        <span style="color:var(--text-secondary);font-size:14px;display:block;margin-top:4px;">Free tier available &#8212; no card required. See the methodology in action.</span>
+        <strong>Access the full ranked list</strong>
+        <span>Free tier available &#8212; no card required. See the methodology in action.</span>
       </div>
-      <a href="register.html" class="btn-primary" style="white-space:nowrap;">Start Free &#8212; No Card Required</a>
+      <a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a>
     </div>
 
     <!-- Rating Levels -->
     <section class="section section--light">
       <div class="container">
-        <h2>How to Read Stedrok Research States</h2>
+        <h2>How We Rate Stocks: Passed, Watch and Did Not Pass</h2>
         <p class="section-lead">
           Stedrok groups companies into broad bands to help you
           prioritize review time with a clearer sense of relative opportunity and risk.
@@ -424,7 +303,7 @@
 
         <div class="table-container">
           <table class="stock-table rating-table">
-            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Stedrok rating states table describing what BUY, WATCH, and AVOID usually signal.</caption>
+            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Stedrok rating states table describing what Passed, Watch and Did not pass usually signal.</caption>
             <thead>
               <tr>
                 <th scope="col">Rating</th>
@@ -434,7 +313,7 @@
             <tbody>
               <tr>
                 <th scope="row">
-                  <span class="badge badge-buy">BUY</span>
+                  <span class="badge badge-buy">Passed</span>
                 </th>
                 <td>
                   The strongest current candidates under the model. These companies
@@ -445,7 +324,7 @@
               </tr>
               <tr>
                 <th scope="row">
-                  <span class="badge badge-watch">WATCH</span>
+                  <span class="badge badge-watch">Watch</span>
                 </th>
                 <td>
                   Viable candidates that clear the main quality and
@@ -456,7 +335,7 @@
               </tr>
               <tr>
                 <th scope="row">
-                  <span class="badge badge-avoid">AVOID</span>
+                  <span class="badge badge-avoid">Did not pass</span>
                 </th>
                 <td>
                   Companies that currently sit outside the preferred range on
@@ -510,12 +389,12 @@
     <!-- Data & Limitations -->
     <section class="section section--light">
       <div class="container">
-        <h2>Data, Updates and Limitations</h2>
+        <h2 id="limitations">Data, Updates and Limitations</h2>
         <div class="two-column">
           <div>
             <h3>Data and Refresh</h3>
             <p>
-              Stedrok draws on public market data via Yahoo Finance and other established public providers. Price and fundamental data covers equities across 40+ global exchanges. Company financials are normalised to a common currency and scale so the same scoring rules apply consistently worldwide.
+              Stedrok draws on public market data via Yahoo Finance and other established public providers. Price and fundamental data covers equities across 30+ global exchanges. Company financials are normalised to a common currency and scale so the same scoring rules apply consistently worldwide.
             </p>
             <p>
               While every effort is made to keep information current and
@@ -552,15 +431,15 @@
       </div>
     </section>
 
-  <section class="cta-section" style="background:linear-gradient(135deg,rgba(var(--accent-green-rgb),.08) 0%,rgba(59,130,246,.08) 100%);">
+  <section class="cta-section">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   </main>
@@ -569,31 +448,21 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
 </body>
 </html>

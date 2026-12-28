@@ -731,7 +731,7 @@ textarea:disabled {
 }
 
 .sample-output-grid .sample-output-card:nth-child(1)::after { content: "Ranked Table"; }
-.sample-output-grid .sample-output-card:nth-child(2)::after { content: "Ticker Insight"; background: rgba(var(--accent-purple-rgb), 0.14); color: var(--accent-purple); }
+.sample-output-grid .sample-output-card:nth-child(2)::after { content: "Pillar View"; background: rgba(var(--accent-purple-rgb), 0.14); color: var(--accent-purple); }
 .sample-output-grid .sample-output-card:nth-child(3)::after { content: "Pillar View"; background: rgba(var(--accent-teal-rgb), 0.14); color: var(--accent-teal); }
 
 .sample-output-card img {
@@ -2429,3 +2429,95 @@ p:empty {
     margin-right: auto;
   }
 }
+
+/* Readable text on accent colours, light and dark (WCAG AA) */
+.steps-grid .step-number { background: var(--accent-green) !important; color: #ffffff !important; }
+a.unlock-cta { color: #ffffff !important; }
+@media (prefers-color-scheme: dark) {
+  .steps-grid .step-number,
+  a.unlock-cta { color: #050b2e !important; }
+}
+@media (prefers-color-scheme: light) {
+  .badge.badge-buy { color: #11602f !important; }
+  .badge.badge-watch { color: #8a3f07 !important; }
+  .badge.badge-avoid { color: #9b2222 !important; }
+  .feature-tag,
+  .section strong[style*="accent-green"],
+  main strong[style*="accent-green"] { color: #11602f !important; }
+  .sample-note strong { color: #8a3f07 !important; }
+}
+
+/* Minimum text size and tap area */
+.badge, .feature-tag { font-size: 12px !important; }
+.ticker-insight-trigger,
+main nav a, nav[aria-label="Breadcrumb"] a { display: inline-block; min-height: 24px; min-width: 24px; line-height: 24px; }
+
+/* Design review: flat heroes, one body typeface in public tables, demo cards on phones */
+.pricing-hero, .demo-hero { background: var(--bg-surface) !important; padding-block: clamp(36px, 6vw, 72px) clamp(28px, 4vw, 44px) !important; }
+.pricing-hero::before, .demo-hero::before { display: none !important; }
+.pricing-hero + .section { padding-top: 24px !important; }
+.comparison-table th, .comparison-table td,
+.demo-page .stock-table th, .demo-page .stock-table td { font-family: Inter, system-ui, sans-serif !important; font-variant-numeric: tabular-nums; }
+.price span { letter-spacing: 0 !important; margin-left: 4px; }
+@media (max-width: 640px) {
+  .demo-page .stock-table, .demo-page .stock-table tbody { display: block; width: 100%; min-width: 0 !important; }
+  .demo-page .stock-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demo-page .stock-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 14px 16px; border-bottom: 1px solid var(--border-color); }
+  .demo-page .stock-table tbody td { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: static !important; width: auto !important; min-width: 0 !important; max-width: none !important; padding: 7px 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; text-align: right; white-space: normal !important; font-size: 14px; }
+  .demo-page .stock-table tbody td::after { content: none !important; }
+  .demo-page .stock-table tbody td:nth-child(1), .demo-page .stock-table tbody td:nth-child(2) { font-size: 16px; font-weight: 600; }
+  .demo-page .stock-table tbody td:nth-child(3), .demo-page .stock-table tbody td:nth-child(4), .demo-page .stock-table tbody td:nth-child(6) { display: none; }
+  .demo-page .stock-table tbody td:nth-child(n+5)::before { color: var(--text-secondary); font-weight: 400; text-align: left; }
+  .demo-page .stock-table tbody td:nth-child(5)::before { content: "Rating"; }
+  .demo-page .stock-table tbody td:nth-child(7)::before { content: "Value"; }
+  .demo-page .stock-table tbody td:nth-child(8)::before { content: "Quality"; }
+  .demo-page .stock-table tbody td:nth-child(9)::before { content: "Resilience"; }
+  .demo-page .stock-table tbody td:nth-child(10)::before { content: "Price context"; }
+  .demo-page .stock-table tbody td:nth-child(11)::before { content: "Price"; }
+  .demo-page .stock-table tbody td:nth-child(12)::before { content: "Fair value"; }
+  .demo-page .stock-table tbody td:nth-child(13)::before { content: "Discount"; }
+}
+.use-cases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 768px) { .use-cases-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  html body.demo-page .stock-table tbody#demoTableBody tr td,
+  html body .demo-page .stock-table tbody#demoTableBody tr td { background: transparent !important; border: 0 !important; }
+}
+
+.ticker-insight-label { font-size: 12px !important; }
+
+/* Sector pages: give FAQ cards inner spacing */
+.faq-item:has(> .faq-q) { padding: 20px 24px; }
+
+/* Calmer public pages: tighter wrapped headings, neutral card borders, quieter demo rows */
+.section h2, .demo-section h2, .cta-section h2, .pricing-hero h1 { line-height: 1.2 !important; text-wrap: balance; }
+.section .problem-card { border-color: rgba(var(--border-subtle-rgb), 0.9) !important; }
+body.demo-page .stock-table tbody tr[data-symbol] td { background: var(--bg-card) !important; border-color: rgba(var(--border-subtle-rgb), 0.9) !important; box-shadow: none !important; }
+.pricing-hero + .section { min-height: 0 !important; padding-bottom: 40px !important; }
+
+/* Neutral look for account pages, matching css/site.css. Display only. */
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+body,body :is(h1,h2,h3,h4,button,input,select,textarea,.logo-text,.btn-primary,.btn-secondary,.price,.section-title){font-family:"Instrument Sans",system-ui,sans-serif!important}
+body{background:var(--bg-base)!important}
+.auth-full-screen,.hero,.report-hero{background:var(--bg-surface)!important}
+.auth-full-screen::before,.hero::before,.logo::before,.nav-links a::after{display:none!important}
+.logo-text.logo-text{text-transform:lowercase;font-weight:600!important;font-size:22px!important;letter-spacing:-.025em!important;background:none!important;color:var(--text-primary)!important;-webkit-text-fill-color:currentColor!important}
+.logo-text.logo-text::first-letter{text-transform:uppercase}
+.logo .logo-icon{width:30px!important;height:30px!important;filter:none!important}
+body h1,body h2{letter-spacing:-.03em!important;font-weight:500!important}
+.btn-primary,.btn-secondary{box-shadow:none!important;border-radius:8px!important}
+footer{background:var(--bg-base)!important}
+header{box-shadow:none!important;border-bottom:1px solid var(--border-color)!important}
+
+/* Same header and form look as the public pages. Display only. */
+header .navbar{min-height:76px!important;padding:0!important;gap:32px!important}
+header .nav-links{margin-left:auto!important;gap:4px!important}header .nav-links a{font-weight:400!important;font-size:16px!important;padding:10px 12px!important}
+header .nav-links li:has(a[href="dashboard.html"]){order:0}header .nav-links li:has(a[href="demo.html"]){order:1}header .nav-links li:has(a[href="methodology.html"]){order:2}header .nav-links li:has(a[href="learn.html"]){order:3}header .nav-links li:has(a[href="pricing.html"]){order:4}header .nav-links li:has(a[href="philosophy.html"]){order:5}header .nav-links li:has(a[href="contact.html"]){order:6}
+header .auth-buttons :is(.btn-primary,.btn-secondary){min-height:44px!important;padding:9px 18px!important;font-size:16px!important;font-weight:600!important}header .auth-buttons .btn-secondary{background:none!important;border-color:transparent!important}
+.mobile-menu-toggle{background:none!important;border:0!important;box-shadow:none!important}
+.auth-full-screen .auth-card,.auth-card{border:0!important;border-radius:14px!important;box-shadow:none!important}
+.auth-card form{margin-top:18px}.auth-card label{font-size:16px!important;font-weight:600!important}.auth-card p,.auth-card a{font-size:15px}
+.auth-card p a{font-size:inherit!important}
+.auth-card.auth-card{text-align:left!important}.auth-card :is(h1,h2,p,.subtitle,.legal-notice,.form-footer){text-align:left!important}
+.auth-card .auth-branding{display:none!important}.auth-card h1{font-size:34px!important;margin:0 0 10px!important}.auth-card p{font-size:16px!important;line-height:1.5!important}
+.auth-card .legal-notice,.auth-card .legal-notice a{font-size:14px!important;line-height:1.5!important}.auth-card .legal-notice a{text-decoration:underline}.auth-card .form-footer,.auth-card .form-footer a{font-size:16px!important}.auth-card input[minlength]+small{display:none}

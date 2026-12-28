@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
-  <title>Live Demo | Stedrok</title>
+  <title>Stock Screener Demo, No Login Needed | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description" content="Explore the Stedrok public demo: delayed ranked stock output, ticker insights and four-pillar scoring. Members unlock Core and AI Hybrid views.">
@@ -35,13 +35,8 @@
   <meta name="twitter:description" content="No-login delayed preview of ranked output and ticker insight format. Member dashboard includes Core and AI Hybrid views.">
   <meta name="twitter:image" content="https://stedrok.org/img/sample-output-table.jpg">
   <meta name="twitter:image:alt" content="Stedrok delayed demo ranked table">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
     <script type="application/ld+json">
   {
@@ -143,217 +138,6 @@
     "usageInfo": "Public delayed sample for research workflow preview only; not personal financial advice."
   }
   </script>
-
-  <style>
-    .demo-hero {
-      padding: 74px 0 44px;
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
-      text-align: center;
-    }
-    .demo-hero h1 {
-      font-size: 44px;
-      margin-bottom: 14px;
-      letter-spacing: -0.02em;
-    }
-    .demo-lead {
-      color: var(--text-secondary);
-      max-width: 840px;
-      margin: 0 auto 20px;
-      line-height: 1.7;
-      font-size: 17px;
-    }
-
-    .demo-metrics {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin: 22px auto 0;
-      max-width: 600px;
-    }
-    .demo-metric {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: left;
-    }
-    .demo-metric-label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-    .demo-metric-value {
-      display: block;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .demo-section {
-      padding: 58px 0;
-    }
-    .demo-section--light {
-      }
-    .demo-section h2 {
-      font-size: 34px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .demo-section-lead {
-      text-align: center;
-      color: var(--text-secondary);
-      margin: 0 auto 24px;
-      max-width: 780px;
-      line-height: 1.7;
-    }
-    .demo-anchor {
-      scroll-margin-top: 110px;
-    }
-
-    .demo-loading {
-      text-align: center;
-      color: var(--text-secondary);
-      padding: 10px 0 12px;
-    }
-    .demo-controls {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .demo-mini-note {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      text-align: center;
-    }
-
-    .demo-page .table-container {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .demo-page .stock-table thead th:nth-child(n+6),
-    .demo-page .stock-table tbody td:nth-child(n+6) {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .stock-table tbody tr.demo-row-blur {
-      filter: blur(4px);
-      opacity: 0.40;
-    }
-    .stock-table tbody tr.demo-row-blur td {
-      color: var(--table-blur-text, rgba(209, 213, 219, 0.50));
-    }
-    .stock-table tbody tr.demo-row-featured {
-      outline: 2px solid rgba(34, 197, 94, 0.65);
-      outline-offset: -2px;
-      background: rgba(34, 197, 94, 0.09);
-    }
-    .stock-table tbody tr.demo-row-blur .ticker-insight-trigger--locked {
-      pointer-events: none;
-      cursor: not-allowed;
-    }
-
-    .demo-pillars {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-    .demo-pillar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .demo-pillar h3 {
-      margin-bottom: 8px;
-      font-size: 20px;
-    }
-    .demo-pillar p {
-      color: var(--text-secondary);
-      line-height: 1.8;
-      font-size: 15px;
-    }
-    .demo-actions {
-      margin-top: 28px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .ticker-insight-summary { white-space: pre-line; }
-
-    body.demo-screenshot-mode .demo-actions,
-    body.demo-screenshot-mode .demo-controls,
-    body.demo-screenshot-mode .demo-mini-note,
-    body.demo-screenshot-mode #tickerInsightHint {
-      display: none;
-    }
-    body.demo-screenshot-mode .demo-section {
-      padding-top: 44px;
-      padding-bottom: 44px;
-    }
-    body.demo-screenshot-mode .table-container {
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-    }
-    body.demo-screenshot-mode .stock-table tbody tr[data-symbol]:not([data-symbol="MSFT"]) {
-      filter: blur(5px);
-      opacity: 0.36;
-    }
-    body.demo-screenshot-mode .stock-table tbody tr[data-symbol]:not([data-symbol="MSFT"]) td {
-      color: var(--table-blur-text-soft, rgba(209, 213, 219, 0.45));
-    }
-    body.demo-screenshot-mode .stock-table tbody tr[data-symbol="MSFT"] {
-      outline: 2px solid rgba(34, 197, 94, 0.65);
-      outline-offset: -2px;
-      background: rgba(34, 197, 94, 0.09);
-    }
-    body.demo-screenshot-mode[data-shot="pillars"] .demo-hero,
-    body.demo-screenshot-mode[data-shot="pillars"] #demoTableShot {
-      display: none;
-    }
-
-    @media (max-width: 900px) {
-      .demo-metrics {
-        max-width: 600px;
-      }
-      .demo-pillars {
-        grid-template-columns: 1fr;
-      }
-      .demo-hero h1 {
-        font-size: 34px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .demo-hero {
-        padding-top: 56px;
-      }
-      .demo-metrics {
-        max-width: 100%;
-      }
-      .demo-section h2 {
-        font-size: 28px;
-      }
-    }
-    @media (max-width: 480px) {
-      .demo-hero h1 { font-size: 24px; }
-      .demo-hero p { font-size: 15px; }
-      .demo-section h2 { font-size: 22px; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body class="demo-page">
@@ -361,19 +145,19 @@
 
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
         <ul class="nav-links" id="navLinks">
-          <li><a href="demo.html" class="active">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="demo.html">Demo</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -387,42 +171,52 @@
   <main id="main">
     <section class="demo-hero">
       <div class="container">
-        <h1 class="demo-hero-title">See the screener output in action.<br><span class="gradient-text">No login required.</span></h1>
+        <h1 class="demo-hero-title">See the screener output. No login.</h1>
         <p class="demo-lead">
-          This is a delayed public preview of the Stedrok four-pillar output &#8212; the same ranked format Pro members see twice daily. Every company in the live dashboard has passed screening across <strong>Value</strong> (Intrinsic value discount, P/FCF), <strong>Quality</strong> (ROIC, margins), <strong>Resilience</strong> (balance sheet strength), and <strong>Price Context</strong> (dip from highs). Below is a limited sample. <a href="register.html" style="color:var(--accent-green);">Create a free account</a> to unlock the current batch.
+          A delayed sample of the ranked list Pro members see each weekday, with scores for <strong>value</strong>, <strong>quality</strong>, <strong>resilience</strong> and <strong>price context</strong>. <a href="register.html">Create a free account</a> to see 3 current stocks.
         </p>
 
-        <div class="demo-actions" style="margin-top:0;">
+        <div class="demo-actions">
           <a href="register.html" class="btn-primary btn-large">Start Free</a>
           <a href="pricing.html" class="btn-secondary btn-large">View Pricing</a>
         </div>
 
-        <div class="callout callout--warning" style="margin-top:20px; text-align:left;">
-          <strong>Research only, not financial advice.</strong>
-          This page uses delayed and limited data by design. The member dashboard includes Core and AI Hybrid views. Use it to assess the research format, not for trading decisions.
-        </div>
+        
 
-        <div class="demo-metrics">
-          <div class="demo-metric">
-            <span class="demo-metric-label">Demo As Of</span>
-            <span class="demo-metric-value" id="demoAsOfDate">Loading...</span>
-          </div>
-        </div>
+        
       </div>
     </section>
 
-    <section class="demo-section demo-anchor" id="demoTableShot">
-      <div class="container">
-        <h2>Delayed Ranked Table Snapshot</h2>
+    <section class="stage" id="sample-output" aria-label="Sample screener results"><div class="container"><noscript><style>.scr-bar{display:none!important}</style></noscript><div class="scr">
+<div class="scr-bar"><label for="fGap">Priced at least <output id="oGap">20%</output> below estimate<input type="range" id="fGap" min="20" max="45" step="1" value="20"></label><label for="fQuality">Quality score of <output id="oQuality">50</output> or more<input type="range" id="fQuality" min="50" max="85" step="1" value="50"></label><label for="fSort">Sort by<select id="fSort"><option value="gap">Gap to estimate</option><option value="value">Value score</option><option value="quality">Quality score</option><option value="resilience">Resilience score</option></select></label><p id="scrCount" aria-live="polite">10 of 10 shown</p></div>
+<div><div class="hd" aria-hidden="true"><span>Company</span><span>Price</span><span>Estimate</span><span>Gap to estimate</span></div><ul id="scrList">
+<li data-name="Veracyte" data-ticker="VCYT" data-sector="Healthcare" data-country="United States" data-price="$24.01" data-est="$41.38" data-gap="42" data-value="87" data-quality="59" data-resilience="98" data-context="30"><button type="button" aria-expanded="false"><span><b>Veracyte</b><small>VCYT</small></span><span class="v">$24.01</span><span class="v">$41.38</span><span class="gap"><i><u style="width:58%"></u></i><b>42%</b></span></button></li>
+<li data-name="Sandisk" data-ticker="SNDK" data-sector="Technology" data-country="United States" data-price="$809.11" data-est="$1,264.69" data-gap="36" data-value="83" data-quality="81" data-resilience="87" data-context="30"><button type="button" aria-expanded="false"><span><b>Sandisk</b><small>SNDK</small></span><span class="v">$809.11</span><span class="v">$1,264.69</span><span class="gap"><i><u style="width:64%"></u></i><b>36%</b></span></button></li>
+<li data-name="Paysign" data-ticker="PAYS" data-sector="Technology" data-country="United States" data-price="$9.54" data-est="$14.07" data-gap="32" data-value="51" data-quality="63" data-resilience="75" data-context="70"><button type="button" aria-expanded="false"><span><b>Paysign</b><small>PAYS</small></span><span class="v">$9.54</span><span class="v">$14.07</span><span class="gap"><i><u style="width:68%"></u></i><b>32%</b></span></button></li>
+<li data-name="Netflix" data-ticker="NFLX" data-sector="Communication Services" data-country="United States" data-price="$60.75" data-est="$87.64" data-gap="31" data-value="56" data-quality="71" data-resilience="68" data-context="50"><button type="button" aria-expanded="false"><span><b>Netflix</b><small>NFLX</small></span><span class="v">$60.75</span><span class="v">$87.64</span><span class="gap"><i><u style="width:69%"></u></i><b>31%</b></span></button></li>
+<li data-name="IAMGOLD" data-ticker="IAG" data-sector="Basic Materials" data-country="Canada" data-price="$16.93" data-est="$23.83" data-gap="29" data-value="74" data-quality="71" data-resilience="86" data-context="73"><button type="button" aria-expanded="false"><span><b>IAMGOLD</b><small>IAG</small></span><span class="v">$16.93</span><span class="v">$23.83</span><span class="gap"><i><u style="width:71%"></u></i><b>29%</b></span></button></li>
+<li data-name="Gap Inc." data-ticker="GAP" data-sector="Consumer Cyclical" data-country="United States" data-price="$19.76" data-est="$27.59" data-gap="28" data-value="85" data-quality="59" data-resilience="62" data-context="75"><button type="button" aria-expanded="false"><span><b>Gap Inc.</b><small>GAP</small></span><span class="v">$19.76</span><span class="v">$27.59</span><span class="gap"><i><u style="width:72%"></u></i><b>28%</b></span></button></li>
+<li data-name="Grand Canyon Education" data-ticker="LOPE" data-sector="Consumer Defensive" data-country="United States" data-price="$119.31" data-est="$159.47" data-gap="25" data-value="58" data-quality="68" data-resilience="93" data-context="83"><button type="button" aria-expanded="false"><span><b>Grand Canyon Education</b><small>LOPE</small></span><span class="v">$119.31</span><span class="v">$159.47</span><span class="gap"><i><u style="width:75%"></u></i><b>25%</b></span></button></li>
+<li data-name="Keysight" data-ticker="KEYS" data-sector="Technology" data-country="United States" data-price="$285.63" data-est="$380.27" data-gap="25" data-value="49" data-quality="65" data-resilience="79" data-context="75"><button type="button" aria-expanded="false"><span><b>Keysight</b><small>KEYS</small></span><span class="v">$285.63</span><span class="v">$380.27</span><span class="gap"><i><u style="width:75%"></u></i><b>25%</b></span></button></li>
+<li data-name="Kyivstar" data-ticker="KYIV" data-sector="Communication Services" data-country="United Arab Emirates" data-price="$11.98" data-est="$15.68" data-gap="24" data-value="76" data-quality="72" data-resilience="72" data-context="82"><button type="button" aria-expanded="false"><span><b>Kyivstar</b><small>KYIV</small></span><span class="v">$11.98</span><span class="v">$15.68</span><span class="gap"><i><u style="width:76%"></u></i><b>24%</b></span></button></li>
+<li data-name="Barrick Mining" data-ticker="ABX.TO" data-sector="Basic Materials" data-country="Canada" data-price="C$52.24" data-est="C$67.98" data-gap="23" data-value="68" data-quality="71" data-resilience="89" data-context="73"><button type="button" aria-expanded="false"><span><b>Barrick Mining</b><small>ABX.TO</small></span><span class="v">C$52.24</span><span class="v">C$67.98</span><span class="gap"><i><u style="width:77%"></u></i><b>23%</b></span></button></li>
+</ul><p class="scr-none" id="scrNone" hidden>No sample company meets both settings. Move a slider back to the left.</p></div>
+<div><div class="scr-d" id="scrDetail"><h3 id="dName">Veracyte</h3><p class="m" id="dMeta">VCYT, Healthcare, United States</p><div class="big"><div><span>Price</span><b id="dPrice">$24.01</b><i id="dBar" style="width:58%"></i></div><div><span>Estimated value</span><b id="dEst">$41.38</b><i><u id="dGap" style="width:42%"></u></i></div></div><p class="say" id="dSay">The price was 42% below the estimated value.</p><div class="bars"><div><span>Value</span><i><u id="b_value" style="width:87%"></u></i><b id="d_value">87</b></div><div><span>Quality</span><i><u id="b_quality" style="width:59%"></u></i><b id="d_quality">59</b></div><div><span>Resilience</span><i><u id="b_resilience" style="width:98%"></u></i><b id="d_resilience">98</b></div><div><span>Price context</span><i><u id="b_context" style="width:30%"></u></i><b id="d_context">30</b></div></div></div></div>
+</div>
+<p class="scr-note">Twenty of the 45 companies that passed on 17 November 2026 carried a data warning. These ten come from the other 25, with that day's prices. Scores are out of 100. These are model results from a past date, not current prices or recommendations. <a href="lists/stocks-below-intrinsic-value.html">See how the list was made</a>.</p></div></section>
+<section class="demo-section demo-anchor" id="demoTableShot">
+      <div class="container"><details class="old"><summary><h2>A sample from our stock screener for undervalued stocks</h2><span>Three companies from February 2026, with the full company note</span></summary>
         <p class="demo-section-lead">
-          A live delayed snapshot loads automatically below. MSFT, ACN, and EVO.ST are highlighted with full Ticker Insight access.
+          Three sample companies from 25 February 2026. Select a symbol to open its insight card.
         </p>
-
-        <p class="demo-fallback-row" id="demoLoadingState">Loading delayed research snapshot...</p>
+        <div class="callout callout--warning">
+          <strong>Sample only.</strong> This shows what a result looks like in Stedrok Pro. It uses data from 25 February 2026. It is not our current view of Microsoft or any other company, and it is not a recommendation.
+        </div>
+        <p class="demo-fallback-row" id="demoLoadingState" hidden></p>
 
         <div class="table-container">
           <table class="stock-table" aria-describedby="demoLoadingState">
-            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Delayed sample ranked stock table showing symbol, company, rating, confidence, pillar scores, and price context.</caption>
+            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Delayed sample ranked stock table showing symbol, company, rating, confidence, pillar scores, and price context.</caption>
             <thead>
               <tr>
                 <th scope="col">Symbol</th>
@@ -441,25 +235,26 @@
               </tr>
             </thead>
             <tbody id="demoTableBody">
-              <tr id="demo-static-fallback" class="demo-fallback-row">
-                <td colspan="13" style="text-align:center; color:var(--text-secondary); padding:16px; font-style:italic; font-size:13px;">
-                  Delayed research snapshot — data loads from the live API. If table appears empty, refresh.
-                </td>
+              <tr class="demo-fallback-row">
+                <td><strong>MSFT</strong></td><td>Microsoft Corporation</td><td>United States</td><td>Technology</td><td><span class="badge badge-buy">Passed</span></td><td>86.6%</td><td>50.0%</td><td>75.4%</td><td>76.7%</td><td>66.7%</td><td>$400.60</td><td>$539.83</td><td class="positive">25.8%</td>
               </tr>
-              <tr class="demo-fallback-row" style="opacity:0.75;">
-                <td><strong>MSFT</strong></td><td>Microsoft Corporation</td><td>United States</td><td>Technology</td><td style="color:var(--accent-green);font-weight:700;"><span class="badge badge-buy">BUY</span></td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
+              <tr class="demo-fallback-row">
+                <td><strong>ACN</strong></td><td>Accenture plc</td><td>Ireland</td><td>Technology</td><td><span class="badge badge-buy">Passed</span></td><td>86.2%</td><td>72.9%</td><td>59.9%</td><td>76.2%</td><td>53.3%</td><td>$196.29</td><td>$273.15</td><td class="positive">28.1%</td>
               </tr>
-              <tr class="demo-fallback-row" style="opacity:0.75;">
-                <td><strong>ACN</strong></td><td>Accenture plc</td><td>Ireland</td><td>Technology</td><td style="color:var(--accent-green);font-weight:700;"><span class="badge badge-buy">BUY</span></td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
-              </tr>
-              <tr class="demo-fallback-row" style="opacity:0.75;">
-                <td><strong>EVO.ST</strong></td><td>Evolution AB</td><td>Sweden</td><td>Consumer Cyclical</td><td style="color:var(--accent-green);font-weight:700;"><span class="badge badge-watch">WATCH</span></td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
+              <tr class="demo-fallback-row">
+                <td><strong>EVO.ST</strong></td><td>Evolution AB (publ)</td><td>Sweden</td><td>Consumer Cyclical</td><td><span class="badge badge-buy">Passed</span></td><td>82.4%</td><td>63.8%</td><td>83.2%</td><td>79.5%</td><td>50.0%</td><td>kr556.20</td><td>kr700.60</td><td class="positive">20.6%</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p id="tickerInsightHint" class="ticker-insight-hint" style="display:block; margin-top:10px;">
+        <div class="demo-metrics">
+          <div class="demo-metric">
+            <span class="demo-metric-label">Demo As Of</span>
+            <span class="demo-metric-value" id="demoAsOfDate">2026-02-25</span>
+          </div>
+        </div>
+        <p id="tickerInsightHint" class="ticker-insight-hint">
           Quick Ticker Insight is available for MSFT, ACN, and EVO.ST in this public demo.
         </p>
 
@@ -467,8 +262,12 @@
           <button type="button" id="openFirstInsightBtn" class="btn-secondary">Open MSFT Insight</button>
         </div>
 
+        <div class="callout callout--warning">
+          <strong>Research only, not financial advice.</strong>
+          This page uses delayed and limited data by design. The member dashboard includes Core and AI Hybrid views. Use it to assess the research format, not for trading decisions.
+        </div>
         <p class="demo-mini-note">Want the full live ranked list with daily CSV export? <a href="pricing.html">View Pro access</a>.</p>
-      </div>
+      </details></div>
     </section>
 
     <section class="demo-section demo-section--light demo-anchor" id="demoPillarsShot">
@@ -502,6 +301,10 @@
           <a href="register.html" class="btn-primary btn-large">Start Free, No Card Required</a>
         </div>
       </div>
+      <div class="container">
+        <h2>Looking for a screener for high ROIC, low debt stocks?</h2>
+        <p class="demo-section-lead">Stedrok covers part of this. It scores return on equity, return on assets, margins and debt for every company, but it does not calculate ROIC. For ROIC on one company, use the free <a href="roic-calculator.html">ROIC calculator</a>.</p>
+      </div>
     </section>
 
     <aside id="tickerInsightPanel" class="ticker-insight-panel" aria-hidden="true" inert hidden role="dialog" aria-modal="true" aria-labelledby="tickerInsightTitle">
@@ -516,13 +319,14 @@
         </div>
 
         <div class="ticker-insight-meta">
-          <span id="tickerInsightDecision" class="badge badge-watch">WATCH</span>
+          <span id="tickerInsightDecision" class="badge badge-watch">Watch</span>
           <span id="tickerInsightTheme" class="ticker-insight-chip">Theme: model-driven</span>
           <span id="tickerInsightNewsTone" class="ticker-insight-chip">Tone: neutral</span>
           <span id="tickerInsightNewsFreshness" class="ticker-insight-chip">Freshness: delayed snapshot</span>
           <span id="tickerInsightNewsRelevance" class="ticker-insight-chip">Relevance: illustrative only</span>
         </div>
 
+        <p><strong>Sample only.</strong> This is how a Pro research note looks, using data from 25 February 2026. It is not a current verdict or a recommendation.</p>
         <p id="tickerInsightHeadline" class="ticker-insight-headline"></p>
         <div id="tickerInsightSummary" class="ticker-insight-summary"></div>
         <p id="tickerInsightNewsGuidance" class="ticker-insight-news"></p>
@@ -532,9 +336,9 @@
     </aside>
   
   <section class="section cta-section">
-    <div class="container" style="text-align:center">
+    <div class="container">
       <h2>Ready to use the real screener?</h2>
-      <p class="lead">Create a free account and access the full ranked list — updated every market day.</p>
+      <p class="lead">A free account shows 3 current stocks. Pro shows the full ranked list for $5 a month.</p>
       <div class="cta-buttons">
         <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
       </div>
@@ -546,24 +350,14 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -571,8 +365,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/demo.js?v=20260519b"></script>
+  <script src="js/demo.js?v=20261228b"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Altman Z-Score Calculator for Stocks (embed) | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://stedrok.org/altman-z-score-calculator.html">
+  <link rel="stylesheet" href="/css/main.css?v=20260409c">
+  <link rel="stylesheet" href="/css/tokens.css?v=20260316b">
+  <link rel="stylesheet" href="/css/theme-overrides.css?v=20261228f">
+  <style>
+    .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
+    .calc-field input, .calc-field select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: rgb(var(--bg-elevated-rgb)); color: var(--text-primary); font-size: 16px; }
+    .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
+    .calc-actions { margin-top: 18px; }
+    .calc-result { margin-top: 20px; }
+    .calc-big { font-size: 22px; color: var(--text-primary) !important; }
+    .calc-error { color: #f87171 !important; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .calc-table th, .calc-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid rgba(var(--border-subtle-rgb),0.5); color: var(--text-secondary); }
+    .calc-table th:first-child, .calc-table td:first-child { text-align: left; }
+    body { margin: 0; padding: 12px; min-height: 0; font-family: Inter, system-ui, sans-serif; }
+    h1 { font-size: 20px; line-height: 1.3; margin: 0 0 4px; color: var(--text-primary); }
+    .calc-card { margin: 10px 0; }
+    .calc-result p, .embed-foot { color: var(--text-secondary); line-height: 1.6; }
+    .embed-foot { font-size: 13px; margin: 0; }
+    .embed-foot a { color: var(--accent-green); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Altman Z-Score Calculator for Stocks</h1>
+        <form class="calc-card" data-calc="altman" data-output="calc-out" novalidate>
+          <div class="calc-grid"><div class="calc-field"><label for="altmanzscore-model">Model</label><select id="altmanzscore-model" aria-describedby="altmanzscore-model-help" name="model"><option value="original" selected>Original Z (public manufacturers)</option><option value="zpp">Z&#8243; (non-manufacturers and service companies)</option></select><small id="altmanzscore-model-help">Z&#8243; uses book equity instead of market value and leaves out sales.</small></div><div class="calc-field"><label for="altmanzscore-wc">Working capital</label><input id="altmanzscore-wc" aria-describedby="altmanzscore-wc-help" name="wc" type="number" inputmode="decimal" step="any" value="100" required><small id="altmanzscore-wc-help">Current assets minus current liabilities. Use the same unit (e.g. millions) for every field.</small></div><div class="calc-field"><label for="altmanzscore-re">Retained earnings</label><input id="altmanzscore-re" name="re" type="number" inputmode="decimal" step="any" value="300" required></div><div class="calc-field"><label for="altmanzscore-ebit">EBIT (operating profit)</label><input id="altmanzscore-ebit" name="ebit" type="number" inputmode="decimal" step="any" value="150" required></div><div class="calc-field"><label for="altmanzscore-equity">Equity value</label><input id="altmanzscore-equity" aria-describedby="altmanzscore-equity-help" name="equity" type="number" inputmode="decimal" step="any" value="1200" required><small id="altmanzscore-equity-help">Market capitalisation for the original model; book equity for Z&#8243;.</small></div><div class="calc-field"><label for="altmanzscore-tl">Total liabilities</label><input id="altmanzscore-tl" name="tl" type="number" inputmode="decimal" step="any" value="600" required></div><div class="calc-field"><label for="altmanzscore-sales">Sales (revenue)</label><input id="altmanzscore-sales" aria-describedby="altmanzscore-sales-help" name="sales" type="number" inputmode="decimal" step="any" value="1000" required><small id="altmanzscore-sales-help">Used only by the original model.</small></div><div class="calc-field"><label for="altmanzscore-ta">Total assets</label><input id="altmanzscore-ta" name="ta" type="number" inputmode="decimal" step="any" value="1000" required></div></div>
+          <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
+          <div id="calc-out" class="calc-result" aria-live="polite"></div>
+        </form>
+    <p class="embed-foot">General education only, not financial advice. Calculator by <a href="https://stedrok.org/altman-z-score-calculator.html" target="_blank" rel="noopener">Stedrok</a>.</p>
+  </main>
+  <script src="/js/calculators.js?v=20261208"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <title>Long-Term Value Portfolio Guide | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,13 +28,8 @@
   <meta name="twitter:description" content="A practical guide to building a long term value portfolio using a rules based stock screener and a focus on downside risk.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260316b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
   {
@@ -99,39 +94,14 @@
     ]
   }
   </script>
-  <style>
-    .page-main { padding: 60px 0; }
-    .section--narrow { max-width: 800px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 42px; margin-bottom: 24px; line-height: 1.2; }
-    .section--narrow h2 { font-size: 28px; margin-top: 40px; margin-bottom: 16px; color: var(--text-primary); }
-    .section--narrow p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; font-size: 17px; }
-    .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.7; }
-    @media (max-width: 768px) {
-      .page-main { padding: 36px 0; }
-      .section--narrow h1 { font-size: 28px; }
-      .section--narrow h2 { font-size: 22px; margin-top: 28px; }
-      .lead { font-size: 17px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .section--narrow h1 { font-size: 22px; }
-      .section--narrow h2 { font-size: 19px; }
-      .lead { font-size: 15px; }
-      img { max-width: 100%; height: auto; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -139,10 +109,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -155,43 +125,46 @@
 
   <main class="page-main" id="main">
     <article class="section section--narrow">
-      <div class="container">
+      <div class="container art">
         <h1>How to Build a Long-Term Value Portfolio with a Stock Screener</h1>
-        <p class="author-byline" style="margin-top:10px; color:var(--text-secondary); font-size:14px;">By <a href="authors.html" style="color:var(--accent-green); text-decoration:underline;">Stedrok Research Team</a> &nbsp;&middot;&nbsp; <time datetime="2026-02-16">16 February 2026</time></p>
+<div class="intro">
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a> &nbsp;&middot;&nbsp; <time datetime="2026-02-16">16 February 2026</time></p>
         <p class="lead">
           Many investors drown in data and still end up with random portfolios.
           A simple rules-based screener can keep you honest and focused on downside risk.
         </p>
 
-        <p style="font-size:15px;color:var(--text-secondary);margin-bottom:32px;">
-          Before diving in, read the <a href="philosophy.html" style="color:var(--accent-green);text-decoration:underline;">philosophy behind Stedrok</a> to understand why we focus on value and downside risk.
+        <p>
+          Before diving in, read the <a href="philosophy.html">philosophy behind Stedrok</a> to understand why we focus on value and downside risk.
         </p>
 
-        <p style="font-size:14px;color:var(--text-secondary);border-left:3px solid var(--accent-green);padding:12px 16px;background:rgba(var(--bg-elevated-rgb),0.92);border:1px solid rgba(var(--border-subtle-rgb),0.68);margin-bottom:32px;">
+        <p>
           <strong>Disclosure:</strong> This guide is for general educational purposes only. It does not constitute personal financial advice, a recommendation to buy or sell any security, or an offer of any financial product or service. All investing involves risk, including the possible loss of capital. Past performance does not guarantee future results. Always conduct your own research and consider seeking advice from a licensed financial adviser before making investment decisions.
         </p>
 
-        <h2>Start with a Clear Style</h2>
+        </div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#how-to-invest-smart-in-stocks-start-with-a-clear-style">How to invest smart in stocks: start with a clear style</a><a href="#how-to-find-good-stocks-for-the-long-term-with-a-screener">How to find good stocks for the long term with a screener</a><a href="#how-to-pick-stocks-for-the-long-term-own-what-you-understand">How to pick stocks for the long term: own what you understand</a><a href="#focus-on-downside-risk-before-upside-potential">Focus on Downside Risk Before Upside Potential</a><a href="#how-do-people-make-money-investing-in-stocks">How do people make money investing in stocks?</a><a href="#how-to-build-wealth-with-value-investing">How to build wealth with value investing</a><a href="#looking-for-stocks-to-buy-now-for-the-long-term">Looking for stocks to buy now for the long term?</a><a href="#where-stedrok-fits-in">Where Stedrok Fits In</a><a href="#how-people-actually-put-this-to-work">How People Actually Put This to Work</a><a href="#micro-investing-and-real-brokers">Micro Investing and Real Brokers</a></div></details></nav>
+<div class="prose"><h2 id="how-to-invest-smart-in-stocks-start-with-a-clear-style">How to invest smart in stocks: start with a clear style</h2>
         <p>
           A screener only helps if you know what you stand for.
           In the value world that usually means caring about free cash flow, sensible balance sheets and prices that leave some margin of safety.
         </p>
 
-        <h2>Use a Screener to Narrow the Field, Not to Make the Decision</h2>
+        <h2 id="how-to-find-good-stocks-for-the-long-term-with-a-screener">How to find good stocks for the long term with a screener</h2>
         <p>
           The point of a value stock screener is to cut a huge market down to a list you can actually read.
           The output is a set of candidates.
           Your judgement still matters for everything else, management quality, industry structure, your own risk tolerance.
         </p>
 
-        <h2>Look for Companies You Understand</h2>
+        <h2 id="how-to-pick-stocks-for-the-long-term-own-what-you-understand">How to pick stocks for the long term: own what you understand</h2>
         <p>
           A high score from a model does not mean you should buy.
           It means the company passed some quantitative tests and might be worth deeper work.
           If you cannot explain what the business does and why it makes money, move on.
         </p>
 
-        <h2>Focus on Downside Risk Before Upside Potential</h2>
+        <h2 id="focus-on-downside-risk-before-upside-potential">Focus on Downside Risk Before Upside Potential</h2>
         <p>
           Value investing is about not losing money first and making money second.
           Check the debt levels, the balance sheet, the consistency of cash flow.
@@ -199,32 +172,38 @@
           Ultimately, all equity investing carries the risk of capital loss; no screener or model can eliminate that risk.
         </p>
 
-        <h2>Where Stedrok Fits In</h2>
+        <h2 id="how-do-people-make-money-investing-in-stocks">How do people make money investing in stocks?</h2>
+<p>Three ways: the company pays dividends, its profits grow over time, or the price rises to reflect what the business is worth. Each can also go wrong. Dividends get cut, profits fall and prices can stay low for years, so you can lose money.</p>
+<h2 id="how-to-build-wealth-with-value-investing">How to build wealth with value investing</h2>
+<p>Time does most of the work. As arithmetic only, $10,000 growing at 6% a year becomes about $32,000 after 20 years, because each year's gain is added to the next. Real returns are uneven, some years are losses, and fees and tax reduce the result. Buying below estimated worth aims to improve the odds; it does not guarantee a return.</p>
+<h2 id="looking-for-stocks-to-buy-now-for-the-long-term">Looking for stocks to buy now for the long term?</h2>
+<p>We cannot tell you what to buy, and be careful with anyone who says they can without knowing your situation. What Stedrok offers is a list of companies that passed our checks, updated each weekday, as a starting point for your own research.</p>
+<h2 id="where-stedrok-fits-in">Where Stedrok Fits In</h2>
         <p>
           Stedrok takes this idea and makes it simple.
-          Behind the scenes the engine scans 5,900+ listed companies twice daily, cleans the data, then surfaces a focused list of 50+ BUY-rated names ranked by overall quality and value — incorporating metrics such as ROIC, free cash flow yield, and balance sheet strength to support disciplined portfolio construction.
+          Behind the scenes the engine scans 5,000+ listed companies each weekday, cleans the data, then surfaces a focused list of 50+ companies that passed the screen ranked by overall quality and value — using metrics such as return on equity, free cash flow yield, and balance sheet strength to support disciplined portfolio construction.
           The dashboard is a starting point for deeper research, not the final word.
         </p>
 
         <p>
-          You can try the framework on the free tier with three companies, then upgrade to <a href="pricing.html" style="color:var(--accent-green);text-decoration:underline;">Pro</a> if it fits the way you like to work.
+          You can try the framework on the free tier with three companies, then upgrade to <a href="pricing.html">Pro</a> if it fits the way you like to work.
         </p>
 
         <p>
-          Explore the <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">methodology</a> to see how the scoring works, 
-          or <a href="value-investing-glossary.html" style="color:var(--accent-green);text-decoration:underline;">check the glossary</a> for definitions of key terms.
+          Explore the <a href="methodology.html">methodology</a> to see how the scoring works, 
+          or <a href="value-investing-glossary.html">check the glossary</a> for definitions of key terms.
         </p>
 
-        <h2>How People Actually Put This to Work</h2>
+        <h2 id="how-people-actually-put-this-to-work">How People Actually Put This to Work</h2>
         <p>
-          Open the dashboard each morning. Review the top-ranked names. Pick one that interests you, then spend two minutes checking the basics: next earnings date, recent news, daily liquidity, and a sensible position size. Most Stedrok users dollar-cost average small amounts daily or weekly rather than making large one-off decisions. Use the approach that fits your temperament and stick with it.
+          Open the dashboard when it suits you. Review the top-ranked names. Pick one that interests you, then start with the basics: next earnings date, recent news, daily liquidity, and a sensible position size. If it still looks interesting, read the annual report. Some investors put in small, regular amounts (dollar-cost averaging) rather than making large one-off decisions. Use the approach that fits your temperament and stick with it.
         </p>
 
-        <h2>Micro Investing and Real Brokers</h2>
+        <h2 id="micro-investing-and-real-brokers">Micro Investing and Real Brokers</h2>
         <p>
           You do not need a large account to start. Stedrok does not hold client money and does not execute trades. Several low-cost brokers support fractional shares and small recurring orders, which pairs naturally with dollar-cost averaging. Common examples investors compare include:
         </p>
-        <ul style="color:var(--text-secondary);line-height:1.9;margin-left:24px;margin-bottom:20px;">
+        <ul>
           <li><strong>Interactive Brokers</strong> - broad market access and fractional trading on eligible instruments.</li>
           <li><strong>Stake (AU/NZ)</strong> - popular in Australia and New Zealand for US and ASX access, with fractional US investing on supported securities.</li>
           <li><strong>Trading 212</strong> - supports fractional investing and recurring investing in supported regions.</li>
@@ -232,30 +211,31 @@
           <li><strong>Charles Schwab (US)</strong> - "Schwab Stock Slices" for selected US stocks.</li>
           <li><strong>eToro</strong> - multi-asset platform with social features; country availability varies.</li>
         </ul>
-        <p style="font-size:14px;color:var(--text-secondary);font-style:italic;">
+        <p>
           These are examples, not recommendations. Stedrok has no affiliation, sponsorship, or commission arrangement with any broker listed. Fees, FX charges, spreads, and feature access differ by region and account type.
         </p>
-        <p style="font-size:14px;color:var(--text-secondary);">
+        <p>
           Quick broker checklist: local regulation, total cost (including FX/spread), fractional and recurring-order support, tax documentation, and transfer-out process.
         </p>
 
-        <p style="margin-top:32px;">
-          Continue with the <a href="learn.html" style="color:var(--accent-green);text-decoration:underline;">Learn hub</a>,
-          read the <a href="philosophy.html" style="color:var(--accent-green);text-decoration:underline;">Stedrok philosophy</a>,
-          and review <a href="research-trust-disclosures.html" style="color:var(--accent-green);text-decoration:underline;">trust disclosures</a>.
+        <p>
+          Continue with the <a href="learn.html">Learn hub</a>,
+          read the <a href="philosophy.html">Stedrok philosophy</a>,
+          and review <a href="research-trust-disclosures.html">trust disclosures</a>.
         </p>
       </div>
+</div>
     </article>
 
-  <section class="cta-section" style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);">
+  <section class="cta-section">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   </main>
@@ -264,31 +244,22 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

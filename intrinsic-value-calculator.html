@@ -1,33 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
-  <title>Intrinsic Value Calculator (DCF) | Free | Stedrok</title>
+  <title>Intrinsic Value Calculator for Stocks (Two-Stage DCF) | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free intrinsic value calculator. Estimate what a share is worth with a two-stage discounted cash flow model, see each year&#x27;s cash flow and the margin of safety.">
+  <meta name="description" content="Free intrinsic value calculator for stocks. Run a two-stage DCF from free cash flow per share, with a real worked example and a year-by-year table. No sign-up.">
   <meta name="author" content="Stedrok Research Team">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://stedrok.org/intrinsic-value-calculator.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Intrinsic Value Calculator (Two-Stage DCF)">
-  <meta property="og:description" content="Free intrinsic value calculator. Estimate what a share is worth with a two-stage discounted cash flow model, see each year&#x27;s cash flow and the margin of safety.">
+  <meta property="og:title" content="Intrinsic Value Calculator for Stocks (Two-Stage DCF)">
+  <meta property="og:description" content="Free intrinsic value calculator for stocks. Run a two-stage DCF from free cash flow per share, with a real worked example and a year-by-year table. No sign-up.">
   <meta property="og:url" content="https://stedrok.org/intrinsic-value-calculator.html">
   <meta property="og:site_name" content="Stedrok">
   <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260316b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Intrinsic Value Calculator (Two-Stage DCF)",
+  "name": "Intrinsic Value Calculator for Stocks (Two-Stage DCF)",
   "url": "https://stedrok.org/intrinsic-value-calculator.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
@@ -37,7 +33,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free intrinsic value calculator. Estimate what a share is worth with a two-stage discounted cash flow model, see each year's cash flow and the margin of safety.",
+  "description": "Free intrinsic value calculator for stocks. Run a two-stage DCF from free cash flow per share, with a real worked example and a year-by-year table. No sign-up.",
   "publisher": {
     "@id": "https://stedrok.org/#organization"
   }
@@ -95,47 +91,19 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Intrinsic Value Calculator (Two-Stage DCF)",
+      "name": "Intrinsic Value Calculator for Stocks (Two-Stage DCF)",
       "item": "https://stedrok.org/intrinsic-value-calculator.html"
     }
   ]
 }
   </script>
-
-  <style>
-    .page-main { padding: 60px 0; }
-    .section--narrow { max-width: 860px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 40px; margin-bottom: 20px; line-height: 1.2; }
-    .section--narrow h2 { font-size: 26px; margin-top: 40px; margin-bottom: 14px; color: var(--text-primary); }
-    .section--narrow p, .calc-list { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 17px; }
-    .calc-list { margin-left: 22px; }
-    .lead { font-size: 19px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.7; }
-    .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
-    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
-    .calc-field input, .calc-field select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: var(--bg-primary, #0b0f14); color: var(--text-primary); font-size: 16px; }
-    .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
-    .calc-actions { margin-top: 18px; }
-    .calc-result { margin-top: 20px; }
-    .calc-big { font-size: 22px; color: var(--text-primary) !important; }
-    .calc-error { color: #f87171 !important; }
-    .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
-    .calc-table th, .calc-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid rgba(var(--border-subtle-rgb),0.5); color: var(--text-secondary); }
-    .calc-table th:first-child, .calc-table td:first-child { text-align: left; }
-    .calc-note { font-size: 14px; border-left: 3px solid var(--accent-green); padding: 12px 16px; background: rgba(var(--bg-elevated-rgb),0.92); }
-    .tool-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 28px; }
-    .tool-links a { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(var(--border-subtle-rgb),0.8); color: var(--text-secondary); text-decoration: none; }
-    .tool-links a[aria-current] { color: var(--accent-green); border-color: var(--accent-green); }
-    .section--narrow a { color: var(--accent-green); }
-    @media (max-width: 768px) { .page-main { padding: 36px 0; } .section--narrow h1 { font-size: 28px; } .section--narrow h2 { font-size: 21px; } }
-  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -143,10 +111,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -159,43 +127,59 @@
 
   <main class="page-main" id="main">
     <article class="section section--narrow">
-      <div class="container">
-        <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;"><a href="index.html">Home</a> / <a href="learn.html">Learn</a> / Calculators</nav>
-        <h1>Intrinsic Value Calculator (Two-Stage DCF)</h1>
-        <p class="author-byline" style="color:var(--text-secondary);font-size:14px;">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-08">8 December 2026</time> &middot; Free, no sign-up</p>
-        <p class="lead">Estimate what a share is worth from the cash it can produce. Enter free cash flow per share and your growth and discount assumptions; the calculator discounts ten years of cash flow plus a terminal value back to today.</p>
-        <div class="tool-links" aria-label="Free calculators"><a href="intrinsic-value-calculator.html" aria-current="page">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
+      <div class="container art">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="learn.html">Learn</a> / Calculators</nav>
+        <h1>Intrinsic Value Calculator for Stocks (Two-Stage DCF)</h1>
+<div class="intro">
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a> &middot; Updated <time datetime="2026-12-28">28 December 2026</time> &middot; Free, no sign-up</p>
+        <p class="lead"><strong>For investors who want to turn a company's cash flow into a value per share and see which assumptions drive the answer.</strong> Estimate what a share is worth from the cash it can produce. Enter free cash flow per share and your growth and discount assumptions; the calculator discounts ten years of cash flow plus a terminal value back to today.</p>
         <form class="calc-card" data-calc="dcf" data-output="calc-out" novalidate>
-          <div class="calc-grid"><label class="calc-field"><span>Free cash flow per share (last 12 months)</span><input name="fcf" type="number" inputmode="decimal" step="any" value="5.00" required><small>Operating cash flow minus capital expenditure, divided by shares outstanding.</small></label><label class="calc-field"><span>Growth rate, years 1-5 (%)</span><input name="g1" type="number" inputmode="decimal" step="any" value="8" required></label><label class="calc-field"><span>Growth rate, years 6-10 (%)</span><input name="g2" type="number" inputmode="decimal" step="any" value="5" required><small>Usually lower than years 1-5 as growth fades.</small></label><label class="calc-field"><span>Terminal growth rate (%)</span><input name="tg" type="number" inputmode="decimal" step="any" value="2.5" required><small>Long-run growth forever after year 10. Keep it at or below long-run inflation plus real GDP growth.</small></label><label class="calc-field"><span>Discount rate (%)</span><input name="r" type="number" inputmode="decimal" step="any" value="9" required><small>Your required annual return. Many investors use 8-12% for equities.</small></label><label class="calc-field"><span>Net cash per share</span><input name="netcash" type="number" inputmode="decimal" step="any" value="2.00" required><small>Cash minus debt, per share. Enter a negative number for net debt.</small></label><label class="calc-field"><span>Current share price (optional)</span><input name="price" type="number" inputmode="decimal" step="any" value="95.00"><small>Used only to show the margin of safety.</small></label></div>
+          <div class="calc-grid"><div class="calc-field"><label for="intrinsicvalue-fcf">Free cash flow per share (last 12 months)</label><input id="intrinsicvalue-fcf" aria-describedby="intrinsicvalue-fcf-help" name="fcf" type="number" inputmode="decimal" step="any" value="5.00" required><small id="intrinsicvalue-fcf-help">Operating cash flow minus capital expenditure, divided by shares outstanding.</small></div><div class="calc-field"><label for="intrinsicvalue-g1">Growth rate, years 1-5 (%)</label><input id="intrinsicvalue-g1" name="g1" type="number" inputmode="decimal" step="any" value="8" required></div><div class="calc-field"><label for="intrinsicvalue-g2">Growth rate, years 6-10 (%)</label><input id="intrinsicvalue-g2" aria-describedby="intrinsicvalue-g2-help" name="g2" type="number" inputmode="decimal" step="any" value="5" required><small id="intrinsicvalue-g2-help">Usually lower than years 1-5 as growth fades.</small></div><div class="calc-field"><label for="intrinsicvalue-tg">Terminal growth rate (%)</label><input id="intrinsicvalue-tg" aria-describedby="intrinsicvalue-tg-help" name="tg" type="number" inputmode="decimal" step="any" value="2.5" required><small id="intrinsicvalue-tg-help">Long-run growth forever after year 10. Keep it at or below long-run inflation plus real GDP growth.</small></div><div class="calc-field"><label for="intrinsicvalue-r">Discount rate (%)</label><input id="intrinsicvalue-r" aria-describedby="intrinsicvalue-r-help" name="r" type="number" inputmode="decimal" step="any" value="9" required><small id="intrinsicvalue-r-help">Your required annual return. Many investors use 8-12% for equities.</small></div><div class="calc-field"><label for="intrinsicvalue-netcash">Net cash per share</label><input id="intrinsicvalue-netcash" aria-describedby="intrinsicvalue-netcash-help" name="netcash" type="number" inputmode="decimal" step="any" value="2.00" required><small id="intrinsicvalue-netcash-help">Cash minus debt, per share. Enter a negative number for net debt.</small></div><div class="calc-field"><label for="intrinsicvalue-price">Current share price (optional)</label><input id="intrinsicvalue-price" aria-describedby="intrinsicvalue-price-help" name="price" type="number" inputmode="decimal" step="any" value="95.00"><small id="intrinsicvalue-price-help">Used only to show the margin of safety.</small></div></div>
           <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
           <div id="calc-out" class="calc-result" aria-live="polite"></div>
         </form>
         <p class="calc-note"><strong>Note:</strong> These calculators are general educational tools. They are not personal financial advice or a recommendation to buy or sell any security. The result is only as good as the numbers you enter, and every input is an estimate. Do your own research and consider a licensed adviser before investing. Everything is calculated in your browser; nothing you type is sent anywhere.</p>
 
-<h2>How the calculation works</h2>
+</div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#how-this-two-stage-dcf-calculator-works">How this two-stage DCF calculator works</a><a href="#worked-example-sample-numbers">Worked example (sample numbers)</a><a href="#real-example-microsoft-fiscal-2026">Real example: Microsoft, fiscal 2026</a><a href="#when-not-to-use-a-dcf-to-value-a-stock">When not to use a DCF to value a stock</a><a href="#how-stedrok-uses-intrinsic-value">How Stedrok uses intrinsic value</a><a href="#frequently-asked-questions">Frequently asked questions</a><a href="#embed">Add this calculator to your site</a><a href="#more-free-tools">More free tools</a></div></details></nav>
+<div class="prose"><h2 id="how-this-two-stage-dcf-calculator-works">How this two-stage DCF calculator works</h2>
 <p>A discounted cash flow (DCF) model values a business as the sum of the cash it will produce in the future, with each future dollar reduced (discounted) because money later is worth less than money now. This calculator uses a common two-stage model:</p>
 <ol class="calc-list">
   <li><strong>Years 1-10:</strong> free cash flow grows at your stage-one rate for five years, then at your stage-two rate for the next five. Each year's cash flow is divided by (1 + discount rate)<sup>year</sup>.</li>
   <li><strong>Terminal value:</strong> after year 10 the business is assumed to grow at the terminal rate forever. Its value at year 10 is cash flow &times; (1 + terminal growth) &divide; (discount rate &minus; terminal growth), then discounted back ten years.</li>
   <li><strong>Net cash:</strong> cash minus debt per share is added at the end, because a buyer of the whole company would get the cash and take on the debt.</li>
 </ol>
-<h2>Worked example</h2>
+<h2 id="worked-example-sample-numbers">Worked example (sample numbers)</h2>
 <p>The form starts with a sample company: $5.00 of free cash flow per share, 8% growth for five years, 5% for the next five, 2.5% terminal growth, a 9% discount rate and $2.00 of net cash per share. Ten years of cash flow are worth about $45.69 today and the terminal value about $62.46, so with the $2.00 of net cash the estimate is about <strong>$110.15 per share</strong>. At a $95 share price that is a margin of safety of about 14%.</p>
 <p>Notice that more than half of the value sits in the terminal value. That is normal for a DCF, and it is why small changes to the assumptions move the answer a lot: change the discount rate from 9% to 10% and the estimate drops to about $94.95, below the $95 price.</p>
-<h2>When a DCF is the wrong tool</h2>
+<h2 id="real-example-microsoft-fiscal-2026">Real example: Microsoft, fiscal 2026</h2>
+<p>Figures are from Microsoft's <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/" rel="noopener">annual report (Form 10-K) for the year ended 30 June 2026</a>, rounded.</p>
+<ul class="calc-list">
+  <li><strong>Free cash flow:</strong> $182.9 billion of operating cash flow minus $115.9 billion of capital spending is $67.0 billion, or about $8.99 for each of 7.453 billion diluted shares.</li>
+  <li><strong>Net cash:</strong> $76.8 billion of cash and short-term investments minus $40.3 billion of long-term debt is about $4.90 per share.</li>
+  <li><strong>Assumptions (ours, for illustration):</strong> 8% growth for five years, 5% for the next five, 2.5% after that and a 9% discount rate.</li>
+</ul>
+<p>The calculator returns about <strong>$199.35 per share</strong>, with 58% of the discounted cash flow coming from the terminal value. At a 10% discount rate it returns about $172.03. Capital spending was unusually high that year, up from $64.6 billion the year before, so free cash flow was low compared with profit. A single year can mislead, and a different starting figure gives a very different answer. It shows the arithmetic only and says nothing about whether the shares suit you.</p>
+<h2 id="when-not-to-use-a-dcf-to-value-a-stock">When not to use a DCF to value a stock</h2>
 <ul class="calc-list">
   <li><strong>Negative or erratic free cash flow:</strong> start-ups, turnarounds and cyclical companies at the bottom of a cycle. The calculator refuses negative cash flow on purpose.</li>
   <li><strong>Banks and insurers:</strong> for them, debt is raw material rather than financing, so free cash flow is not meaningful. Price-to-book and return on equity work better.</li>
   <li><strong>One-off years:</strong> use a normalised figure, such as the average of the last three to five years, rather than a single unusually good year.</li>
 </ul>
-<h2>How Stedrok uses intrinsic value</h2>
+<h2 id="how-stedrok-uses-intrinsic-value">How Stedrok uses intrinsic value</h2>
 <p>The Stedrok screener estimates intrinsic value for every company it scores, using several methods and data-quality checks rather than one formula, then ranks companies by the gap between price and value alongside quality and balance-sheet strength. The <a href="methodology.html">methodology</a> explains the scoring in detail.</p>
 
-        <h2>Frequently asked questions</h2>
+        <p>Read the guide: <a href="how-to-calculate-intrinsic-value.html">How to Calculate the Intrinsic Value of a Stock</a>.</p>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
         <h3>What discount rate should I use in a DCF?</h3><p>Use the annual return you require to own the stock. Many investors use 8-10% for large, stable companies and 10-12% or more for smaller or riskier ones. A higher rate gives a lower value.</p><h3>Why is the terminal value so large?</h3><p>Cash flows after year 10 continue forever, so they usually make up 50-75% of the total. That is why the terminal growth rate should be conservative, at or below long-run economic growth.</p><h3>Is the result the price I should pay?</h3><p>No. It is an estimate that depends entirely on your assumptions. Value investors usually want a margin of safety, buying only when the price is well below their estimate.</p>
-        <h2>More free tools</h2>
+        <h2 id="embed">Add this calculator to your site</h2>
+        <p><label for="embed-code">Free to use. Copy this code into your page. The credit link is optional.</label></p>
+        <textarea id="embed-code" readonly rows="5" spellcheck="false">&lt;iframe src=&quot;https://stedrok.org/embed/intrinsic-value-calculator.html&quot; title=&quot;Intrinsic Value Calculator for Stocks (Two-Stage DCF)&quot; width=&quot;100%&quot; height=&quot;1290&quot; style=&quot;border:0;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;Calculator by &lt;a rel=&quot;nofollow&quot; href=&quot;https://stedrok.org/intrinsic-value-calculator.html&quot;&gt;Stedrok&lt;/a&gt;&lt;/p&gt;</textarea>
+        <h2 id="more-free-tools">More free tools</h2>
         <div class="tool-links"><a href="intrinsic-value-calculator.html" aria-current="page">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
       </div>
+</div>
     </article>
   </main>
 
@@ -203,32 +187,23 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
   <script src="js/calculators.js?v=20261208"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

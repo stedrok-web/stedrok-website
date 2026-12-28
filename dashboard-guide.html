@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <title>Dashboard Guide: Filters, Scores and Exports | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,12 +26,8 @@
   <meta name="twitter:description" content="Understand Core and AI Hybrid views, plus filters, confidence, fair value, discount, and export workflow in the Stedrok dashboard.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok dashboard usage guide">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -93,13 +89,13 @@
         "@type": "HowToStep",
         "position": 2,
         "name": "Apply filters",
-        "text": "Filter the ranked stock list by region, sector, market cap, research state (BUY / WATCH / AVOID), and minimum confidence score."
+        "text": "Filter the ranked stock list by region, sector, market cap, research state (Passed / Watch / Did not pass), and minimum confidence score."
       },
       {
         "@type": "HowToStep",
         "position": 3,
         "name": "Review pillar scores",
-        "text": "Inspect the four-pillar breakdown for each company: Value Score (price vs fair value), Quality Score (ROIC and earnings stability), Resilience Score (balance sheet strength), and Dip Score (further from recent highs)."
+        "text": "Inspect the four-pillar breakdown for each company: Value Score (price vs fair value), Quality Score (return on equity, return on assets and margins), Resilience Score (balance sheet strength), and Dip Score (further from recent highs)."
       },
       {
         "@type": "HowToStep",
@@ -122,96 +118,26 @@
     ]
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the difference between Core and AI Hybrid?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Core is the primary rules-based view derived entirely from reported financial data. AI Hybrid cross-checks Core shortlisted companies against live data and current context, applying news checks and multi-source evidence validation as a second layer."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does the Confidence score mean?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Confidence reflects how complete and consistent the underlying data is for that company. High confidence means the model had full, clean inputs. Low confidence means important inputs were missing or inconsistent — the rating may still be valid but warrants extra caution."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the Pick Score?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Confidence Score reflects how strongly a company passed the multi-source validation and news checks in the AI Hybrid view. A higher score indicates stronger conviction across multiple evidence sources."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is Fair Value calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Fair Value is an intrinsic value estimate derived from reported financial data using the Stedrok methodology. The Discount column shows how far the current price is below that estimate as a percentage. A 20% discount means the stock is trading 20% below the model's fair value estimate."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I export the ranked stock list?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Pro members can use the Export CSV button above the ranked table to download the full filtered list for offline analysis, spreadsheet tracking, or portfolio review."
-        }
-      }
-    ]
-  }
-  </script>
-  <style>
-    .page-main { padding: 60px 0; }
-    .page-main h1 { font-size: 40px; margin-bottom: 22px; }
-    .page-main h2 { font-size: 28px; margin-top: 34px; margin-bottom: 12px; color: var(--text-primary); }
-    .page-main p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; font-size: 16px; }
-    .guide-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
-    .guide-card h3 { margin: 0 0 8px; color: var(--text-primary); font-size: 19px; }
   
-    @media (max-width: 768px) {
-      .page-main h1 { font-size: 28px; }
-      .page-main h2 { font-size: 22px; }
-      .guide-card { padding: 16px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .page-main h1 { font-size: 22px; line-height: 1.25; }
-      .page-main h2 { font-size: 18px; }
-      .page-main p { font-size: 16px; }
-      .guide-card { padding: 14px; }
-      .guide-card h3 { font-size: 16px; }
-      img { max-width: 100%; height: auto; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -223,72 +149,76 @@
   </header>
   <main class="page-main" id="main">
     <section class="section">
-  <div class="container" style="max-width:800px;">
+  <div class="container art">
     <h1>How to Use the Stedrok Dashboard</h1>
+<div class="intro">
     <p class="lead">A practical walkthrough for getting research value from the Core and AI Hybrid views in under five minutes per session.</p>
 
-    <h2>Step 0: Choose a Dashboard View</h2>
+    </div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#step-0-choose-a-dashboard-view">Step 0: Choose a Dashboard View</a><a href="#step-1-apply-the-right-filters-first">Step 1: Apply the Right Filters First</a><a href="#step-2-read-confidence-before-anything-else">Step 2: Read Confidence Before Anything Else</a><a href="#step-3-read-the-four-pillar-scores">Step 3: Read the Four Pillar Scores</a><a href="#step-3b-fair-value-and-discount">Step 3b: Fair Value and Discount</a><a href="#step-4-use-ticker-insights-as-a-starting-point">Step 4: Use Ticker Insights as a Starting Point</a><a href="#step-5-export-and-track-pro">Step 5: Export and Track (Pro)</a><a href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a></div></details></nav>
+<div class="prose"><h2 id="step-0-choose-a-dashboard-view">Step 0: Choose a Dashboard View</h2>
     <p><strong>Core</strong> is the primary rules-based view. Every score is derived from reported financial data using the same transparent ruleset. Start here.</p>
     <p><strong>AI Hybrid</strong> is a separate validation layer. Companies shortlisted by Core are cross-checked against live data and current context. Use AI Hybrid as a second confirmation, not a replacement for Core.</p>
-    <p><strong>AI Hybrid</strong> provides an AI-assisted validation layer with live news checks, multi-source evidence, and confidence scoring. Use it to find candidates with strong cross-source conviction.</p>
+    <p><strong>AI Hybrid</strong> provides an AI-assisted validation layer with live news checks, multi-source evidence, and confidence scoring. Use it to see whether several sources agree.</p>
 
-    <h2>Step 1: Apply the Right Filters First</h2>
+    <h2 id="step-1-apply-the-right-filters-first">Step 1: Apply the Right Filters First</h2>
     <p>Before reading individual rows, narrow the table to what&#39;s relevant for you:</p>
     <ul>
-      <li><strong>Research State:</strong> Start with BUY only. WATCH candidates are valuable for building a watchlist but shouldn&#39;t be your first action.</li>
+      <li><strong>Research State:</strong> Choose Passed to see companies that met every check. Watch shows companies that came close and may be worth following.</li>
       <li><strong>Country/Region:</strong> Narrow to markets you can access through your broker before spending time on ideas you can&#39;t act on.</li>
       <li><strong>Sector:</strong> If you have sector convictions (or restrictions), apply them here.</li>
       <li><strong>Market Cap:</strong> Filter by size if your strategy targets small-, mid-, or large-cap stocks specifically.</li>
-      <li><strong>Minimum Score:</strong> The default shows all BUY candidates. Raising the minimum score threshold narrows to highest-conviction ideas.</li>
+      <li><strong>Minimum Score:</strong> The default shows every company that passed. Raising the minimum score leaves the highest-scoring ones.</li>
     </ul>
 
-    <h2>Step 2: Read Confidence Before Anything Else</h2>
+    <h2 id="step-2-read-confidence-before-anything-else">Step 2: Read Confidence Before Anything Else</h2>
     <p><strong>Confidence</strong> tells you how complete and consistent the underlying data is for that company. High confidence means the model has full, clean data to work with. Low confidence means important inputs were missing or inconsistent &#8212; the rating may still be valid but treat it with more caution.</p>
     <p>Practical rule: if confidence is low and the name is unfamiliar, move on. Come back to it when confidence improves.</p>
 
-    <h2>Step 3: Read the Four Pillar Scores</h2>
+    <h2 id="step-3-read-the-four-pillar-scores">Step 3: Read the Four Pillar Scores</h2>
     <p>Each column tells a specific story:</p>
     <ul>
       <li><strong>Value Score:</strong> How cheap is it relative to intrinsic estimates? Higher = more discounted.</li>
-      <li><strong>Quality Score:</strong> How good is the underlying business? Higher = stronger ROIC, margins, earnings stability.</li>
-      <li><strong>Resilience Score:</strong> How resilient is the balance sheet? Higher = lower debt, better coverage ratios.</li>
-      <li><strong>Dip Score:</strong> Is the price at an interesting entry point in its recent history? Higher = further from recent highs.</li>
+      <li><strong>Quality Score:</strong> How good is the underlying business? Higher = stronger returns on equity and assets, and wider margins.</li>
+      <li><strong>Resilience Score:</strong> How resilient is the balance sheet? Higher = lower debt and better liquidity.</li>
+      <li><strong>Dip Score:</strong> How far has the price fallen from its recent high? Higher = further from recent highs.</li>
     </ul>
-    <p>A genuine BUY needs all four to be constructive. If Quality or Risk is weak, investigate why before acting &#8212; it may be a value trap.</p>
+    <p>Look at all four together. If Quality or Resilience is weak, find out why &#8212; it may be a value trap.</p>
 
-    <h2>Step 3b: Fair Value and Discount</h2>
+    <h2 id="step-3b-fair-value-and-discount">Step 3b: Fair Value and Discount</h2>
     <p><strong>Fair Value</strong> is the model&#39;s intrinsic value estimate for the company, derived from reported financial data using the Stedrok methodology. <strong>Discount</strong> shows how far the current price sits below that estimate, expressed as a percentage. A 20% discount means the stock is trading at 20% below the model&#39;s fair value estimate.</p>
     <p>Note that fair value estimates are model outputs, not guarantees. Use them alongside the four pillar scores to assess whether the apparent cheapness has quality and resilience behind it.</p>
 
-    <h2>Step 4: Use Ticker Insights as a Starting Point</h2>
+    <h2 id="step-4-use-ticker-insights-as-a-starting-point">Step 4: Use Ticker Insights as a Starting Point</h2>
     <p>Click any row to open the Ticker Insight panel. This shows a plain-language summary of the model&#39;s reasoning for that company. Read it as a hypothesis, not a conclusion. Your job is to verify or refute it.</p>
     <p>The insight tells you: the main driver of the rating (is it cheap? high quality? resilient?), the sector context, and any notable limitations in the evidence.</p>
     <p>After reading the insight, your next step is always: check recent earnings, read the last annual report summary, and check broker availability in your region.</p>
 
-    <h2>Step 5: Export and Track (Pro)</h2>
+    <h2 id="step-5-export-and-track-pro">Step 5: Export and Track (Pro)</h2>
     <p>Pro members can use the <strong>Export CSV</strong> button above the ranked table to download the full filtered list. Useful workflows:</p>
     <ul>
       <li>Drop the CSV into a spreadsheet and add your own notes column.</li>
-      <li>Track rating changes over time &#8212; a company moving from WATCH to BUY is often more interesting than one that has been BUY for six months.</li>
-      <li>Build a personal shortlist from consecutive weeks of BUY candidates to identify persistent value ideas.</li>
+      <li>Track rating changes over time &#8212; a move from Watch to Passed tells you something changed, so check what it was.</li>
+      <li>Note which companies pass for several weeks in a row, and add them to your own research list.</li>
     </ul>
 
-    <h2>Common Mistakes to Avoid</h2>
+    <h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
     <ul>
-      <li><strong>Don&#39;t act on a BUY rating alone.</strong> It&#39;s a shortlist tool, not a buy signal.</li>
-      <li><strong>Don&#39;t ignore WATCH candidates.</strong> Many move to BUY when entry conditions improve &#8212; building a watchlist from WATCH is good process.</li>
-      <li><strong>Don&#39;t filter out unfamiliar geographies automatically.</strong> Some of the best value opportunities are in markets most investors ignore.</li>
+      <li><strong>Don&#39;t act on a Passed rating alone.</strong> It means a company met the model&#39;s checks. It is not a signal to buy.</li>
+      <li><strong>Don&#39;t ignore Watch candidates.</strong> Some pass later, when the price or the figures change.</li>
+      <li><strong>Don&#39;t filter out unfamiliar geographies automatically.</strong> The screen covers 30+ exchanges, including markets many investors overlook.</li>
       <li><strong>Don&#39;t confuse low price with cheap.</strong> The Value Score measures discount to intrinsic value, not absolute price level.</li>
     </ul>
 
     <p>Related: <a href="methodology.html">Full Methodology</a> &#183; <a href="demo.html">View the Demo</a> &#183; <a href="value-investing-glossary.html">Glossary</a> &#183; <a href="research-trust-disclosures.html">Trust and Disclosures</a></p>
   </div>
+</div>
 </section>
   
   <section class="section cta-section">
-    <div class="container" style="text-align:center">
+    <div class="container">
       <h2>Ready to start screening?</h2>
-      <p class="lead">Join thousands of value investors using Stedrok to find quality stocks.</p>
+      <p class="lead">See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons">
         <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn btn-secondary">Try the Demo</a>
@@ -300,31 +230,22 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

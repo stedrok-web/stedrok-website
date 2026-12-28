@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Intrinsic Value Calculator for Stocks (Two-Stage DCF) (embed) | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://stedrok.org/intrinsic-value-calculator.html">
+  <link rel="stylesheet" href="/css/main.css?v=20260409c">
+  <link rel="stylesheet" href="/css/tokens.css?v=20260316b">
+  <link rel="stylesheet" href="/css/theme-overrides.css?v=20261228f">
+  <style>
+    .calc-card { border: 1px solid rgba(var(--border-subtle-rgb),0.68); background: rgba(var(--bg-elevated-rgb),0.92); border-radius: 12px; padding: 24px; margin: 24px 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .calc-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-primary); }
+    .calc-field input, .calc-field select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(var(--border-subtle-rgb),0.9); background: rgb(var(--bg-elevated-rgb)); color: var(--text-primary); font-size: 16px; }
+    .calc-field small { color: var(--text-muted, var(--text-secondary)); font-size: 12px; line-height: 1.5; }
+    .calc-actions { margin-top: 18px; }
+    .calc-result { margin-top: 20px; }
+    .calc-big { font-size: 22px; color: var(--text-primary) !important; }
+    .calc-error { color: #f87171 !important; }
+    .calc-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .calc-table th, .calc-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid rgba(var(--border-subtle-rgb),0.5); color: var(--text-secondary); }
+    .calc-table th:first-child, .calc-table td:first-child { text-align: left; }
+    body { margin: 0; padding: 12px; min-height: 0; font-family: Inter, system-ui, sans-serif; }
+    h1 { font-size: 20px; line-height: 1.3; margin: 0 0 4px; color: var(--text-primary); }
+    .calc-card { margin: 10px 0; }
+    .calc-result p, .embed-foot { color: var(--text-secondary); line-height: 1.6; }
+    .embed-foot { font-size: 13px; margin: 0; }
+    .embed-foot a { color: var(--accent-green); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Intrinsic Value Calculator for Stocks (Two-Stage DCF)</h1>
+        <form class="calc-card" data-calc="dcf" data-output="calc-out" novalidate>
+          <div class="calc-grid"><div class="calc-field"><label for="intrinsicvalue-fcf">Free cash flow per share (last 12 months)</label><input id="intrinsicvalue-fcf" aria-describedby="intrinsicvalue-fcf-help" name="fcf" type="number" inputmode="decimal" step="any" value="5.00" required><small id="intrinsicvalue-fcf-help">Operating cash flow minus capital expenditure, divided by shares outstanding.</small></div><div class="calc-field"><label for="intrinsicvalue-g1">Growth rate, years 1-5 (%)</label><input id="intrinsicvalue-g1" name="g1" type="number" inputmode="decimal" step="any" value="8" required></div><div class="calc-field"><label for="intrinsicvalue-g2">Growth rate, years 6-10 (%)</label><input id="intrinsicvalue-g2" aria-describedby="intrinsicvalue-g2-help" name="g2" type="number" inputmode="decimal" step="any" value="5" required><small id="intrinsicvalue-g2-help">Usually lower than years 1-5 as growth fades.</small></div><div class="calc-field"><label for="intrinsicvalue-tg">Terminal growth rate (%)</label><input id="intrinsicvalue-tg" aria-describedby="intrinsicvalue-tg-help" name="tg" type="number" inputmode="decimal" step="any" value="2.5" required><small id="intrinsicvalue-tg-help">Long-run growth forever after year 10. Keep it at or below long-run inflation plus real GDP growth.</small></div><div class="calc-field"><label for="intrinsicvalue-r">Discount rate (%)</label><input id="intrinsicvalue-r" aria-describedby="intrinsicvalue-r-help" name="r" type="number" inputmode="decimal" step="any" value="9" required><small id="intrinsicvalue-r-help">Your required annual return. Many investors use 8-12% for equities.</small></div><div class="calc-field"><label for="intrinsicvalue-netcash">Net cash per share</label><input id="intrinsicvalue-netcash" aria-describedby="intrinsicvalue-netcash-help" name="netcash" type="number" inputmode="decimal" step="any" value="2.00" required><small id="intrinsicvalue-netcash-help">Cash minus debt, per share. Enter a negative number for net debt.</small></div><div class="calc-field"><label for="intrinsicvalue-price">Current share price (optional)</label><input id="intrinsicvalue-price" aria-describedby="intrinsicvalue-price-help" name="price" type="number" inputmode="decimal" step="any" value="95.00"><small id="intrinsicvalue-price-help">Used only to show the margin of safety.</small></div></div>
+          <div class="calc-actions"><button type="submit" class="btn-primary">Calculate</button></div>
+          <div id="calc-out" class="calc-result" aria-live="polite"></div>
+        </form>
+    <p class="embed-foot">General education only, not financial advice. Calculator by <a href="https://stedrok.org/intrinsic-value-calculator.html" target="_blank" rel="noopener">Stedrok</a>.</p>
+  </main>
+  <script src="/js/calculators.js?v=20261208"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // Public demo page logic (no login required)
 
 const DEMO_DATA_URL = 'data/demo_sample.json?v=20260227c';
-const DEMO_SUMMARIES_URL = 'data/demo_ticker_summaries.json?v=20260227c';
+const DEMO_SUMMARIES_URL = 'data/demo_ticker_summaries.json?v=20261228';
 const DEMO_FEATURED_TICKER = 'MSFT';
 const DEMO_FEATURED_TICKERS = new Set(['MSFT', 'ACN', 'EVO.ST']);
 const DEMO_QUERY = new URLSearchParams(window.location.search);
@@ -64,6 +64,11 @@ function formatMarketCap(value, currencySymbol = '$') {
   if (abs >= 1e9) return `${currencySymbol}${(num / 1e9).toFixed(2)}B`;
   if (abs >= 1e6) return `${currencySymbol}${(num / 1e6).toFixed(2)}M`;
   return `${currencySymbol}${num.toLocaleString()}`;
+}
+
+function decisionText(decision) {
+  const names = { BUY: 'Passed', WATCH: 'Watch', AVOID: 'Did not pass' };
+  return names[String(decision || 'WATCH').toUpperCase()] || String(decision);
 }
 
 function decisionBadgeClass(decision) {
@@ -352,7 +357,7 @@ function renderTable(rows) {
       <td>${row.companyName || '-'}</td>
       <td>${row.country || '-'}</td>
       <td>${row.sector || '-'}</td>
-      <td><span class="badge ${badgeClass}">${row.decision || 'WATCH'}</span></td>
+      <td><span class="badge ${badgeClass}">${decisionText(row.decision)}</span></td>
       <td data-value="${formatNumericDataValue(row.confidence)}">${formatPct(row.confidence)}</td>
       <td data-value="${formatNumericDataValue(row.valueScore)}">${formatPct(row.valueScore)}</td>
       <td data-value="${formatNumericDataValue(row.qualityScore)}">${formatPct(row.qualityScore)}</td>
@@ -384,7 +389,7 @@ function renderInsight(summary, row) {
 
   const decisionEl = document.getElementById('tickerInsightDecision');
   if (decisionEl) {
-    decisionEl.textContent = decisionLabel;
+    decisionEl.textContent = decisionText(decisionLabel);
     decisionEl.classList.remove('badge-buy', 'badge-watch', 'badge-avoid');
     decisionEl.classList.add(decisionBadgeClass(decisionNormalized));
   }

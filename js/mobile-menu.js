@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['authors.html', 'philosophy.html'],
     ['research-trust-disclosures.html', 'philosophy.html'],
     ['methodology.html', 'methodology.html'],
-    ['learn.html', 'methodology.html'],
+    ['learn.html', 'learn.html'],
     ['etfs.html', 'methodology.html'],
     ['dashboard-guide.html', 'methodology.html'],
     ['guide-long-term-value-portfolio.html', 'methodology.html'],

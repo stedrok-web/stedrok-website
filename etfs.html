@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
-  <title>ETF Research Coverage for Long-Term Investors | Stedrok</title>
+  <title>ETFs for Long-Term Investors: Research List | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Public ETF research coverage from Stedrok for long-term investors. Review ranked ETF candidates, portfolio context, risk notes, and usage guidance.">
   <meta name="author" content="Stedrok">
@@ -31,13 +31,8 @@
   <meta name="twitter:description" content="Public ETF research coverage with disciplined guidance on diversification, cost, risk, and long-term portfolio use.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok ETF research coverage preview">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
   {
@@ -75,38 +70,7 @@
   }
   </script>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Are ETFs suitable for beginners globally?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "ETFs can simplify diversification, but investors should still review fund holdings, costs, liquidity, and local tax rules in their jurisdiction."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What ETF costs matter most for long-term investors?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Expense ratio is a core cost, but spreads, currency conversion costs, and premium or discount to NAV can also affect long-term outcomes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Stedrok ETF output personal financial advice?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Stedrok ETF output is general research information and does not consider personal objectives, risk tolerance, or jurisdiction-specific constraints."
-        }
-      }
-    ]
-  }
-  </script>
+  
 
   <script type="application/ld+json">
   {
@@ -128,213 +92,14 @@
     ]
   }
   </script>
-
-  <style>
-    .page-main { padding: 60px 0; }
-    .section--narrow { max-width: 980px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 42px; margin-bottom: 20px; line-height: 1.2; }
-    .section--narrow h2 { font-size: 28px; margin-top: 38px; margin-bottom: 14px; color: var(--text-primary); }
-    .section--narrow h3 { font-size: 20px; margin-top: 18px; margin-bottom: 8px; color: var(--text-primary); }
-    .section--narrow p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; font-size: 17px; }
-    .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 30px; line-height: 1.7; }
-    .list-clean { margin-left: 20px; color: var(--text-secondary); line-height: 1.8; }
-    .list-clean li { margin-bottom: 8px; }
-
-    .status-card {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin: 14px 0 8px;
-    }
-
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .status-item {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: var(--bg-elevated, rgba(10,24,80,0.94));
-    }
-
-    .status-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .status-value {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .etf-filters {
-      grid-template-columns: minmax(260px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr);
-      margin: 12px 0 14px;
-    }
-
-    .table-container .stock-table td strong {
-      color: var(--text-primary);
-      letter-spacing: 0.01em;
-    }
-
-    #etfTable {
-      min-width: 1460px;
-    }
-
-    #etfTable thead th:first-child,
-    #etfTable tbody td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 4;
-      background: var(--table-sticky-bg);
-    }
-
-    #etfTable thead th:first-child {
-      z-index: 9;
-    }
-
-    #etfTable tbody tr:nth-child(even) td:first-child {
-      background: var(--table-sticky-bg-alt);
-    }
-
-    #etfTable tbody tr:hover td:first-child {
-      background: var(--table-sticky-hover);
-    }
-
-    .etf-conviction {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1px solid;
-    }
-
-    .etf-conviction-high { border-color: #166534; color: #ffffff; background: #166534; }
-    .etf-conviction-medium { border-color: #1d4ed8; color: #ffffff; background: #1d4ed8; }
-    .etf-conviction-low { border-color: #92400e; color: #ffffff; background: #92400e; }
-
-    #tableWrap:focus-visible {
-      outline: 3px solid rgba(var(--accent-fill-rgb, 242, 201, 76), 0.5);
-      outline-offset: 4px;
-    }
-
-    .empty-state {
-      border: 1px dashed var(--border-color);
-      border-radius: 10px;
-      padding: 20px;
-      color: var(--text-secondary);
-      background: var(--bg-elevated, rgba(10,24,80,0.94));
-    }
-
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .glossary-item {
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 14px;
-      background: var(--bg-card);
-    }
-
-    .glossary-item h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-    }
-
-    .glossary-item p {
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .faq-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 10px;
-    }
-
-    .faq-card h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: 18px;
-    }
-
-    .faq-card p {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .callout {
-      margin-top: 24px;
-      border: 1px solid rgba(0, 255, 153, 0.24);
-      background: rgba(0, 255, 153, 0.07);
-      border-radius: 10px;
-      padding: 14px 16px;
-      color: var(--text-primary);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 900px) {
-      .status-grid { grid-template-columns: 1fr; }
-      .etf-filters { grid-template-columns: 1fr; }
-      .glossary-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      .section--narrow h1 { font-size: 34px; }
-      .section--narrow h2 { font-size: 24px; }
-      .section--narrow p { font-size: 16px; }
-      .lead { font-size: 18px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .section--narrow h1 { font-size: 24px; }
-      .section--narrow h2 { font-size: 18px; }
-      .section--narrow h3 { font-size: 16px; }
-      .section--narrow p, .lead { font-size: 15px; }
-      .faq-card h3 { font-size: 16px; }
-      .faq-card p { font-size: 14px; }
-      .callout { font-size: 14px; padding: 12px; }
-      .status-card { padding: 12px; }
-      .status-label { font-size: 11px; }
-      .status-value { font-size: 13px; }
-      .glossary-item h3 { font-size: 14px; }
-      .glossary-item p { font-size: 13px; }
-      .list-clean { font-size: 14px; }
-      .filters input, .filters select { font-size: 14px; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -342,10 +107,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -358,15 +123,18 @@
 
   <main class="page-main" id="main">
     <article class="section section--narrow">
-      <div class="container">
+      <div class="container art">
         <h1>Independent ETF Research for Long-Term Investors</h1>
+<div class="intro">
         <p class="lead">
           This page publishes Stedrok's public ETF research view for long-term investors.
           It highlights a screened shortlist of ETFs that currently rank well under a rules-based process and is intended to support your own due diligence.
           It is general research information only, not personal financial advice.
         </p>
 
-        <h2>What This Page Provides</h2>
+        </div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#what-this-page-provides">What This Page Provides</a><a href="#how-to-use-this-research-page">How to Use This Research Page</a><a href="#current-research-coverage">Current Research Coverage</a><a href="#how-to-read-the-coverage">How to Read the Coverage</a><a href="#how-etf-research-differs-from-stock-research">How ETF Research Differs from Stock Research</a><a href="#etf-structure-in-brief">ETF Structure in Brief</a><a href="#why-long-term-investors-use-etfs">Why Long-Term Investors Use ETFs</a><a href="#risks-that-still-matter">Risks That Still Matter</a><a href="#etf-due-diligence-checklist">ETF Due Diligence Checklist</a><a href="#practical-use-in-a-long-term-portfolio">Practical Use in a Long-Term Portfolio</a><a href="#common-questions">Common Questions</a></div></details></nav>
+<div class="prose"><h2 id="what-this-page-provides">What This Page Provides</h2>
         <ul class="list-clean">
           <li>ETFs can reduce single-company risk by spreading exposure across many holdings, but product structure still matters.</li>
           <li>Total cost matters over time, including expense ratio, spread, and currency conversion friction where relevant.</li>
@@ -393,7 +161,7 @@
           </div>
         </div>
 
-        <h2>How to Use This Research Page</h2>
+        <h2 id="how-to-use-this-research-page">How to Use This Research Page</h2>
         <ol class="list-clean">
           <li>Start with the portfolio role you need to fill: core equity, income support, defensive ballast, or diversification.</li>
           <li>Review research status, conviction, confidence, and timing together before forming a view on portfolio fit.</li>
@@ -402,7 +170,7 @@
           <li>Confirm tax, currency, liquidity, and product-structure implications before acting through a broker.</li>
         </ol>
 
-        <h2>Current Research Coverage</h2>
+        <h2 id="current-research-coverage">Current Research Coverage</h2>
         <p>
           The shortlist below is drawn from the Stedrok ETF research process.
           It is published as a public research snapshot for investors who want a rules-based starting point for deeper work.
@@ -416,8 +184,8 @@
           <input id="searchInput" type="search" aria-label="Search ETF table" placeholder="Search symbol, fund name, category, research status, or conviction">
           <select id="recommendationFilter" aria-label="Filter by research status">
             <option value="ALL">All Research States</option>
-            <option value="BUY">BUY</option>
-            <option value="WATCH">WATCH</option>
+            <option value="BUY">Passed</option>
+            <option value="WATCH">Watch</option>
           </select>
           <select id="sortBy" aria-label="Sort coverage">
             <option value="totalScoreDesc">Rank by Total Score</option>
@@ -428,11 +196,11 @@
           </select>
         </div>
 
-        <div id="tableState" class="empty-state" style="display:none;"></div>
+        <div id="tableState" class="empty-state" style="display:none"></div>
 
-        <div class="table-container" id="tableWrap" style="display:none;" tabindex="0" role="region" aria-label="Horizontally scrollable ETF research coverage table">
+        <div class="table-container" id="tableWrap" style="display:none" tabindex="0" role="region" aria-label="Horizontally scrollable ETF research coverage table">
           <table class="stock-table" id="etfTable">
-            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">ETF research coverage table showing symbol, fund name, research status, conviction, score, confidence, timing, and price context.</caption>
+            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">ETF research coverage table showing symbol, fund name, research status, conviction, score, confidence, timing, and price context.</caption>
             <thead>
               <tr>
                 <th scope="col">Symbol</th>
@@ -451,24 +219,24 @@
               </tr>
             </thead>
             <tbody id="etfTbody">
-  <tr class="etf-fallback-row" style="opacity:0.75;">
+  <tr class="etf-fallback-row">
     <td><strong>QQQ</strong></td><td>Invesco QQQ Trust</td><td>Nasdaq-100</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
   </tr>
-  <tr class="etf-fallback-row" style="opacity:0.75;">
+  <tr class="etf-fallback-row">
     <td><strong>VTV</strong></td><td>Vanguard Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
   </tr>
-  <tr class="etf-fallback-row" style="opacity:0.75;">
+  <tr class="etf-fallback-row">
     <td><strong>IWD</strong></td><td>iShares Russell 1000 Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
   </tr>
 </tbody>
           </table>
         </div>
 
-        <h2>How to Read the Coverage</h2>
+        <h2 id="how-to-read-the-coverage">How to Read the Coverage</h2>
         <div class="glossary-grid">
           <article class="glossary-item">
             <h3>Research Status</h3>
-            <p>BUY and WATCH are Stedrok research states that help prioritize review. They are not personal advice or suitability assessments.</p>
+            <p>Passed and Watch are Stedrok research states that help prioritize review. They are not personal advice or suitability assessments.</p>
           </article>
           <article class="glossary-item">
             <h3>Entry Profile</h3>
@@ -492,22 +260,22 @@
           </article>
         </div>
 
-        <h2>How ETF Research Differs from Stock Research</h2>
+        <h2 id="how-etf-research-differs-from-stock-research">How ETF Research Differs from Stock Research</h2>
         <ul class="list-clean">
-          <li><strong>BUY and WATCH only — no AVOID state for ETFs.</strong> Unlike individual stocks, ETFs are not assigned an AVOID label. A poorly-timed entry on an ETF is a price and sizing decision, not a judgment that the fund is fundamentally impaired.</li>
+          <li><strong>Passed and Watch only — ETFs have no Did not pass rating.</strong> Unlike individual stocks, ETFs are not given a Did not pass rating. A poorly-timed entry on an ETF is a price and sizing decision, not a judgment that the fund is fundamentally impaired.</li>
           <li><strong>Scores are built from fund-level inputs.</strong> ETF scoring draws on expense ratio, yield, diversification breadth, trend behaviour, and relative cost efficiency — not company earnings, management quality, or balance sheet strength.</li>
-          <li><strong>BUY and WATCH reflect portfolio role fit</strong> at current price context, not a recommendation to overweight the underlying sector or asset class.</li>
+          <li><strong>Passed and Watch reflect portfolio role fit</strong> at current price context, not a recommendation to overweight the underlying sector or asset class.</li>
           <li><strong>Holding similar ETFs does not multiply diversification.</strong> Multiple ETFs with overlapping mandates can silently concentrate exposure. Always verify holdings overlap before combining.</li>
         </ul>
 
-        <h2>ETF Structure in Brief</h2>
+        <h2 id="etf-structure-in-brief">ETF Structure in Brief</h2>
         <p>
           An ETF is a pooled investment vehicle that trades on an exchange and usually holds a basket of securities or assets.
           It can provide broad market exposure or a narrower targeted exposure in a single position.
           Structure, tax treatment, liquidity, and underlying holdings can vary materially from one product to another.
         </p>
 
-        <h2>Why Long-Term Investors Use ETFs</h2>
+        <h2 id="why-long-term-investors-use-etfs">Why Long-Term Investors Use ETFs</h2>
         <ul class="list-clean">
           <li>Diversification can often be achieved through a single listed instrument.</li>
           <li>Many broad products offer a lower ongoing cost than active alternatives.</li>
@@ -516,7 +284,7 @@
           <li>Used carefully, they support a disciplined and transparent portfolio structure.</li>
         </ul>
 
-        <h2>Risks That Still Matter</h2>
+        <h2 id="risks-that-still-matter">Risks That Still Matter</h2>
         <ul class="list-clean">
           <li>Market risk remains. An ETF can still decline materially during broad or sector-specific drawdowns.</li>
           <li>Concentration risk can persist in thematic, sector, single-country, or cap-weighted products.</li>
@@ -526,7 +294,7 @@
           <li>Specialised, leveraged, or synthetic products can behave very differently from what a quick label implies and are not included in this coverage list.</li>
         </ul>
 
-        <h2>ETF Due Diligence Checklist</h2>
+        <h2 id="etf-due-diligence-checklist">ETF Due Diligence Checklist</h2>
         <ol class="list-clean">
           <li>Exposure fit: confirm the index method, top holdings, country mix, and concentration profile.</li>
           <li>Total cost: review expense ratio, spread, slippage, and currency conversion costs where applicable.</li>
@@ -537,7 +305,7 @@
           <li>Jurisdictional fit: ensure the product is appropriate for your account, tax position, and local rules.</li>
         </ol>
 
-        <h2>Practical Use in a Long-Term Portfolio</h2>
+        <h2 id="practical-use-in-a-long-term-portfolio">Practical Use in a Long-Term Portfolio</h2>
         <ul class="list-clean">
           <li>Start with a simple core allocation before adding narrower tactical exposures.</li>
           <li>Use staged or recurring contributions to reduce timing pressure.</li>
@@ -546,11 +314,11 @@
           <li>Judge the process over time rather than reacting to day-to-day price noise.</li>
         </ul>
 
-        <div class="callout" style="margin-top:0; margin-bottom:24px; border-color: rgba(250,200,50,0.35); background: rgba(250,200,50,0.06);">
+        <div class="callout">
           <strong>Overlap Warning — Value and Dividend ETFs:</strong> Several widely-held ETFs share substantial holdings. VTV (Vanguard Value ETF), IWD (iShares Russell 1000 Value ETF), VYM (Vanguard High Dividend Yield ETF), and SCHD (Schwab U.S. Dividend Equity ETF) all hold many of the same large-cap value and dividend stocks. Pairing two or more of these adds little genuine diversification and may quietly overweight the same sector and factor exposures. Review fund holdings before combining any ETFs in a single portfolio.
         </div>
 
-        <h2>Common Questions</h2>
+        <h2 id="common-questions">Common Questions</h2>
         <div class="faq-card">
           <h3>Are ETFs suitable for beginners globally?</h3>
           <p>They can simplify diversification, but investors still need to review holdings, cost, liquidity, and jurisdiction-specific rules.</p>
@@ -579,62 +347,43 @@
           Always assess decisions against your own objectives, risk tolerance, and jurisdictional requirements.
         </div>
 
-        <p style="margin-top:30px;">
+        <p>
           Related pages:
-          <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">Methodology</a>,
-          <a href="learn.html" style="color:var(--accent-green);text-decoration:underline;">Learn Hub</a>,
-          <a href="value-investing-glossary.html" style="color:var(--accent-green);text-decoration:underline;">Glossary</a>,
-          <a href="research-trust-disclosures.html" style="color:var(--accent-green);text-decoration:underline;">Research Trust and Disclosures</a>.
+          <a href="methodology.html">Methodology</a>,
+          <a href="learn.html">Learn Hub</a>,
+          <a href="value-investing-glossary.html">Glossary</a>,
+          <a href="research-trust-disclosures.html">Research Trust and Disclosures</a>.
         </p>
       </div>
+</div>
     </article>
 
-  <section style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);padding:64px 0;text-align:center;border-top:1px solid var(--border-color);">
+  <section>
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   
-  <section class="section cta-section">
-    <div class="container" style="text-align:center">
-      <h2>Ready to start screening?</h2>
-      <p class="lead">Join thousands of value investors using Stedrok to find quality stocks.</p>
-      <div class="cta-buttons">
-        <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn btn-secondary">Try the Demo</a>
-      </div>
-    </div>
-  </section>
 </main>
 
   <footer>
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -699,8 +448,8 @@
 
       function recommendationTag(rec) {
         const r = String(rec || '').toUpperCase();
-        if (r === 'BUY') return '<span class="badge badge-buy">BUY</span>';
-        return '<span class="badge badge-watch">WATCH</span>';
+        if (r === 'BUY') return '<span class="badge badge-buy">Passed</span>';
+        return '<span class="badge badge-watch">Watch</span>';
       }
 
       function convictionTag(conv) {
@@ -713,9 +462,9 @@
       function formatEntryAction(value) {
         const raw = String(value || '').trim().toUpperCase();
         if (!raw) return '-';
-        if (raw === 'BUY_NOW') return 'Immediate Review';
-        if (raw === 'STARTER_BUY') return 'Gradual Entry';
-        if (raw === 'ACCUMULATE_ON_DIP') return 'Prefer on Weakness';
+        if (raw === 'BUY_NOW') return 'Review First';
+        if (raw === 'STARTER_BUY') return 'Review Next';
+        if (raw === 'ACCUMULATE_ON_DIP') return 'Watch Price';
         return raw
           .replace(/_/g, ' ')
           .toLowerCase()
@@ -868,7 +617,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

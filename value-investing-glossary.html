@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
-  <title>Value Investing Glossary: Key Definitions | Stedrok</title>
+  <title>Investing Terms Explained: Value Investing Glossary</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta name="description" content="Plain-language definitions of value investing terms used by Stedrok’s stock screener — from DCF to margin of safety, intrinsic value, and more.">
@@ -28,13 +28,8 @@
   <meta name="twitter:description" content="Plain language definitions of key value investing and fundamental analysis terms used in the Stedrok scoring framework.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
   {
@@ -66,104 +61,16 @@
     ]
   }
   </script>
-  <style>
-    .page-main { padding: 60px 0; }
-    .section--narrow { max-width: 900px; margin: 0 auto; }
-    .section--narrow h1 { font-size: 42px; margin-bottom: 24px; }
-    .section--narrow h2 { font-size: 24px; margin-top: 12px; margin-bottom: 12px; color: var(--text-primary); }
-    .section--narrow p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px; font-size: 16px; }
-    .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.7; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 28px; margin-bottom: 20px; }
-    @media (max-width: 768px) {
-      .page-main { padding: 36px 0; }
-      .section--narrow h1 { font-size: 30px; }
-      .section--narrow h2 { font-size: 20px; }
-      .lead { font-size: 17px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .section--narrow .section--narrow h2 { font-size: 18px; }
-      .lead { font-size: 15px; }
-      img { max-width: 100%; height: auto; }
-    }
-      .section--narrow h1 { font-size: 30px; }
-      .section--narrow h2 { font-size: 20px; }
-      .lead { font-size: 17px; }
-    }
-      .section--narrow .section--narrow h2 { font-size: 18px; }
-      .lead { font-size: 15px; }
-      img { max-width: 100%; height: auto; }
-    }
-  </style>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the difference between price-to-earnings and price-to-book ratio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The price-to-earnings (P/E) ratio measures how much investors pay per dollar of current earnings, while the price-to-book (P/B) ratio compares market price to net asset value. P/E is best for profitable businesses with stable earnings; P/B is more relevant for asset-heavy companies like banks, insurers, and miners where book value is a reliable value anchor."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a margin of safety in value investing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A margin of safety is the gap between a stock's estimated intrinsic value and its current market price, expressed as a percentage. Benjamin Graham formalised the concept: buying at a 30\u201350% discount to intrinsic value protects investors if their valuation assumptions turn out to be too optimistic. Stedrok flags stocks with the largest positive Discount % as BUY candidates."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does ROIC tell you about a stock?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Return on Invested Capital (ROIC) measures how effectively management converts capital into operating profit. A ROIC consistently above the company's cost of capital means the business is creating economic value. Stedrok uses ROIC stability over multiple years as a key quality signal \u2014 companies with durable high ROIC typically have economic moats."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you calculate intrinsic value for a stock?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Stedrok estimates intrinsic value using five independent methods: PE-based (normalised earnings × sector P/E), PB-based (book value × sector P/B), analyst consensus target, 52-week range anchor, and PEG-based. These are combined using median aggregation so no single method dominates. A confidence score reflects how much the five methods agree with each other."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is EV/EBITDA and why is it useful?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "EV/EBITDA divides enterprise value (market cap plus net debt) by EBITDA (earnings before interest, taxes, depreciation, and amortisation). It is capital-structure neutral and strips out non-cash accounting charges, making it useful for comparing companies with different debt levels or depreciation policies. A lower EV/EBITDA relative to peers often signals undervaluation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the Pick Score in Stedrok?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Pick Score is produced by the AI Hybrid lane \u2014 the highest-conviction layer of the Stedrok research process. A stock earns a Pick Score only when it passes live news integrity checks, evidence verification across independent sources, and a confidence-ranking gate. It is designed to surface only the ideas where the margin of safety holds under current market conditions."
-        }
-      }
-    ]
-  }
-  </script>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
+  
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -171,10 +78,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -187,28 +94,30 @@
 
   <main class="page-main" id="main">
     <section class="section section--narrow">
-      <div class="container">
+      <div class="container art">
         <h1>Value Investing Glossary</h1>
-        <p class="author-byline" style="margin-top:10px; color:var(--text-secondary); font-size:14px;">By <a href="authors.html" style="color:var(--accent-green); text-decoration:underline;">Stedrok Research Team</a></p>
+<div class="intro">
+        <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
         <p class="lead">
-          This glossary explains the main terms used in the Stedrok framework in plain language. These are the same concepts the engine applies when it scans 5,900+ companies twice daily.
+          This glossary explains the main terms used in the Stedrok framework in plain language. These are the same concepts the engine applies when it scans 5,000+ companies each weekday.
         </p>
 
-        <p style="font-size:15px;color:var(--text-secondary);margin-bottom:32px;">
-          See also: <a href="learn.html" style="color:var(--accent-green);text-decoration:underline;">Learn hub</a> &middot;
-          <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">How the scoring works</a> &middot;
-          <a href="research-trust-disclosures.html" style="color:var(--accent-green);text-decoration:underline;">Trust and disclosures</a>
+        <p>
+          See also: <a href="learn.html">Learn hub</a> &middot;
+          <a href="methodology.html">How the scoring works</a> &middot;
+          <a href="research-trust-disclosures.html">Trust and disclosures</a>
         </p>
 
-        <article class="card">
+        </div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#capital-allocation">Capital Allocation</a><a href="#current-ratio">Current Ratio</a><a href="#dcf">DCF (Discounted Cash Flow)</a><a href="#debt-to-equity">Debt to Equity Ratio</a><a href="#dip-score">Dip Score</a><a href="#discount-pct">Discount %</a><a href="#drawdown">Drawdown</a><a href="#economic-moat">Economic Moat</a><a href="#enterprise-value">Enterprise Value (EV)</a><a href="#ev-ebitda">EV/EBITDA</a><a href="#fair-value">Fair Value</a><a href="#free-cash-flow">Free Cash Flow (FCF)</a><a href="#free-cash-flow-yield">Free Cash Flow Yield</a><a href="#graham-number">Graham Number</a><a href="#interest-coverage">Interest Coverage Ratio</a><a href="#intrinsic-value">Intrinsic Value</a><a href="#margin-of-safety">Margin of Safety</a><a href="#net-asset-value">Net Asset Value (NAV)</a><a href="#net-debt-ebitda">Net Debt / EBITDA</a><a href="#peg-ratio">PEG Ratio</a><a href="#pick-score">Pick Score</a><a href="#piotroski-f-score">Piotroski F-Score</a><a href="#pb-ratio">Price-to-Book Ratio (P/B)</a><a href="#pe-ratio">Price to Earnings Ratio (P/E)</a><a href="#price-to-fcf">Price to Free Cash Flow (P/FCF)</a><a href="#quality-score">Quality Score</a><a href="#return-on-equity">Return on Equity (ROE)</a><a href="#roic">Return on Invested Capital (ROIC)</a><a href="#risk-score">Risk Score</a><a href="#total-score">Total Score</a><a href="#value-score">Value Score</a></div></details></nav>
+<div class="prose"><article class="card">
           <h2 id="capital-allocation">Capital Allocation</h2>
           <p>
             Capital allocation refers to how management deploys the cash the business generates:
             reinvestment into operations, acquisitions, dividends, buybacks, or debt repayment.
             Disciplined capital allocation compounds shareholder value; poor allocation &#8212;
             such as overpriced acquisitions or value-destructive buybacks &#8212; erodes it.
-            Stedrok evaluates capital allocation quality through ROIC on incremental capital,
-            buyback timing, and M&amp;A track record as part of the Quality Score.
+            Stedrok does not score capital allocation directly, so it is worth checking yourself in the annual report.
           </p>
         </article>
 
@@ -251,15 +160,13 @@
         <article class="card">
           <h2 id="dip-score">Dip Score</h2>
           <p>
-            The Dip Score is Stedrok&#8217;s price context pillar score. It measures how far
-            the current price sits below the 52-week high, expressed as a percentage drawdown.
+            The Dip Score is Stedrok&#8217;s price context pillar score. It looks at how far the price sits below its 52-week high, whether the shares look oversold (RSI), and where the price sits against its 200-day average.
             A moderate pullback &#8212; where the stock has retreated meaningfully from its
             peak but is not in free fall &#8212; produces a higher Dip Score, rewarding
             constructive entry conditions.
           </p>
           <p>
-            The Dip Score is the fourth and lightest-weighted pillar in the composite Total
-            Score. It is not a momentum signal and does not predict price direction. Its role
+            It is one of four pillars in the composite Total Score. It is not a momentum signal and does not predict price direction. Its role
             is to distinguish between a sound business at a fair price and the same sound
             business at a temporarily depressed price &#8212; which historically offers a
             better risk-adjusted entry for patient investors.
@@ -279,7 +186,7 @@
           </p>
           <p>
             Discount % is the most direct output of the valuation pillar. Stocks with a high
-            positive Discount % are the primary candidates for BUY ratings when the Quality
+            positive Discount % can earn a Passed rating when the Quality
             Score and Risk Score also pass their respective thresholds.
           </p>
         </article>
@@ -300,8 +207,7 @@
             competitive advantage that protects a company&#8217;s profitability from competitors
             over time. Moat sources include network effects, switching costs, cost advantages,
             intangible assets (patents, brands), and efficient scale.
-            Stedrok proxies moat strength using multi-year ROIC stability, gross margin trends,
-            and pricing power indicators within the Quality Score.
+            Stedrok does not measure moats directly; its Quality Score looks at return on equity, return on assets and margins, which strong businesses tend to have.
           </p>
         </article>
 
@@ -311,8 +217,7 @@
             Enterprise Value is the total takeover cost of a business: market capitalisation
             plus net debt (total debt minus cash and cash equivalents). It represents what an
             acquirer would effectively pay to own the company outright, free of financial
-            structure distortions. Stedrok uses EV as the numerator in EV/EBITDA and EV/FCF
-            calculations to normalise valuations across companies with different capital
+            structure distortions. Stedrok uses EV as the numerator in EV/EBITDA to normalise valuations across companies with different capital
             structures.
           </p>
         </article>
@@ -323,9 +228,7 @@
             EV/EBITDA divides enterprise value by earnings before interest, taxes,
             depreciation, and amortisation. It is one of the most widely used cross-sector
             valuation multiples because it strips out capital structure and accounting
-            differences. Stedrok compares each company&#8217;s EV/EBITDA to its sector
-            median; stocks trading at a meaningful discount to peers score higher on the
-            value dimension.
+            differences. Stedrok ranks each company’s EV/EBITDA against others in its sector; a lower multiple scores higher on value.
           </p>
         </article>
 
@@ -334,12 +237,11 @@
           <p>
             Fair Value is Stedrok&#8217;s estimated intrinsic value per share for each covered
             stock, updated every trading day. It is calculated using a composite model that
-            combines five independent methods — PE-based, PB-based, analyst consensus target, 52-week range anchor, and PEG-based — aggregated by median so no single estimate dominates.
+            combines up to five methods — PE-based, PB-based, analyst consensus target, 52-week range anchor, and PEG-based — aggregated by median so no single estimate dominates.
           </p>
           <p>
             Fair Value is not a price target or a prediction of where the stock will trade.
-            It is an estimate of what the underlying business is worth today based on its
-            reported financials and normalised earnings power. The gap between the current
+            It is an estimate of what the underlying business is worth today based on its reported financials, analyst targets and trading range. The gap between the current
             market price and Fair Value is expressed as the Discount %, which is the primary
             input to the Value Score.
           </p>
@@ -358,8 +260,7 @@
             cash-generating ability because it is harder to manipulate through accounting
             choices than reported earnings. Free cash flow can be used to pay down debt,
             return cash to shareholders through dividends or buybacks, or reinvest in the
-            business. Stedrok uses FCF as a core input across multiple valuation metrics,
-            including P/FCF and Free Cash Flow Yield.
+            business. Stedrok uses free cash flow yield as one of the inputs to its Value Score.
           </p>
         </article>
 
@@ -372,20 +273,19 @@
           </p>
           <p>
             A FCF yield above 7% is often cited as a marker of potential undervaluation for a
-            stable, capital-light business. Stedrok uses FCF yield as one of the benchmarking
-            inputs in its composite Fair Value model.
+            stable, capital-light business. Stedrok uses FCF yield as one of the inputs to its Value Score.
           </p>
-          <p style="font-size:15px;"><a href="free-cash-flow-yield.html" style="color:var(--accent-green);text-decoration:underline;">Read the full guide: free cash flow yield explained &rarr;</a></p>
+          <p><a href="free-cash-flow-yield.html">Read the full guide: free cash flow yield explained &rarr;</a></p>
         </article>
 
 
     <!-- Mid-page CTA -->
-    <div style="margin:0 auto 8px;max-width:900px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.25);border-radius:12px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div class="strip">
       <div>
-        <strong style="color:var(--accent-green);">Access the full ranked list</strong>
-        <span style="color:var(--text-secondary);font-size:14px;display:block;margin-top:4px;">Free tier available &#8212; no card required. See the methodology in action.</span>
+        <strong>Access the full ranked list</strong>
+        <span>Free tier available &#8212; no card required. See the methodology in action.</span>
       </div>
-      <a href="register.html" class="btn-primary" style="white-space:nowrap;">Start Free &#8212; No Card Required</a>
+      <a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a>
     </div>
 
         <article class="card">
@@ -400,11 +300,9 @@
             earnings power and asset value.
           </p>
           <p>
-            Stedrok references the Graham Number as one input in the value score for
-            dividend-paying, asset-backed businesses where Graham&#8217;s original framework
-            applies best.
+            Stedrok’s fair value estimate uses other methods, so the Graham Number is a useful second opinion.
           </p>
-          <p style="font-size:15px;"><a href="graham-number-calculator.html" style="color:var(--accent-green);text-decoration:underline;">Try it: Graham number calculator &rarr;</a></p>
+          <p><a href="graham-number-calculator.html">Try it: Graham number calculator &rarr;</a></p>
         </article>
 
         <article class="card">
@@ -413,8 +311,7 @@
             The interest coverage ratio divides a company&#8217;s operating earnings (EBIT)
             by its interest expense. It shows how many times over the business can pay its
             debt interest from operating profits &#8212; a ratio below 2&times; is a
-            red flag. Stedrok penalises low interest coverage in its Risk Score because
-            interest burden becomes dangerous when earnings deteriorate.
+            red flag. Stedrok does not score interest coverage directly; its Resilience Score uses debt-to-equity, liquidity ratios and the Altman Z-Score.
           </p>
         </article>
 
@@ -428,7 +325,7 @@
             stock using a multi-method fair value model, updating the estimate each
             trading day.
           </p>
-          <p style="font-size:15px;"><a href="intrinsic-value-calculator.html" style="color:var(--accent-green);text-decoration:underline;">Try it: intrinsic value (DCF) calculator &rarr;</a></p>
+          <p><a href="intrinsic-value-calculator.html">Try it: intrinsic value (DCF) calculator &rarr;</a></p>
         </article>
 
         <article class="card">
@@ -442,12 +339,11 @@
           </p>
           <p>
             A wide margin of safety does not guarantee a profit, but it limits the downside
-            if the analysis turns out to be wrong. Stedrok flags stocks with the largest
-            positive Discount % as the strongest BUY candidates &#8212; this gap between
+            if the analysis turns out to be wrong. In the Stedrok model a larger positive Discount % raises the Value Score &#8212; this gap between
             price and Fair Value is the practical expression of Graham&#8217;s margin of
             safety principle.
           </p>
-          <p style="font-size:15px;"><a href="margin-of-safety-calculator.html" style="color:var(--accent-green);text-decoration:underline;">Try it: margin of safety calculator &rarr;</a></p>
+          <p><a href="margin-of-safety-calculator.html">Try it: margin of safety calculator &rarr;</a></p>
         </article>
 
         <article class="card">
@@ -456,9 +352,7 @@
             Net Asset Value is total assets minus total liabilities &#8212; the accounting
             book value of equity. For asset-intensive companies such as real estate, mining,
             and insurance, NAV is often a more reliable valuation anchor than earnings-based
-            multiples. Stedrok uses estimated NAV alongside earnings-based metrics to score
-            companies in asset-heavy sectors, flagging stocks trading at steep discounts to
-            asset value.
+            multiples. Stedrok does not estimate NAV; it uses the price-to-book ratio, which compares price with reported book value.
           </p>
         </article>
 
@@ -477,9 +371,7 @@
             are narrow.
           </p>
           <p>
-            Stedrok uses Net Debt / EBITDA as a primary resilience gate. Companies with ratios
-            above the sector threshold receive a lower Risk Score, which can cap the overall
-            rating at WATCH even when Value and Quality scores are strong. This is
+            Stedrok does not use this ratio directly. Its Resilience Score uses debt-to-equity, with limits adjusted by sector, so a company with too much debt cannot be rated Passed even when Value and Quality scores are strong. This is
             intentional &#8212; cheap and leveraged is not the same as cheap and sound.
           </p>
         </article>
@@ -490,16 +382,14 @@
             The PEG ratio adjusts the price-to-earnings ratio for expected earnings growth:
             PEG&nbsp;=&nbsp;P/E&nbsp;&#247;&nbsp;annual&nbsp;EPS&nbsp;growth&nbsp;rate.
             A PEG below 1.0 is often cited as indicating a growth stock trading at a value
-            price. Stedrok uses a modified PEG concept in scoring growth-oriented technology
-            and healthcare companies where current P/E alone understates long-term earning
-            power.
+            price. Stedrok uses PEG as one of its fair value methods and as an input to the Value Score, except for energy and materials companies, where earnings swing with commodity prices.
           </p>
         </article>
 
         <article class="card">
           <h2 id="pick-score">Pick Score</h2>
           <p>
-            The Pick Score is the output of the AI Hybrid lane &#8212; the highest-conviction
+            The Pick Score is the output of the AI Hybrid lane &#8212; the most heavily checked
             layer of the Stedrok research process. Candidates are evaluated using live internet
             validation, multi-source news integrity checks, and independent evidence
             verification before being promoted to the published list.
@@ -507,8 +397,7 @@
           <p>
             A stock earns a Pick Score only when it clears a strict confidence-ranking gate
             that includes evidence quality thresholds and a final Gemini-grounded integrity
-            review. This conviction framework is designed to surface only the ideas where the
-            margin of safety is robust under current market conditions.
+            review. It is a second check, not a guarantee.
           </p>
         </article>
 
@@ -527,9 +416,7 @@
             passes or fails. A company can score between zero and nine.
           </p>
           <p>
-            Stedrok uses F-Score components as part of the quality and resilience evaluation.
-            Companies scoring seven or above signal improving fundamentals; scores below three
-            indicate deteriorating health and raise the risk penalty in the composite score.
+            A score of seven or more points to improving fundamentals, and a score below three to weakening health. Stedrok does not calculate the F-Score, so it is a useful extra check.
           </p>
         </article>
 
@@ -563,8 +450,7 @@
             Context matters critically: a low P/E can mean genuine undervaluation, but it
             can also signal deteriorating earnings, a cyclical trough, or structural decline.
             P/E is unreliable for companies with negative earnings, heavy non-cash charges,
-            or highly cyclical profits. Stedrok uses P/E alongside EV/EBITDA, P/FCF, and
-            multi-method estimated Fair Value alongside EV/EBITDA and earnings-yield signals to form a rounded valuation view rather than relying on any single multiple.
+            or highly cyclical profits. Stedrok uses earnings yield (the inverse of P/E) alongside EV/EBITDA, price-to-book, free cash flow yield and its Fair Value estimate, rather than relying on any single multiple.
           </p>
         </article>
 
@@ -584,8 +470,7 @@
             industries typically carry higher multiples.
           </p>
           <p>
-            Stedrok incorporates P/FCF as a core valuation input alongside EV/EBITDA and
-            multi-method estimated Fair Value. These are combined to reduce the noise from any single metric.
+            Stedrok uses its inverse, free cash flow yield, as an input to the Value Score. These are combined to reduce the noise from any single metric.
           </p>
         </article>
 
@@ -593,18 +478,10 @@
           <h2 id="quality-score">Quality Score</h2>
           <p>
             The Quality Score is Stedrok&#8217;s internal score for the business quality
-            pillar. It measures the durability and consistency of a company&#8217;s financial
-            performance rather than a single-year snapshot. Primary drivers include ROIC
-            stability across multiple years, gross margin trends, revenue consistency, and
-            capital allocation efficiency.
+            pillar. It is built from return on equity, return on assets, and gross, operating and net margins on recent reported results.
           </p>
           <p>
-            Sustained high ROIC is the dominant quality signal because it indicates the
-            business earns above its cost of capital consistently &#8212; a hallmark of a
-            genuine economic moat. Piotroski F-Score components feed into the Quality Score
-            as additional evidence of improving or deteriorating fundamentals. A strong
-            Quality Score combined with a strong Value Score is the combination that most
-            reliably produces BUY ratings in the Stedrok framework.
+            It does not look at a long history, so check several years of results yourself. A company needs a sound Quality Score as well as a low price to be rated Passed.
           </p>
         </article>
 
@@ -626,25 +503,20 @@
             ROIC measures how efficiently a company generates after-tax operating profit from
             the total capital deployed in the business (equity plus interest-bearing debt).
             A ROIC consistently above the company&#8217;s cost of capital signals a genuine
-            competitive advantage and value-creating management. Stedrok rewards high and
-            stable ROIC in its Quality Score because it identifies durable moat businesses
-            rather than cyclical earnings spikes.
+            competitive advantage and value-creating management. Stedrok’s Quality Score uses return on equity, return on assets and margins rather than ROIC, so ROIC is a useful extra check.
           </p>
-          <p style="font-size:15px;"><a href="roic-calculator.html" style="color:var(--accent-green);text-decoration:underline;">Try it: ROIC calculator &rarr;</a></p>
+          <p><a href="roic-calculator.html">Try it: ROIC calculator &rarr;</a></p>
         </article>
 
         <article class="card">
           <h2 id="risk-score">Risk Score</h2>
           <p>
             The Risk Score is Stedrok&#8217;s internal score for the balance sheet resilience
-            pillar. It evaluates a company&#8217;s ability to withstand financial stress using
-            metrics including Net Debt / EBITDA vs sector thresholds, interest coverage ratio,
-            current ratio, and solvency flags.
+            pillar. It evaluates a company&#8217;s ability to withstand financial stress using the Altman Z-Score, debt-to-equity, current and quick ratios, and how well profits are backed by cash.
           </p>
           <p>
             The Risk Score acts as a gate in the composite rating system. If a company fails
-            to meet the minimum resilience threshold, its overall rating is capped at WATCH
-            regardless of how strong the Value Score and Quality Score are. This design
+            to meet the minimum resilience threshold, it cannot be rated Passed, regardless of how strong the Value Score and Quality Score are. This design
             reflects a core principle of the Stedrok framework: a cheap price does not justify
             a fragile balance sheet. Capital preservation is a prerequisite for compounding
             wealth.
@@ -659,12 +531,8 @@
             into a single 0&#8211;100 figure used to rank stocks across the covered universe.
           </p>
           <p>
-            Value carries the highest weighting in the composite. The Resilience Score
-            acts as a gate &#8212; companies that fail the balance sheet check have their
-            Total Score capped regardless of how attractive the valuation appears. The Total
-            Score determines the final rating: companies scoring in the top range receive a
-            BUY label, mid-range scores receive WATCH, and low scores receive AVOID. It is
-            updated twice daily as price and fundamental data refresh.
+            Value carries the highest weighting in the composite. The Total Score sets the order of the list. The rating is decided separately, by a series of pass or fail checks on profitability, balance sheet strength, valuation and data quality. It is
+            updated each weekday as price and fundamental data refresh.
           </p>
         </article>
 
@@ -677,30 +545,28 @@
             on any single metric.
           </p>
           <p>
-            Inputs include the Discount % (market price vs multi-method estimated Fair Value), EV/EBITDA
-            relative to sector median, P/FCF relative to sector median, and P/B where
-            relevant for asset-heavy businesses. Value carries the highest weight in the
-            composite Total Score because buying at a significant discount to intrinsic value
-            is the primary driver of long-term risk-adjusted returns in the Stedrok framework.
+            Inputs include the Discount % (market price vs multi-method estimated Fair Value), earnings yield, price-to-book, free cash flow yield, EV/EBITDA and PEG, each ranked against companies in the same sector. Value carries the highest weight in the
+            composite Total Score because buying below estimated worth is the main idea behind the Stedrok framework.
           </p>
         </article>
 
-        <p style="font-size:15px;color:var(--text-secondary);margin-top:32px;">
-          Related reading: <a href="methodology.html" style="color:var(--accent-green);text-decoration:underline;">How the scoring works</a> &middot;
-          <a href="philosophy.html" style="color:var(--accent-green);text-decoration:underline;">Our investment philosophy</a>
+        <p>
+          Related reading: <a href="methodology.html">How the scoring works</a> &middot;
+          <a href="philosophy.html">Our investment philosophy</a>
         </p>
       </div>
+</div>
     </section>
 
-  <section class="cta-section" style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);">
+  <section class="cta-section">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   </main>
@@ -709,24 +575,14 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -735,7 +591,8 @@
   <script src="js/glossary-schema-sync.js?v=20260317"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

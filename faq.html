@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAQ | Stedrok</title>
+  <title>Stedrok FAQ: Data, Ratings and Billing</title>
   <meta name="description" content="Frequently asked questions about Stedrok: how the value stock screener works, what is covered, how to subscribe and cancel, and how your data is handled.">
   <meta name="author" content="Stedrok">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -23,12 +23,8 @@
   <meta name="twitter:title" content="FAQ | Stedrok Value Stock Screener">
   <meta name="twitter:description" content="Answers to common questions about Stedrok, the independent global value stock screener.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,9 +32,9 @@
     "name": "Stedrok FAQ",
     "url": "https://stedrok.org/faq.html",
     "mainEntity": [
-      {"@type":"Question","name":"What is Stedrok?","acceptedAnswer":{"@type":"Answer","text":"Stedrok is an independent global value stock screener covering 5,900+ companies across 40+ exchanges, scored on four pillars: intrinsic value discount, business quality, balance sheet resilience, and price context."}},
+      {"@type":"Question","name":"What is Stedrok?","acceptedAnswer":{"@type":"Answer","text":"Stedrok is an independent global value stock screener covering 5,000+ companies across 30+ exchanges, scored on four pillars: intrinsic value discount, business quality, balance sheet resilience, and price context."}},
       {"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Stedrok provides general information for research purposes only. Nothing on this site constitutes personal financial advice. Always do your own due diligence."}},
-      {"@type":"Question","name":"How often is data updated?","acceptedAnswer":{"@type":"Answer","text":"The screener runs twice per trading day. Scores and rankings are refreshed with each run."}}
+      {"@type":"Question","name":"How often is the data updated?","acceptedAnswer":{"@type":"Answer","text":"The screener runs once each weekday, after the US market close. Scores and rankings are refreshed with each run."}}
     ]
   }
   </script>
@@ -52,56 +48,25 @@
     ]
   }
   </script>
-  <meta name="geo.region" content="AU">
-  <meta name="geo.placename" content="Australia">
-  <meta name="geo.position" content="-25.2744;133.7751">
-  <meta name="ICBM" content="-25.2744, 133.7751">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-  <style>
-    .page-main { padding: 60px 0; }
-    .faq-wrap { max-width: 800px; margin: 0 auto; }
-    .faq-wrap h1 { font-size: 42px; margin-bottom: 12px; }
-    .faq-wrap .lead { font-size: 20px; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.7; }
-    .faq-item { margin-bottom: 20px; padding: 24px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; }
-    .faq-item h2 { font-size: 18px; margin-bottom: 10px; color: var(--text-primary); font-weight: 600; }
-    .faq-item p { color: var(--text-secondary); font-size: 16px; line-height: 1.8; margin: 0; }
-    .faq-item p + p { margin-top: 10px; }
-    .faq-section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-green); margin: 40px 0 16px; }
-    @media (max-width: 768px) {
-      .page-main { padding: 36px 0; }
-      .faq-wrap h1 { font-size: 28px; }
-      .faq-wrap .lead { font-size: 17px; margin-bottom: 28px; }
-      .faq-item { padding: 18px; }
-      .faq-item h2 { font-size: 16px; }
-      .faq-item p { font-size: 15px; }
-    }
-    @media (max-width: 480px) {
-      .page-main { padding: 24px 0; }
-      .faq-wrap h1 { font-size: 24px; }
-      .faq-item { padding: 16px; }
-      #faq-cta { padding: 36px 0 !important; }
-      #faq-cta h2 { font-size: 22px !important; }
-      #faq-cta p { font-size: 15px !important; }
-      #faq-cta .btn-primary,
-      #faq-cta .btn-secondary { width: 100%; justify-content: center; }
-    }
-  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -121,8 +86,8 @@
 
         <div class="faq-item">
           <h2>What is Stedrok?</h2>
-          <p>Stedrok is an independent global value stock screener built for long-term investors. Every trading day, the engine scans 5,900+ listed companies across 40+ global exchanges and ranks them on a four-pillar framework: intrinsic value discount, business quality, balance sheet resilience, and price context.</p>
-          <p>The output is a focused ranked list of the strongest fundamental candidates &#8212; updated twice daily, with a research note on every name (Pro).</p>
+          <p>Stedrok is an independent global value stock screener built for long-term investors. Every trading day, the engine scans 5,000+ listed companies across 30+ global exchanges and ranks them on a four-pillar framework: intrinsic value discount, business quality, balance sheet resilience, and price context.</p>
+          <p>The output is a focused ranked list of the strongest fundamental candidates &#8212; updated each weekday, with a research note on every name (Pro).</p>
         </div>
 
         <div class="faq-item">
@@ -132,29 +97,29 @@
 
         <div class="faq-item">
           <h2>What exchanges and countries are covered?</h2>
-          <p>Stedrok covers 5,900+ companies across 40+ global exchanges, including the ASX (Australia), NYSE and NASDAQ (USA), LSE (UK), TSX (Canada), and major European and Asian markets. All companies are scored on the same framework regardless of geography, enabling apples-to-apples comparison across markets.</p>
+          <p>Stedrok covers 5,000+ companies across 30+ global exchanges, including the ASX (Australia), NYSE and NASDAQ (USA), LSE (UK), TSX (Canada), and major European and Asian markets. All companies are scored on the same framework regardless of geography. Accounting rules differ between countries, so compare across markets with care.</p>
         </div>
 
         <div class="faq-item">
           <h2>How is the scoring done?</h2>
-          <p>Each company is scored across four pillars: (1) Value &#8212; is it cheap relative to intrinsic worth? (2) Quality &#8212; is the business fundamentally strong? (3) Resilience &#8212; can it survive a downturn? (4) Price Context &#8212; is it at an interesting entry point? The combined score produces the ranked list. Full details are on the <a href="methodology.html" style="color:var(--accent-green);">Methodology</a> page.</p>
+          <p>Each company is scored across four pillars: (1) Value &#8212; is it cheap relative to intrinsic worth? (2) Quality &#8212; is the business fundamentally strong? (3) Resilience &#8212; can it survive a downturn? (4) Price Context &#8212; is it at an interesting entry point? The combined score produces the ranked list. Full details are on the <a href="methodology.html">Methodology</a> page.</p>
         </div>
 
         <div class="faq-item">
           <h2>How often is the data updated?</h2>
-          <p>The screener runs twice per trading day. Scores and rankings are refreshed with each run. The timestamp of the most recent batch is shown on the <a href="dashboard.html" style="color:var(--accent-green);">Dashboard</a>. Stedrok is designed for patient, fundamental-focused investors &#8212; not for intraday trading.</p>
+          <p>The screener runs once each weekday, after the US market close. Scores and rankings are refreshed with each run. The timestamp of the most recent batch is shown on the <a href="dashboard.html">Dashboard</a>. Stedrok is designed for patient, fundamental-focused investors &#8212; not for intraday trading.</p>
         </div>
 
         <p class="faq-section-title">Plans and Pricing</p>
 
         <div class="faq-item">
           <h2>What does the free tier include?</h2>
-          <p>The free tier gives you access to 3 system-selected BUY-rated stocks from the ranked output — enough to evaluate the format and data quality before committing. No credit card is required to sign up. The no-login <a href="demo.html" style="color:var(--accent-green);">Demo</a> also shows a delayed snapshot of the full output.</p>
+          <p>The free tier gives you access to 3 system-selected stocks from the ranked output — enough to see which companies come through before committing. No credit card is required to sign up. The no-login <a href="demo.html">Demo</a> shows sample companies with their prices, estimates and scores.</p>
         </div>
 
         <div class="faq-item">
           <h2>What does Pro include?</h2>
-          <p>Pro subscribers get full access to the complete ranked list (Core and AI Hybrid views), research notes for every ticker, and twice-daily refreshes. See the <a href="pricing.html" style="color:var(--accent-green);">Pricing</a> page for current plan details.</p>
+          <p>Pro subscribers get full access to the complete ranked list (Core and AI Hybrid views), research notes for every ticker, and weekday refreshes. See the <a href="pricing.html">Pricing</a> page for current plan details.</p>
         </div>
 
         <div class="faq-item">
@@ -176,72 +141,52 @@
 
         <div class="faq-item">
           <h2>What data do you collect about me?</h2>
-          <p>Stedrok collects only the information needed to operate your account: your email address and subscription status. We do not sell or share personal data with third parties. See our <a href="privacy.html" style="color:var(--accent-green);">Privacy Policy</a> for full details.</p>
+          <p>Stedrok collects only the information needed to operate your account: your email address and subscription status. We do not sell or share personal data with third parties. See our <a href="privacy.html">Privacy Policy</a> for full details.</p>
         </div>
 
         <div class="faq-item">
           <h2>Where is the data sourced from?</h2>
-          <p>All fundamental data (revenue, earnings, balance sheet, valuation ratios) is sourced from public company financial disclosures and aggregated market data providers. Anomaly detection scripts run on each batch to flag inconsistent records before scores are published.</p>
+          <p>All fundamental data (revenue, earnings, balance sheet, valuation ratios) is sourced from public company financial disclosures and aggregated market data providers. Anomaly detection scripts run on each batch to flag inconsistent records. A flagged company can stay on the list, marked with a data warning.</p>
         </div>
 
-        <p style="margin-top:40px; font-size:15px; color:var(--text-secondary);">
-          Still have questions? <a href="contact.html" style="color:var(--accent-green); text-decoration:underline;">Contact us</a> and we will reply within one business day for Pro subscribers.
+        <p>
+          Still have questions? <a href="contact.html">Contact us</a> and we will reply within one business day for Pro subscribers.
         </p>
       </div>
     </div>
 
-  <section id="faq-cta" style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(59,130,246,.08) 100%);padding:64px 0;text-align:center;border-top:1px solid var(--border-color);">
+  <section id="faq-cta">
     <div class="container">
-      <h2 style="font-size:36px;margin-bottom:16px;">Ready to start screening?</h2>
-      <p style="font-size:18px;color:var(--text-secondary);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;">5,900+ stocks scored daily. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <h2>Ready to start screening?</h2>
+      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
+      <div>
         <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
       </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
   
-  <section class="section cta-section">
-    <div class="container" style="text-align:center">
-      <h2>Ready to start screening?</h2>
-      <p class="lead">Join thousands of value investors using Stedrok to find quality stocks.</p>
-      <div class="cta-buttons">
-        <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn btn-secondary">Try the Demo</a>
-      </div>
-    </div>
-  </section>
 </main>
   <footer>
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
 </body>
 </html>

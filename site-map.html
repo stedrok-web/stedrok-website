@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <title>Site Map | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,13 +28,8 @@
   <meta name="twitter:description" content="Complete sitemap of Stedrok pages including stock screener guides, sector research, methodology, pricing, and legal resources.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <script type="application/ld+json">
   {
@@ -66,40 +61,13 @@
     ]
   }
   </script>
-
-  <style>
-    .page-main { padding: 56px 0; }
-    .sitemap-wrap { max-width: 900px; margin: 0 auto; }
-    .sitemap-wrap h1 { margin-bottom: 12px; }
-    .sitemap-wrap p { color: var(--text-secondary); margin-bottom: 28px; line-height: 1.8; }
-    .sitemap-grid { display: grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); gap: 18px; }
-    .sitemap-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; }
-    .sitemap-card h2 { font-size: 18px; margin-bottom: 10px; }
-    .sitemap-card ul { margin-left: 18px; }
-    .sitemap-card li { margin-bottom: 8px; }
-    .sitemap-card a { color: var(--accent-green); text-decoration: none; }
-    .sitemap-card a:hover { text-decoration: underline; }
-
-    @media (max-width: 768px) {
-      .sitemap-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .sitemap-card { padding: 14px; }
-      .sitemap-wrap h1 { font-size: 26px; }
-    }
-  </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -107,10 +75,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -130,7 +98,7 @@
         <section class="sitemap-card">
           <h2>Main Pages</h2>
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="demo.html">Public Demo</a></li>
             <li><a href="dashboard.html">Dashboard</a></li>
             <li><a href="etfs.html">ETF Ideas &amp; Guides</a></li>
@@ -155,7 +123,15 @@
             <li><a href="roic-calculator.html">ROIC Calculator</a></li>
             <li><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></li>
             <li><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a></li>
+            <li><a href="how-to-calculate-intrinsic-value.html">How to Calculate the Intrinsic Value of a Stock</a></li>
+            <li><a href="what-is-margin-of-safety.html">What Is Margin of Safety in Investing?</a></li>
+            <li><a href="what-is-the-graham-number.html">What Is the Graham Number?</a></li>
+            <li><a href="what-is-a-good-roic.html">What Is a Good ROIC?</a></li>
+            <li><a href="value-investing-for-beginners.html">Value Investing for Beginners</a></li>
+            <li><a href="how-to-pick-stocks.html">How to Pick Stocks: A Checklist for Long-Term Investors</a></li>
             <li><a href="how-to-find-undervalued-stocks.html">How to Find Undervalued Stocks</a></li>
+            <li><a href="lists/stocks-below-intrinsic-value.html">Stocks Trading Below Intrinsic Value (dated sample)</a></li>
+            <li><a href="lists/stocks-below-graham-number.html">Stocks Below Their Graham Number (dated sample)</a></li>
             <li><a href="value-trap-warning-signs.html">Value Traps: 9 Warning Signs</a></li>
             <li><a href="free-cash-flow-yield.html">Free Cash Flow Yield Explained</a></li>
             <li><a href="about.html">About Stedrok</a></li>
@@ -200,9 +176,9 @@
     </div>
   
   <section class="section cta-section">
-    <div class="container" style="text-align:center">
+    <div class="container">
       <h2>Ready to start screening?</h2>
-      <p class="lead">Join thousands of value investors using Stedrok to find quality stocks.</p>
+      <p class="lead">See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons">
         <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
         <a href="demo.html" class="btn btn-secondary">Try the Demo</a>
@@ -215,24 +191,14 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -240,7 +206,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
 </body>
 </html>

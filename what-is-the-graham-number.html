@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <meta charset="UTF-8">
+  <title>What Is the Graham Number? Formula and Limits | Stedrok</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Graham number is a price ceiling based on earnings and book value. See the formula, where 22.5 comes from, a worked example and which stocks it suits.">
+  <meta name="author" content="Stedrok Research Team">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://stedrok.org/what-is-the-graham-number.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Is the Graham Number?">
+  <meta property="og:description" content="The Graham number is a price ceiling based on earnings and book value. See the formula, where 22.5 comes from, a worked example and which stocks it suits.">
+  <meta property="og:url" content="https://stedrok.org/what-is-the-graham-number.html">
+  <meta property="og:site_name" content="Stedrok">
+  <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://stedrok.org/what-is-the-graham-number.html#article",
+  "headline": "What Is the Graham Number?",
+  "description": "The Graham number is a price ceiling based on earnings and book value. See the formula, where 22.5 comes from, a worked example and which stocks it suits.",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://stedrok.org/img/og-home.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://stedrok.org/#organization",
+    "name": "Stedrok",
+    "url": "https://stedrok.org/"
+  },
+  "publisher": {
+    "@id": "https://stedrok.org/#organization"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Graham number"
+    },
+    {
+      "@type": "Thing",
+      "name": "Benjamin Graham"
+    },
+    {
+      "@type": "Thing",
+      "name": "book value"
+    }
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://stedrok.org/what-is-the-graham-number.html"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is a stock below its Graham number undervalued?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. It has passed one combined price test. It may still be cheap because earnings are falling or debt is high."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Graham number the same as intrinsic value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a price ceiling built from two ratios. An intrinsic value estimate usually projects future cash flow, which the Graham number does not do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Graham number be used for growth stocks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a poor fit. It ignores growth, and fast-growing companies often have little book value, so most will fail whatever their prospects."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stedrok.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://stedrok.org/learn.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What Is the Graham Number?",
+      "item": "https://stedrok.org/what-is-the-graham-number.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="demo.html">Demo</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="auth-buttons" id="authButtons">
+          <a href="login.html" class="btn-secondary" id="loginBtn">Log In</a>
+          <a href="register.html" class="btn-primary" id="registerBtn">Start Free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <article class="section section--narrow">
+      <div class="container art">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="learn.html">Learn</a> / Guides</nav>
+        <h1>What Is the Graham Number?</h1>
+<div class="intro">
+        <p>By <a href="authors.html">Stedrok</a> &middot; <time datetime="2026-12-28">28 December 2026</time></p>
+        <p class="lead">The Graham number is the highest price that meets two of Benjamin Graham's tests for cautious investors at once: not too much for the earnings, and not too much for the assets.</p>
+        <p class="disclosure"><strong>Disclosure:</strong> This article is general education only. It is not personal financial advice or a recommendation to buy or sell any security. Investing involves risk, including loss of capital. Do your own research and consider a licensed adviser.</p>
+
+</div>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#the-graham-number-formula">The Graham number formula</a><a href="#where-does-22-5-come-from">Where does 22.5 come from?</a><a href="#worked-example">Worked example</a><a href="#which-stocks-does-the-graham-number-suit">Which stocks does the Graham number suit?</a><a href="#what-the-graham-number-leaves-out">What the Graham number leaves out</a><a href="#benjamin-graham-s-stock-selection-criteria">Benjamin Graham's stock selection criteria</a><a href="#benjamin-graham-s-intrinsic-value-formula">Benjamin Graham's intrinsic value formula</a><a href="#how-to-use-it">How to use it</a><a href="#frequently-asked-questions">Frequently asked questions</a><a href="#related-guides-and-tools">Related guides and tools</a></div></details></nav>
+<div class="prose"><h2 id="the-graham-number-formula">The Graham number formula</h2>
+<p><strong>Graham number = &radic;(22.5 &times; earnings per share &times; book value per share)</strong></p>
+<ul class="article-list">
+  <li><strong>Earnings per share (EPS):</strong> net profit for the last twelve months divided by the number of shares.</li>
+  <li><strong>Book value per share:</strong> shareholders' equity from the balance sheet divided by the number of shares.</li>
+</ul>
+<h2 id="where-does-22-5-come-from">Where does 22.5 come from?</h2>
+<p>In <em>The Intelligent Investor</em>, Graham suggested that a defensive investor should pay no more than 15 times earnings and no more than 1.5 times book value. He allowed some give and take: a stock could go over one limit if it was well under the other, as long as the two ratios multiplied together stayed at or below 22.5. That is 15 &times; 1.5.</p>
+<p>The name "Graham number" came into use later, as shorthand for the price where the two ratios multiply to exactly 22.5.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>A made-up company earns $3.00 per share and has book value of $20.00 per share.</p>
+<ul class="article-list">
+  <li>22.5 &times; 3 &times; 20 = 1,350</li>
+  <li>&radic;1,350 = about <strong>$36.74</strong></li>
+</ul>
+<p>At a price of $30, the stock trades at 10 times earnings and 1.5 times book value. Those multiply to 15, under the 22.5 limit, so it passes. At $45 it trades at 15 times earnings and 2.25 times book. Those multiply to 33.75, so it fails, even though the earnings multiple alone is acceptable.</p>
+<p>Try your own figures in the <a href="graham-number-calculator.html">Graham number calculator</a>.</p>
+<h2 id="which-stocks-does-the-graham-number-suit">Which stocks does the Graham number suit?</h2>
+<div class="table-wrap"><table class="guide-table"><thead><tr><th scope="col">Type of company</th><th scope="col">How useful it is</th></tr></thead><tbody>
+<tr><td>Banks and insurers</td><td>Fairly useful, because book value means something. Check asset quality too.</td></tr>
+<tr><td>Manufacturers, energy and materials</td><td>Useful as a first check. Watch for peak-year earnings.</td></tr>
+<tr><td>Software, brands and services</td><td>Poor. Their main assets are mostly missing from book value.</td></tr>
+<tr><td>Loss-making companies</td><td>Not usable. The formula needs positive earnings and book value.</td></tr>
+</tbody></table></div>
+<p>For a real case, the calculator page works through Microsoft's 2026 figures. The result is about $155, which says more about how accounting treats software than about what the business is worth.</p>
+<h2 id="what-the-graham-number-leaves-out">What the Graham number leaves out</h2>
+<ul class="article-list">
+  <li><strong>Growth:</strong> two companies with the same earnings and book value get the same number, even if one is growing and the other shrinking.</li>
+  <li><strong>Debt:</strong> it does not look at how the company is financed. An <a href="altman-z-score-calculator.html">Altman Z-score</a> can help with that.</li>
+  <li><strong>Quality:</strong> it does not show whether the company earns good returns on its capital. Check <a href="what-is-a-good-roic.html">ROIC</a> separately.</li>
+  <li><strong>Buybacks:</strong> large share repurchases can shrink book value and lower the number, even when the business is healthy.</li>
+</ul>
+<h2 id="benjamin-graham-s-stock-selection-criteria">Benjamin Graham's stock selection criteria</h2>
+<p>Price was only part of his checklist for defensive investors. In <em>The Intelligent Investor</em> he set out seven tests:</p>
+<ol class="article-list">
+<li><strong>Size:</strong> large enough to be stable.</li>
+<li><strong>Finances:</strong> current assets at least twice current liabilities, and long-term debt no more than net current assets.</li>
+<li><strong>Earnings:</strong> a profit in each of the past ten years.</li>
+<li><strong>Dividends:</strong> paid without a break for at least 20 years.</li>
+<li><strong>Growth:</strong> earnings per share up by at least a third over ten years.</li>
+<li><strong>Price to earnings:</strong> no more than 15 times average earnings of the past three years.</li>
+<li><strong>Price to assets:</strong> no more than 1.5 times book value.</li>
+</ol>
+<p>A stock below its Graham number has passed the price part only.</p>
+<h2 id="benjamin-graham-s-intrinsic-value-formula">Benjamin Graham's intrinsic value formula</h2>
+<p>Graham also described a separate formula that includes growth:</p>
+<p><strong>Value = earnings per share &times; (8.5 + 2 &times; expected yearly growth)</strong></p>
+<p>Growth is entered as a whole number. With earnings of $3.00 and 4% growth, that is 3 &times; (8.5 + 8) = <strong>$49.50</strong>. A later version also adjusts for bond yields. Graham used it to show how much growth a price assumes, so treat it as a rough guide, not a target.</p>
+<h2 id="how-to-use-it">How to use it</h2>
+<p>Use it as a quick filter for asset-heavy companies, then do the real work. A <a href="how-to-calculate-intrinsic-value.html">cash flow valuation</a> takes growth into account, and a <a href="what-is-margin-of-safety.html">margin of safety</a> allows for mistakes in either method.</p>
+
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <h3>Is a stock below its Graham number undervalued?</h3><p>Not necessarily. It has passed one combined price test. It may still be cheap because earnings are falling or debt is high.</p><h3>Is the Graham number the same as intrinsic value?</h3><p>No. It is a price ceiling built from two ratios. An intrinsic value estimate usually projects future cash flow, which the Graham number does not do.</p><h3>Can the Graham number be used for growth stocks?</h3><p>It is a poor fit. It ignores growth, and fast-growing companies often have little book value, so most will fail whatever their prospects.</p>
+        <h2 id="related-guides-and-tools">Related guides and tools</h2>
+        <ul class="article-list"><li><a href="lists/stocks-below-graham-number.html">Stocks Below Their Graham Number</a></li><li><a href="graham-number-calculator.html">Graham Number Calculator</a></li><li><a href="how-to-calculate-intrinsic-value.html">How to Calculate the Intrinsic Value of a Stock</a></li><li><a href="what-is-margin-of-safety.html">What Is Margin of Safety in Investing?</a></li><li><a href="value-investing-for-beginners.html">Value Investing for Beginners</a></li></ul>
+      </div>
+</div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-left">
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
+</body>
+</html>

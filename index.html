@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20260319fav3">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="KJGvUCF0F1K3pbiWbLDRWK2ZHLWTUi-5LxJQ5AL1lco" />
   <title>Value Stock Screener for Long-Term Investors | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta name="description"
-        content="Independent value stock screener for long-term investors. Stedrok ranks 5,900+ global companies by valuation, quality, resilience and price context.">
+        content="Independent value stock screener for long-term investors. Stedrok ranks 5,000+ global companies by valuation, quality, resilience and price context.">
   <meta name="author" content="Stedrok">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="keywords"
-        content="value stock screener, undervalued stocks, stock ranking, fundamental analysis, global stock screener, value investing, downside risk, long term investing">
 
   <link rel="canonical" href="https://stedrok.org/">
   <link rel="alternate" hreflang="en" href="https://stedrok.org/">
@@ -53,14 +51,8 @@
   <meta name="referrer" content="no-referrer-when-downgrade">
 
   <!-- CSS -->
-  <link rel="preload" href="css/tokens.css?v=20260316b" as="style">
-  <link rel="preload" href="css/main.css?v=20260409c" as="style">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
-  <link rel="stylesheet" href="css/tokens.css?v=20260316b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20260409c">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=20261228r7">
 
   <!-- JSON-LD: Organization -->
   <script type="application/ld+json">
@@ -69,7 +61,7 @@
     "@type": ["Organization", "FinancialService"],
     "@id": "https://stedrok.org/#organization",
     "name": "Stedrok",
-    "alternateName": "Stedrok",
+    "alternateName": ["Steadrock", "Stead Rock"],
     "url": "https://stedrok.org",
     "logo": {
       "@type": "ImageObject",
@@ -82,7 +74,7 @@
       "addressCountry": "AU"
     },
     "email": "contact@stedrok.org",
-    "description": "Stedrok is an independent quantitative stock research platform for long-term value investors. It screens 5,900+ global companies using a four-pillar framework: Value, Quality, Risk resilience, and Price Context.",
+    "description": "Stedrok is an independent quantitative stock research platform for long-term value investors. It screens 5,000+ global companies using a four-pillar framework: Value, Quality, Risk resilience, and Price Context.",
     "knowsAbout": [
       "value investing",
       "stock screening",
@@ -106,6 +98,7 @@
     "@type": "WebSite",
     "@id": "https://stedrok.org/#website",
     "name": "Stedrok",
+    "alternateName": ["Steadrock", "Stead Rock"],
     "url": "https://stedrok.org/",
     "publisher": {
       "@id": "https://stedrok.org/#organization"
@@ -170,7 +163,7 @@
         "name": "What is AI Hybrid?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AI Hybrid is a separate research layer available to Pro members. It takes companies shortlisted by the Core model through an additional AI-assisted validation step - cross-checking data against live sources and current context before results are published. It runs independently from Core and does not change Core ratings. AI Hybrid is currently in beta. Results are published when the validation step meets the integrity threshold, so not every Core result will always have a corresponding AI Hybrid result."
+          "text": "AI Hybrid is a separate research layer available to Pro members. It takes companies shortlisted by the Core model through an additional AI-assisted validation step - cross-checking data against live sources and current context before results are published. It checks only companies the Core model has shortlisted, and it does not change Core ratings. AI Hybrid is currently in beta. Results are published when the validation step meets the integrity threshold, so not every Core result will always have a corresponding AI Hybrid result."
         }
       }
     ]
@@ -192,157 +185,14 @@
     ]
   }
   </script>
-
-<style>
-    /* Hero */
-    .hero h1 { font-size: 52px; line-height: 1.15; margin-bottom: 24px; }
-    .hero .lead { font-size: 22px; color: var(--text-secondary); margin-bottom: 32px; line-height: 1.6; max-width: 720px; }
-    .cta-buttons { display: flex; gap: 16px; margin-bottom: 24px; }
-    .trust-badges { font-size: 15px; color: var(--text-secondary); margin-bottom: 32px; }
-
-    /* Trust strips */
-    .trust-strip { padding: 16px 24px; background: rgba(var(--accent-green-rgb, 74, 222, 128), 0.08); border-radius: 10px; border-left: 3px solid var(--accent-green); color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
-    .trust-strip.security { background: rgba(59,130,246,0.08); border-left-color: #3b82f6; }
-    .trust-strip.disclaimer { background: rgba(250,204,21,0.08); border-left-color: #facc15; }
-
-    /* Problem/Solution */
-    .section--border { border-top: 1px solid var(--border-color); }
-    .section h2 { font-size: 36px; margin-bottom: 16px; text-align: center; }
-    .section-lead { font-size: 18px; color: var(--text-secondary); text-align: center; max-width: 700px; margin: 0 auto 48px; line-height: 1.7; }
-
-    /* Problem cards */
-    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
-    .problem-card { padding: 28px; background: var(--bg-card); border: 1px solid rgba(239,68,68,0.35); border-radius: 10px; }
-    .problem-card h3 { font-size: 18px; margin-bottom: 12px; color: #fb7185; }
-    .problem-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
-
-    /* Solution box */
-    .solution-box { padding: 40px; background: var(--bg-card); border: 2px solid rgba(var(--accent-green-rgb, 74, 222, 128), 0.5); border-radius: 12px; text-align: center; }
-    .solution-box h3 { font-size: 28px; margin-bottom: 16px; color: var(--accent-green); }
-    .solution-box p { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; margin: 0 auto 24px; }
-    .solution-advanced-list { list-style: none; margin: 0 auto 24px; padding: 0; max-width: 760px; display: grid; gap: 10px; text-align: left; }
-    .solution-advanced-list li { border: 1px solid rgba(74, 222, 128, 0.35); border-radius: 10px; background: rgba(var(--accent-green-rgb, 74, 222, 128), 0.10); padding: 12px 14px; color: var(--text-secondary); line-height: 1.65; font-size: 15px; }
-    .solution-advanced-list strong { color: var(--text-primary); }
-
-    /* Features */
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .feature-card { padding: 32px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; transition: transform 0.2s, box-shadow 0.2s; }
-    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-    .feature-card h3 { font-size: 20px; margin-bottom: 12px; }
-    .feature-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
-    .feature-icon { width: 56px; height: 56px; margin-bottom: 16px; background: linear-gradient(135deg, var(--accent-green), #16a34a); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-
-    /* How it works */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
-    .step-card { text-align: center; padding: 36px 28px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; }
-    .step-number { width: 64px; height: 64px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--accent-green), #16a34a); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; }
-    .step-card h3 { font-size: 20px; margin-bottom: 12px; }
-    .step-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
-
-    /* Who it's for */
-    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .audience-card { padding: 28px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; }
-    .audience-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--accent-green); }
-    .audience-card p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
-
-    /* Why Stedrok table */
-    .comparison-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 32px 0;
-    }
-    .comparison-table { width: 100%; min-width: 520px; border-collapse: collapse; background: var(--bg-card); }
-    .comparison-table th { text-align: left; padding: 16px 20px; background: var(--bg-dark); border-bottom: 2px solid var(--border-color); font-size: 15px; }
-    .comparison-table td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); }
-    .comparison-table td:first-child { font-weight: 600; color: var(--text-primary); }
-    .check-yes { color: #4ade80; font-weight: 600; }
-    .check-no { color: var(--text-muted); }
-
-    /* Sample output */
-    .sample-output-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .sample-output-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .sample-output-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.16); }
-    .sample-output-card img { display: block; width: 100%; height: auto; aspect-ratio: 1500 / 920; object-fit: cover; }
-    .sample-output-body { padding: 16px; }
-    .sample-output-body h3 { font-size: 19px; margin-bottom: 8px; }
-    .sample-output-body p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
-    .sample-output-actions { margin-top: 26px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
-    /* FAQ */
-    .faq-grid { max-width: 800px; margin: 0 auto; }
-    .faq-item { margin-bottom: 28px; padding: 24px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; }
-    .faq-item h3 { font-size: 18px; margin-bottom: 10px; color: var(--text-primary); }
-    .faq-item p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
-
-    /* CTA Section */
-    .cta-section { background: linear-gradient(135deg, rgba(var(--accent-green-rgb, 74, 222, 128), 0.08) 0%, rgba(59,130,246,0.08) 100%); padding: 64px 0; text-align: center; }
-    .cta-section h2 { font-size: 38px; margin-bottom: 16px; }
-    .cta-section p { font-size: 19px; color: var(--text-secondary); margin-bottom: 32px; }
-
-    /* Footer */
-/* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 36px; }
-      .problem-grid, .feature-grid, .steps-grid, .audience-grid, .sample-output-grid { grid-template-columns: 1fr; }
-      .cta-buttons { flex-direction: column; }
-      .comparison-table { min-width: 0; table-layout: fixed; }
-      .comparison-table th,
-      .comparison-table td {
-        padding: 10px 8px;
-        font-size: 13px;
-        white-space: normal;
-        word-break: break-word;
-      }
-      .check-yes, .check-no { font-size: 15px; }
-    }
-  @media (max-width: 480px) {
-      .hero h1 { font-size: 28px; }
-      .cta-buttons .btn-primary,
-      .cta-buttons .btn-secondary { width: 100%; text-align: center; justify-content: center; }
-    }
-  @media(max-width:768px){.model-pillars-grid{grid-template-columns:1fr 1fr!important;}}@media(max-width:540px){.model-pillars-grid{grid-template-columns:1fr!important;}}
-    @media(max-width:768px){
-      .model-pillars-grid > div > div:first-child { font-size: 12px !important; }
-      .model-pillars-grid > div > div:last-child { font-size: 14px !important; }
-      .stat-bar { gap: 8px 16px !important; padding: 14px 16px !important; }
-      .stat-item span:last-child { font-size: 10px !important; }
-    }
-    /* Live pulse animation for urgency indicator */
-    @keyframes sp{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
-    /* Price guarantee line */
-    .hero-price-line{font-size:14px;color:var(--accent-green);margin:8px 0 14px;letter-spacing:.01em;}
-    .hero-price-line strong,
-    .hero-price-line strong.amt{color:var(--text-primary);}
-    /* Social proof section */
-    .social-proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto 36px;}
-    .sp-card{padding:28px 24px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;text-align:left;}
-    .sp-card .sp-icon{font-size:30px;margin-bottom:14px;}
-    .sp-card h3{font-size:17px;margin-bottom:10px;color:var(--text-primary);}
-    .sp-card p{color:var(--text-secondary);font-size:14px;line-height:1.65;}
-    @media(max-width:768px){.social-proof-grid{grid-template-columns:1fr;}}
-    </style>
-    <meta name="geo.region" content="AU">
-    <meta name="geo.placename" content="Australia">
-    <meta name="geo.position" content="-25.2744;133.7751">
-    <meta name="ICBM" content="-25.2744, 133.7751">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-  <style>
-    a.hover-card:hover, a.hover-card:focus-visible { border-color: var(--accent-green) !important; }
-  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
+      <nav class="navbar" aria-label="Main">
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -350,10 +200,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="learn.html">Learn</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -365,651 +215,59 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <h1>Value Stock Screener<br>Built on Institutional Metrics.<br><span class="gradient-text">Now accessible to everyone.</span></h1>
-        <p class="lead">
-          Every trading day, <strong>5,900+ companies</strong> across <strong>40+ global exchanges</strong> are scored on four pillars: intrinsic value discount, business quality, balance sheet resilience, and price context. The output: a focused ranked list of the strongest fundamental candidates &#8212; updated twice daily, with a research note on every name (Pro).
-        </p>
-        <div class="stat-bar" style="display:flex;flex-wrap:wrap;justify-content:center;width:fit-content;max-width:100%;gap:10px 24px;margin:0 auto 28px;padding:18px 24px;background:rgba(var(--bg-elevated-rgb),0.96);border:1px solid rgba(var(--border-subtle-rgb),0.75);border-radius:12px;">
-          <div class="stat-item" style="display:flex;flex-direction:column;gap:2px;">
-            <span style="font-size:26px;font-weight:800;color:var(--accent-green);line-height:1;">5,900+</span>
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Companies Scanned</span>
-          </div>
-          <div class="stat-item" style="display:flex;flex-direction:column;gap:2px;">
-            <span style="font-size:26px;font-weight:800;color:var(--accent-green);line-height:1;">2x</span>
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Daily Updates</span>
-          </div>
-          <div class="stat-item" style="display:flex;flex-direction:column;gap:2px;">
-            <span style="font-size:26px;font-weight:800;color:var(--accent-green);line-height:1;">40+</span>
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Global Exchanges</span>
-          </div>
-          <div class="stat-item" style="display:flex;flex-direction:column;gap:2px;">
-            <span style="font-size:26px;font-weight:800;color:var(--accent-green);line-height:1;">4</span>
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Scoring Pillars</span>
-          </div>
-          <div class="stat-item" style="display:flex;flex-direction:column;gap:2px;">
-            <span style="font-size:26px;font-weight:800;color:var(--accent-green);line-height:1;">Zero</span>
-            <span style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;">Lock-In</span>
-          </div>
-        </div>
-        <div class="cta-buttons">
-          <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
-          <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
-        </div>
-        <p class="hero-price-line">&#10003;&nbsp;Free tier &middot; no card required&nbsp;&nbsp;&middot;&nbsp;&nbsp;Then <strong class="amt">$5&thinsp;/&thinsp;month</strong> for the full list&nbsp;&nbsp;&middot;&nbsp;&nbsp;<strong>Cancel anytime</strong></p>
-        <p class="trust-badges">
-          Stedrok&nbsp;&nbsp;|&nbsp;&nbsp;PayPal billing; we never store card details&nbsp;&nbsp;|&nbsp;&nbsp;Public, transparent methodology
-        </p>
-        <div class="trust-strip">
-          <strong>Security:</strong> Payments processed entirely by PayPal &#8212; Stedrok never handles or stores your card details.
-        </div>
-        <p class="disclaimer-footnote">Independent stock research for general informational purposes only. Nothing on this site constitutes personal financial advice.</p>
-      </div>
-    </section>
-
-    <!-- Problem / Solution -->
-    <section class="section section--light">
-      <div class="container">
-        <h2>The Fundamental Metrics Retail Investors Ignore<br><span style="color:var(--accent-green);">And Institutions Use</span></h2>
-        <p class="section-lead">
-          Professional analysts at hedge funds and asset managers run systematic fundamental screens every single day. They look for ROIC trends, free cash flow yield, balance sheet stress signals, and price-to-intrinsic-value gaps. Retail investors rarely have access to the same framework at scale. That's the gap Stedrok was built to close.
-        </p>
-
-        <div class="problem-grid">
-          <div class="problem-card">
-            <h3>Chasing Narratives, Not Numbers</h3>
-            <p>
-              Most retail platforms rank stocks by momentum, analyst ratings, or social sentiment. Institutions measure ROIC trends, FCF yield, and margin of safety. These are fundamentally different signals &#8212; and conflating them is how retail investors consistently overpay.
-            </p>
-          </div>
-          <div class="problem-card">
-            <h3>Black Boxes Dressed as Insights</h3>
-            <p>
-              A tool that gives you a score with no auditable methodology is marketing, not research. If you can't trace a rating back to specific financial metrics &#8212; P/FCF, net debt ratio, earnings stability &#8212; you have no basis for trusting it when the market turns.
-            </p>
-          </div>
-          <div class="problem-card">
-            <h3>Institutional Tools at Institutional Prices</h3>
-            <p>
-              Bloomberg Terminal: ~$24,000/year. FactSet: ~$12,000+/year. LSEG Workspace: ~$22,000/year. The data infrastructure to run institutional fundamental analysis has been locked behind price points designed to exclude individual investors. Until now.
-            </p>
-          </div>
-        </div>
-
-        <div class="solution-box">
-            <h3>Transparent Methodology. Individual Investor Price.</h3>
-          <p>
-            We focus on value, business strength, resilience, and price context - not momentum or hype.
-            The methodology is fully transparent. Every rating comes with a clear explanation of the
-            underlying factors. And it's affordable: $5 per month, with a genuinely useful free tier.
-
-          </p>
-          <ul class="solution-advanced-list">
-            <li><strong>AI Hybrid (beta):</strong> Adds an independent AI-assisted validation pass that cross-checks shortlisted results against live sources and current context before publication.</li>
-          </ul>
-          <a href="methodology.html" class="btn-primary">Read the Full Methodology</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- What You Get -->
-    <section class="section">
-      <div class="container">
-        <h2>What You Get with Stedrok</h2>
-        <p class="section-lead">
-          A focused, professional toolkit for value-oriented stock research.
-        </p>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128202;</div>
-            <h3>Ranked List Every Market Day</h3>
-            <p>
-              5,900+ companies across 40+ global exchanges scored twice daily. The engine measures intrinsic value discount, ROIC trends, balance sheet strength, and price pullback &#8212; then distills the results into a focused ranked list of the strongest fundamental candidates.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128269;</div>
-            <h3>Transparent Methodology</h3>
-            <p>
-              No black boxes. Every score traces back to publicly available financial data: Price-to-FCF, EV/EBITDA, Return on Invested Capital, net debt/EBITDA, earnings stability, and 52-week price context. The full model logic is published. Read it before you subscribe.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128737;</div>
-            <h3>Resilience-First Mindset</h3>
-            <p>
-              Value traps have quietly undermined more portfolios than most investors realise. Before Stedrok highlights any undervaluation, every company must pass a balance sheet stress test: net debt levels, interest coverage, current ratio, and earnings consistency. Cheap for a reason gets filtered out first.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#9881;</div>
-            <h3>Your Private Account</h3>
-            <p>
-              Secure account access with full data ownership. Export data to CSV for your own analysis.
-              Full control over your account and data.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128176;</div>
-            <h3>Simple, Honest Pricing</h3>
-            <p>
-              $5 per month via PayPal. Manage or cancel your subscription online at any time.
-              Free tier includes 3 BUY-rated stocks. <span style="font-size:12px;color:var(--text-muted);">(<em>BUY is a model rating, not a recommendation.</em>)</span>
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">&#128200;</div>
-            <h3>Data You Can Trust</h3>
-            <p>
-              Company financials and prices sourced from public market data providers, including Yahoo Finance, and cross-referenced on each run. Anomaly detection flags data quality issues before scores are published. Stocks with corrupted or incomplete fundamentals are excluded from BUY consideration — though delays and occasional data issues remain possible.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What the model measures -->
-    <section class="section section--border">
-      <div class="container">
-        <h2 style="text-align:center;margin-bottom:12px;">What the Model Actually Measures</h2>
-        <p class="section-lead" style="margin-bottom:32px;">Four pillars. Specific metrics. Auditable logic. No guesswork.</p>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;" class="model-pillars-grid">
-          <div style="padding:24px;background:var(--bg-card);border:1px solid rgba(74,222,128,0.3);border-radius:12px;border-top:3px solid var(--pillar-value);">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pillar-value);margin-bottom:10px;">Pillar 1 &#8212; Value</div>
-            <div style="font-size:16px;font-weight:700;margin-bottom:10px;color:var(--text-primary);">Is it cheap relative to intrinsic worth?</div>
-            <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Discount to estimated intrinsic value · Price-to-FCF · EV/EBITDA · Price-to-Book</div>
-          </div>
-          <div style="padding:24px;background:var(--bg-card);border:1px solid rgba(155,135,245,0.3);border-radius:12px;border-top:3px solid var(--pillar-quality);">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pillar-quality);margin-bottom:10px;">Pillar 2 &#8212; Quality</div>
-            <div style="font-size:16px;font-weight:700;margin-bottom:10px;color:var(--text-primary);">Is the business actually good?</div>
-            <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Return on Invested Capital (ROIC) · Gross &amp; operating margins · Earnings stability · Revenue consistency</div>
-          </div>
-          <div style="padding:24px;background:var(--bg-card);border:1px solid rgba(248,113,113,0.3);border-radius:12px;border-top:3px solid var(--pillar-risk);">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pillar-risk);margin-bottom:10px;">Pillar 3 &#8212; Resilience</div>
-            <div style="font-size:16px;font-weight:700;margin-bottom:10px;color:var(--text-primary);">Can it survive a downturn?</div>
-            <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Net Debt / EBITDA · Interest coverage · Current ratio · Balance sheet stress score</div>
-          </div>
-          <div style="padding:24px;background:var(--bg-card);border:1px solid rgba(245,158,11,0.3);border-radius:12px;border-top:3px solid var(--pillar-dip);">
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--pillar-dip);margin-bottom:10px;">Pillar 4 &#8212; Price Context</div>
-            <div style="font-size:16px;font-weight:700;margin-bottom:10px;color:var(--text-primary);">Is it at an interesting entry point?</div>
-            <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">% below 52-week high · Distance from recent support · Short-term price momentum context</div>
-          </div>
-        </div>
-        <p style="text-align:center;margin-top:20px;font-size:14px;color:var(--text-muted);">All metrics calculated from public company financials and market price data. <a href="methodology.html" style="color:var(--accent-green);">Read the full methodology &#8594;</a></p>
-      </div>
-    </section>
-    <!-- Sample Output -->
-    <section class="section section--light section--border" id="sample-output">
-      <div class="container">
-        <h2>Sample Output Preview</h2>
-        <p class="section-lead">
-          Real screenshots from the no-login delayed demo. Review the table format, ticker insight layout, and pillar explanations before signing up.
-        </p>
-
-        <div class="sample-output-grid">
-          <article class="sample-output-card">
-            <a href="demo.html#demoTableShot" aria-label="Open demo table preview">
-              <img src="img/stedrok-value-stock-ranked-list-2026.webp?v=20260227c" alt="Delayed sample ranked table from Stedrok public demo" loading="lazy" decoding="async" width="1500" height="920">
-            </a>
-            <div class="sample-output-body">
-              <h3>Ranked Table Snapshot</h3>
-              <p>Delayed sample rows showing rating labels and pillar score columns in the same format used on the member dashboard.</p>
-            </div>
-          </article>
-
-          <article class="sample-output-card">
-            <a href="demo.html#demoInsightShot" aria-label="Open demo insight preview">
-              <img src="img/stedrok-ticker-insight-card-2026.webp?v=20260227c" alt="Sample ticker insight card format from Stedrok demo" loading="lazy" decoding="async" width="1500" height="920">
-            </a>
-            <div class="sample-output-body">
-              <h3>Ticker Insight Format</h3>
-              <p>Preview the short-form insight card structure, including decision badge, context chips, and thesis summary style.</p>
-            </div>
-          </article>
-
-          <article class="sample-output-card">
-            <a href="demo.html#demoPillarsShot" aria-label="Open demo pillar preview">
-              <img src="img/stedrok-four-pillar-score-cards-2026.webp?v=20260227c" alt="Pillar scoring explanation cards from Stedrok public demo" loading="lazy" decoding="async" width="1500" height="920">
-            </a>
-            <div class="sample-output-body">
-              <h3>Pillar Explanation View</h3>
-              <p>See how Value, Quality, Resilience, and Price Context pillars are explained in plain language for new users evaluating the model.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="sample-output-actions">
-          <a href="demo.html" class="btn-primary btn-large">Open No-Login Demo</a>
-          <a href="register.html" class="btn-secondary btn-large">Start Free &#8212; No Card Required</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section section--light">
-      <div class="container">
-        <h2>From 5,900+ Companies to Your Shortlist</h2>
-        <p class="section-lead">
-          The engine does the heavy lifting at scale.
-          You keep control of the decisions and add your own judgment on top.
-        </p>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-number" style="font-size:16px;font-weight:700;">Start</div>
-            <h3>Create Your Account</h3>
-            <p>
-              Open a free account in under a minute with no card.
-              You immediately see a small sample of ranked stocks so you can test the process before paying anything.
-            </p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number" style="font-size:16px;font-weight:700;">Screen</div>
-            <h3>Let the Model Narrow the Field</h3>
-            <p>
-              Our engine analyzes 5,900+ stocks twice daily and scores them on value, business strength, resilience and price context.
-              The dashboard shows a ranked list with clear Buy (green), Watch (amber), or Avoid (red) tags and a written summary for each company.
-            </p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-number" style="font-size:16px;font-weight:700;">Decide</div>
-            <h3>Run Your Own Checks and Invest</h3>
-            <p>
-              Take two minutes to scan recent news, filings, and broker reports for any company you are serious about.
-              If it still looks sensible, continue your own decision process through your chosen broker. Stedrok does not execute trades or hold client money, and many investors choose to continue with disciplined dollar-cost averaging over time.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Who It's For -->
-    <section class="section section--border">
-      <div class="container">
-        <h2>Who Stedrok Is Built For</h2>
-        <p class="section-lead">
-          Investors who value patience, discipline, and a margin of safety.
-        </p>
-
-        <div class="audience-grid">
-          <div class="audience-card">
-            <h3>Value-Oriented Individual Investors</h3>
-            <p>
-              You prefer to buy resilient businesses at sensible prices rather than chase
-              momentum or growth stories. You're comfortable doing your own research but want a
-              systematic way to filter the universe first.
-            </p>
-          </div>
-
-          <div class="audience-card">
-            <h3>Long-Term, Conservative Portfolios</h3>
-            <p>
-              You're building a portfolio for the next 5, 10, or 20 years. Short-term volatility
-              doesn't derail your plan. You care more about downside protection and business
-              fundamentals than about timing the market.
-            </p>
-          </div>
-
-          <div class="audience-card">
-            <h3>Investors Skeptical of Hype</h3>
-            <p>
-              You've seen too many hot tips, growth narratives, and "can't miss" opportunities
-              turn into disappointments. You want a disciplined, repeatable framework that keeps
-              emotion out of the screening process.
-            </p>
-          </div>
-
-          <div class="audience-card">
-            <h3>Self-Directed Researchers</h3>
-            <p>
-              You make your own investment decisions and don't want someone else's advice.
-              You're looking for a research tool that presents data clearly and transparently,
-              then gets out of your way.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why Stedrok vs Alternatives -->
-    <section class="section section--light">
-      <div class="container">
-        <h2>Why Choose Stedrok</h2>
-        <p class="section-lead">
-          How we compare to typical alternatives for value investors.
-        </p>
-
-        <div class="comparison-table-wrap">
-          <table class="comparison-table">
-            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Comparison table showing how Stedrok differs from expensive platforms and free screeners.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Feature</th>
-                <th scope="col">Stedrok</th>
-                <th scope="col">Premium Screeners</th>
-                <th scope="col">Free Screeners</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Value-focused methodology</th>
-                <td class="check-yes">Core focus</td>
-                <td class="check-yes">Often available</td>
-                <td class="check-no">Rarely prioritised</td>
-              </tr>
-              <tr>
-                <th scope="row">Transparent scoring</th>
-                <td class="check-yes">Fully explained</td>
-                <td class="check-no">Sometimes hidden</td>
-                <td class="check-no">Black box</td>
-              </tr>
-              <tr>
-                <th scope="row">Resilience and quality filters</th>
-                <td class="check-yes">Built in</td>
-                <td class="check-yes">Yes</td>
-                <td class="check-no">Basic only</td>
-              </tr>
-              <tr>
-                <th scope="row">Affordable pricing</th>
-                <td class="check-yes">$5/month</td>
-                <td class="check-no">$50-500/month</td>
-                <td class="check-yes">Free (ad-supported)</td>
-              </tr>
-              <tr>
-                <th scope="row">Free tier that's actually useful</th>
-                <td class="check-yes">3 stocks, ongoing</td>
-                <td class="check-no">Trials only</td>
-                <td class="check-yes">Free (limited data quality)</td>
-              </tr>
-              <tr>
-                <th scope="row">No ads or upsells</th>
-                <td class="check-yes">Clean interface</td>
-                <td class="check-yes">Usually</td>
-                <td class="check-no">Ad-heavy</td>
-              </tr>
-              <tr>
-                <th scope="row">Daily data updates</th>
-                <td class="check-yes">Every trading day</td>
-                <td class="check-yes">Real-time or daily</td>
-                <td class="check-no">Delayed or patchy</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Social Proof & Credibility -->
-    <section class="section section--border">
-      <div class="container" style="text-align:center;">
-        <h2>Why Investors Trust Stedrok</h2>
-        <p class="section-lead">Credibility you can verify, not marketing you have to believe.</p>
-        <div class="social-proof-grid">
-          <div class="sp-card">
-            <div class="sp-icon">&#129514;</div>
-            <h3>5+ Years of Private Use Before Launch</h3>
-            <p>The scoring framework was built and refined by the founder for their own long-term portfolio &#8212; not created to sell. It ran privately for five years before Stedrok opened to the public. You&#8217;re using a tool that was stress-tested on real money first. <em style="font-size:12px;color:var(--text-muted);">Past results do not indicate future outcomes.</em></p>
-          </div>
-          <div class="sp-card">
-            <div class="sp-icon">&#128203;</div>
-            <h3>Fully Transparent &#8212; Read It Before You Pay</h3>
-            <p>Every scoring rule is published on the Methodology page. You can read exactly how a company earns a BUY, WATCH, or AVOID rating &#8212; metric by metric &#8212; before you commit a single dollar. No black boxes. No hidden logic.</p>
-          </div>
-          <div class="sp-card">
-            <div class="sp-icon">&#128737;</div>
-            <h3>Zero Financial Risk to Start</h3>
-            <p>The free tier needs no credit card and never expires. Cancel any time from your account or directly through PayPal &#8212; no lock-in contracts, no cancellation fees.</p>
-          </div>
-        </div>
-        <a href="demo.html" class="btn-secondary btn-large">See the Tool Before Signing Up &#8594;</a>
-      </div>
-    </section>
-
-
-    <!-- Sector Pages Hub -->
-    <section class="section section--border" id="sectors">
-      <div class="container">
-        <h2>Browse Stocks by Sector</h2>
-        <p class="section-lead">AI-screened value picks across 8 major market sectors. Each sector page shows the top-ranked companies by fundamental score.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px;">
-          <a href="sector-basic-materials.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">⛏️</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Basic Materials</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Mining, chemicals, commodities</div>
-          </a>
-          <a href="sector-communication-services.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">📡</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Communication Services</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Telecom, media, digital advertising</div>
-          </a>
-          <a href="sector-consumer-cyclical.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">🛍️</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Consumer Cyclical</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Retail, auto, leisure spending</div>
-          </a>
-          <a href="sector-consumer-defensive.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">🛒</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Consumer Defensive</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Staples, FMCG, recession-resistant</div>
-          </a>
-          <a href="sector-financial-services.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">🏦</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Financial Services</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Banks, insurance, asset management</div>
-          </a>
-          <a href="sector-healthcare.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">🏥</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Healthcare</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Pharma, biotech, medical devices</div>
-          </a>
-          <a href="sector-industrials.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">🏭</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Industrials</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Manufacturing, aerospace, logistics</div>
-          </a>
-          <a href="sector-technology.html" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;" class="hover-card">
-            <div style="font-size:22px;margin-bottom:8px;">💻</div>
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Technology</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Software, semiconductors, cloud</div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--border" id="free-tools">
-      <div class="container">
-        <h2>Free Value-Investing Tools and Guides</h2>
-        <p class="section-lead">No sign-up needed. Work through the numbers yourself with the same building blocks the screener uses.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:8px;">
-          <a href="intrinsic-value-calculator.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Intrinsic Value Calculator</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Two-stage DCF with a year-by-year table</div>
-          </a>
-          <a href="graham-number-calculator.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Graham Number Calculator</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Benjamin Graham's defensive price ceiling</div>
-          </a>
-          <a href="roic-calculator.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">ROIC Calculator</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Return on invested capital, step by step</div>
-          </a>
-          <a href="altman-z-score-calculator.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Altman Z-Score Calculator</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Quick balance-sheet distress check</div>
-          </a>
-          <a href="margin-of-safety-calculator.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Margin of Safety Calculator</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Your maximum buy price for a target margin</div>
-          </a>
-          <a href="how-to-find-undervalued-stocks.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">How to Find Undervalued Stocks</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">A 6-step process with a worked example</div>
-          </a>
-          <a href="value-trap-warning-signs.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Value Trap Warning Signs</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">9 checks before buying a cheap stock</div>
-          </a>
-          <a href="free-cash-flow-yield.html" class="hover-card" style="display:block;padding:20px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;text-decoration:none;transition:border-color .2s;">
-            <div style="font-weight:700;color:var(--text-primary);font-size:15px;">Free Cash Flow Yield Explained</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Formula, good levels and common traps</div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section">
-      <div class="container">
-        <h2>Frequently Asked Questions</h2>
-        <p class="section-lead">
-          Common questions from new users.
-        </p>
-
-        <div class="faq-grid">
-          <div class="faq-item">
-            <h3>Is This Financial Advice?</h3>
-            <p>
-              No. Stedrok is a stock research platform. The scores are model outputs based on
-              historical data and public information. They are designed for screening and research,
-              not for automatic buy or sell decisions. Always consider your own objectives, financial
-              situation, and risk tolerance before making investment decisions.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>What Stocks Are Covered?</h3>
-            <p>
-              Stedrok scans thousands of companies across global markets and publishes
-              a ranked daily list that typically includes 50+ BUY candidates (model ratings, not recommendations). Coverage keeps expanding as
-              data quality and model confidence improve.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>What Is AI Hybrid?</h3>
-            <p>
-              AI Hybrid is a separate research layer available to Pro members. It takes companies shortlisted by the Core model through an additional AI-assisted validation step - cross-checking data against live sources and current context before results are published. It runs independently from Core and does not change Core ratings.
-            </p>
-            <p>
-              AI Hybrid is currently in beta. Results are published when the validation step meets the integrity threshold, so not every Core result will always have a corresponding AI Hybrid result.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How Often Is Data Updated?</h3>
-            <p>
-              Market prices and scores are refreshed twice daily. Financial statement data is updated
-              shortly after companies report earnings. This is built for long-term investors, not day traders.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Can I Use the Free Tier Long-Term?</h3>
-            <p>
-              Yes. The free tier gives you ongoing access to 3 BUY-rated stocks from the current daily list. There is no credit card requirement and no expiry date. We intend to keep a free tier available long-term, and if
-              that policy changes we will provide notice. Upgrade to $5/month when you want the
-              full ranked daily list, typically including 50+ BUY candidates (model ratings, not recommendations) from our global scan.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>How Do I Cancel My Subscription?</h3>
-            <p>
-              You can cancel any time from your Account Settings page or directly through PayPal.
-              There are no lock-in contracts or cancellation fees.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Is My Payment Information Secure?</h3>
-            <p>
-              All payments are processed by PayPal. Stedrok never sees or stores your credit card
-              details. Your billing information stays with PayPal, a PCI-compliant payment processor.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>Can I Export the Data?</h3>
-            <p>
-              Yes. Paid subscribers can export the full ranked stock list to CSV format. This makes it
-              easy to integrate Stedrok data into your own spreadsheets or research workflow.
-            </p>
-          </div>
-
-          <div class="faq-item">
-            <h3>What If I Disagree with a Rating?</h3>
-            <p>
-              That's completely fine. Stedrok is a starting point, not an oracle. If your own research
-              leads you to a different conclusion, trust your judgment. The model can't incorporate
-              factors like management quality, competitive moats, or your personal risk tolerance.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="cta-section">
-      <div class="container">
-        <h2>The same framework. A fraction of the price.</h2>
-        <p>
-          Free access to 3 BUY-rated stocks. No credit card required. Upgrade to <strong>$5/month</strong> when you want the full ranked list &#8212; cancel any time, no lock-in.
-        </p>
-        <p class="muted" style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;">
-          We charge a small monthly fee ($5/month) to cover servers and support. There are no add-ons. Past outcomes do not promise future outcomes.
-        </p>
-        <div class="cta-buttons" style="justify-content: center;">
-          <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
-          <a href="pricing.html" class="btn-secondary btn-large">View Pricing</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Philosophy card -->
-    <section class="section">
-      <div class="container" style="max-width:700px;">
-        <div class="card" style="padding:32px;">
-          <h3>Why This Approach</h3>
-          <p style="color:var(--text-secondary);margin:12px 0 16px;line-height:1.7;">Broad indexes can silently concentrate your money in a handful of mega-cap names. A disciplined value lens helps you avoid paying any price for growth and keeps fragile balance sheets out of the portfolio. We built these screens for our own research and used them for roughly five years before opening the tool.</p>
-          <a class="btn-secondary" href="philosophy.html">Read the Philosophy</a>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="homehero"><div class="container"><h1>Value Stock Screener for <span style="white-space:nowrap">long-term</span> investors</h1><div><p class="lead">Stedrok checks 5,000+ companies across 30+ global exchanges each weekday. It ranks the ones priced below our estimate of what they are worth, with the scores behind each one.</p><div class="acts"><a class="btn-primary" href="register.html">Start Free</a><a class="btn-secondary" href="demo.html">View the Demo</a></div><p class="f">No card required. The full list is $5 a month.</p></div></div></section>
+<section class="stage" id="sample-output" aria-label="Sample screener results"><div class="container"><noscript><style>.scr-bar{display:none!important}</style></noscript><div class="scr">
+<div class="scr-bar"><label for="fGap">Priced at least <output id="oGap">20%</output> below estimate<input type="range" id="fGap" min="20" max="45" step="1" value="20"></label><label for="fQuality">Quality score of <output id="oQuality">50</output> or more<input type="range" id="fQuality" min="50" max="85" step="1" value="50"></label><label for="fSort">Sort by<select id="fSort"><option value="gap">Gap to estimate</option><option value="value">Value score</option><option value="quality">Quality score</option><option value="resilience">Resilience score</option></select></label><p id="scrCount" aria-live="polite">10 of 10 shown</p></div>
+<div><div class="hd" aria-hidden="true"><span>Company</span><span>Price</span><span>Estimate</span><span>Gap to estimate</span></div><ul id="scrList">
+<li data-name="Veracyte" data-ticker="VCYT" data-sector="Healthcare" data-country="United States" data-price="$24.01" data-est="$41.38" data-gap="42" data-value="87" data-quality="59" data-resilience="98" data-context="30"><button type="button" aria-expanded="false"><span><b>Veracyte</b><small>VCYT</small></span><span class="v">$24.01</span><span class="v">$41.38</span><span class="gap"><i><u style="width:58%"></u></i><b>42%</b></span></button></li>
+<li data-name="Sandisk" data-ticker="SNDK" data-sector="Technology" data-country="United States" data-price="$809.11" data-est="$1,264.69" data-gap="36" data-value="83" data-quality="81" data-resilience="87" data-context="30"><button type="button" aria-expanded="false"><span><b>Sandisk</b><small>SNDK</small></span><span class="v">$809.11</span><span class="v">$1,264.69</span><span class="gap"><i><u style="width:64%"></u></i><b>36%</b></span></button></li>
+<li data-name="Paysign" data-ticker="PAYS" data-sector="Technology" data-country="United States" data-price="$9.54" data-est="$14.07" data-gap="32" data-value="51" data-quality="63" data-resilience="75" data-context="70"><button type="button" aria-expanded="false"><span><b>Paysign</b><small>PAYS</small></span><span class="v">$9.54</span><span class="v">$14.07</span><span class="gap"><i><u style="width:68%"></u></i><b>32%</b></span></button></li>
+<li data-name="Netflix" data-ticker="NFLX" data-sector="Communication Services" data-country="United States" data-price="$60.75" data-est="$87.64" data-gap="31" data-value="56" data-quality="71" data-resilience="68" data-context="50"><button type="button" aria-expanded="false"><span><b>Netflix</b><small>NFLX</small></span><span class="v">$60.75</span><span class="v">$87.64</span><span class="gap"><i><u style="width:69%"></u></i><b>31%</b></span></button></li>
+<li data-name="IAMGOLD" data-ticker="IAG" data-sector="Basic Materials" data-country="Canada" data-price="$16.93" data-est="$23.83" data-gap="29" data-value="74" data-quality="71" data-resilience="86" data-context="73"><button type="button" aria-expanded="false"><span><b>IAMGOLD</b><small>IAG</small></span><span class="v">$16.93</span><span class="v">$23.83</span><span class="gap"><i><u style="width:71%"></u></i><b>29%</b></span></button></li>
+<li data-name="Gap Inc." data-ticker="GAP" data-sector="Consumer Cyclical" data-country="United States" data-price="$19.76" data-est="$27.59" data-gap="28" data-value="85" data-quality="59" data-resilience="62" data-context="75"><button type="button" aria-expanded="false"><span><b>Gap Inc.</b><small>GAP</small></span><span class="v">$19.76</span><span class="v">$27.59</span><span class="gap"><i><u style="width:72%"></u></i><b>28%</b></span></button></li>
+<li data-name="Grand Canyon Education" data-ticker="LOPE" data-sector="Consumer Defensive" data-country="United States" data-price="$119.31" data-est="$159.47" data-gap="25" data-value="58" data-quality="68" data-resilience="93" data-context="83"><button type="button" aria-expanded="false"><span><b>Grand Canyon Education</b><small>LOPE</small></span><span class="v">$119.31</span><span class="v">$159.47</span><span class="gap"><i><u style="width:75%"></u></i><b>25%</b></span></button></li>
+<li data-name="Keysight" data-ticker="KEYS" data-sector="Technology" data-country="United States" data-price="$285.63" data-est="$380.27" data-gap="25" data-value="49" data-quality="65" data-resilience="79" data-context="75"><button type="button" aria-expanded="false"><span><b>Keysight</b><small>KEYS</small></span><span class="v">$285.63</span><span class="v">$380.27</span><span class="gap"><i><u style="width:75%"></u></i><b>25%</b></span></button></li>
+<li data-name="Kyivstar" data-ticker="KYIV" data-sector="Communication Services" data-country="United Arab Emirates" data-price="$11.98" data-est="$15.68" data-gap="24" data-value="76" data-quality="72" data-resilience="72" data-context="82"><button type="button" aria-expanded="false"><span><b>Kyivstar</b><small>KYIV</small></span><span class="v">$11.98</span><span class="v">$15.68</span><span class="gap"><i><u style="width:76%"></u></i><b>24%</b></span></button></li>
+<li data-name="Barrick Mining" data-ticker="ABX.TO" data-sector="Basic Materials" data-country="Canada" data-price="C$52.24" data-est="C$67.98" data-gap="23" data-value="68" data-quality="71" data-resilience="89" data-context="73"><button type="button" aria-expanded="false"><span><b>Barrick Mining</b><small>ABX.TO</small></span><span class="v">C$52.24</span><span class="v">C$67.98</span><span class="gap"><i><u style="width:77%"></u></i><b>23%</b></span></button></li>
+</ul><p class="scr-none" id="scrNone" hidden>No sample company meets both settings. Move a slider back to the left.</p></div>
+<div><div class="scr-d" id="scrDetail"><h3 id="dName">Veracyte</h3><p class="m" id="dMeta">VCYT, Healthcare, United States</p><div class="big"><div><span>Price</span><b id="dPrice">$24.01</b><i id="dBar" style="width:58%"></i></div><div><span>Estimated value</span><b id="dEst">$41.38</b><i><u id="dGap" style="width:42%"></u></i></div></div><p class="say" id="dSay">The price was 42% below the estimated value.</p><div class="bars"><div><span>Value</span><i><u id="b_value" style="width:87%"></u></i><b id="d_value">87</b></div><div><span>Quality</span><i><u id="b_quality" style="width:59%"></u></i><b id="d_quality">59</b></div><div><span>Resilience</span><i><u id="b_resilience" style="width:98%"></u></i><b id="d_resilience">98</b></div><div><span>Price context</span><i><u id="b_context" style="width:30%"></u></i><b id="d_context">30</b></div></div></div></div>
+</div>
+<p class="scr-note">Twenty of the 45 companies that passed on 17 November 2026 carried a data warning. These ten come from the other 25, with that day's prices. Scores are out of 100. These are model results from a past date, not current prices or recommendations. <a href="lists/stocks-below-intrinsic-value.html">See how the list was made</a>.</p></div></section>
+<section class="p"><div class="container"><h2>A low price is only the first check</h2><p class="lead">A cheap share can mean real trouble. Each company is scored on four things, using figures you can look up yourself.</p><div class="checks"><div><h3>Value</h3><p>Is it cheap for what it earns and owns?</p><p>Discount to estimated value, P/E, free cash flow yield, price against assets, whole-company value against operating profit (EV/EBITDA) and price against growth (PEG).</p></div><div><h3>Quality</h3><p>Is it a good business?</p><p>Return on equity, return on assets, and gross, operating and net margins.</p></div><div><h3>Resilience</h3><p>Can it take a hit?</p><p>Altman Z-Score (a check for signs of bankruptcy risk), debt-to-equity, current and quick ratios, and whether profits are backed by cash.</p></div><div><h3>Price context</h3><p>Has the price pulled back?</p><p>Distance below the 52-week high, how fast it has moved lately (RSI), and price against the 200-day average.</p></div></div></div></section>
+<section class="deep"><div class="container"><div class="est-t"><h2>Up to five estimates. We use the middle one.</h2><p class="lead">There is no single right way to value a company. The model works it out up to five ways, depending on the data available, and takes the middle answer, so one odd figure cannot decide the result. Past prices are included as a check on what investors have recently paid, not as proof of value.</p></div>
+<div class="est"><div class="est-k"><div><span style="left:32%">Price $64</span><span id="estLabel" style="left:50.5%">Estimate $101</span></div></div><div style="position:relative"><div class="est-r"><span>Earnings</span><div class="est-x mid" data-v="101"><b style="left:50.5%"></b><em style="left:50.5%">$101</em></div></div><div class="est-r"><span>Book value</span><div class="est-x" data-v="78"><b style="left:39.0%"></b><em class="lo" style="left:39.0%">$78</em></div></div><div class="est-r"><span>Past year of prices</span><div class="est-x" data-v="92"><b style="left:46.0%"></b><em class="lo" style="left:46.0%">$92</em></div></div><div class="est-r"><span>Growth</span><div class="est-x" data-v="128"><b style="left:64.0%"></b><em style="left:64.0%">$128</em></div></div><div class="est-r"><span>Analyst target</span><div class="est-x" data-v="110"><b style="left:55.00000000000001%"></b><em style="left:55.00000000000001%">$110</em></div></div><div class="est-l"><i class="pr0" style="left:32%"></i><i id="estLine" style="left:50.5%"></i></div></div></div>
+<div class="est-c"><label for="estInput">Try it: change the analyst target, now <output id="estOut">$110</output><input type="range" id="estInput" min="20" max="180" value="110" data-row="4"></label><p id="estSay" aria-live="polite">The middle of the five is $101.</p></div>
+<p class="lead" style="margin-top:36px;font-size:17px">Made-up company, to show the arithmetic. The estimate can still be wrong, for example when profits are unusually high. <a href="methodology.html">Read the full methodology</a>.</p></div></section>
+<section class="p" id="free-tools"><div class="container two"><div><h2>Work out a value yourself</h2><p class="lead" style="margin:20px 0 28px">Free value-investing tools with worked examples. No account needed.</p><details><summary><h3>Intrinsic Value Calculator</h3></summary><p>What a company's future cash is worth today, with a year-by-year table. <a href="intrinsic-value-calculator.html">Open the calculator</a></p></details><details><summary><h3>Margin of Safety Calculator</h3></summary><p>The highest price that still leaves the room for error you want. <a href="margin-of-safety-calculator.html">Open the calculator</a></p></details><details><summary><h3>ROIC Calculator</h3></summary><p>Return on invested capital, step by step. <a href="roic-calculator.html">Open the calculator</a></p></details><details><summary><h3>Altman Z-Score Calculator</h3></summary><p>A quick check for signs of financial strain. <a href="altman-z-score-calculator.html">Open the calculator</a></p></details></div><div class="quick"><h3>Graham number, right here</h3><div><label for="qEps">Earnings per share ($)</label><input id="qEps" type="number" inputmode="decimal" min="0" step="0.01" value="5"></div><div><label for="qBook">Book value per share ($)</label><input id="qBook" type="number" inputmode="decimal" min="0" step="0.01" value="40"></div><p class="res" aria-live="polite"><small>Benjamin Graham's price ceiling</small><span id="qOut">$67.08</span></p><p class="c"><span id="qSay">The square root of 22.5 × earnings per share × book value per share.</span> <a href="graham-number-calculator.html">Full calculator and limits</a>.</p></div></div></section>
+<section class="p" style="padding-top:0"><div class="container"><h2>Free, or $5 a month</h2><p class="lead" style="margin:16px 0 40px">Start with the free tier. Pay only if you want the full list.</p><div class="pr"><div><h3>Free</h3><p class="n">$0</p><ul><li>3 stocks that passed the screen, refreshed each weekday</li><li>The overall rating for each one</li><li>Every guide, calculator and the full methodology</li></ul><a class="btn-primary" href="register.html">Start Free</a><p class="f">No card required, no time limit.</p></div><div><h3>Pro</h3><p class="n">$5 <small>a month</small></p><ul><li>The full ranked list (45 companies on 17 November 2026)</li><li>All four scores and a written note for every company</li><li>AI Hybrid (beta): a second, AI-assisted check of the shortlist</li><li>StedrokGPT Equity Research Lab, for a closer look at one company</li><li>CSV export to your own spreadsheet</li></ul><a class="btn-primary" href="pricing.html">See Pro</a><p class="f">Paid through PayPal. Renews monthly until you cancel.</p></div></div></div></section>
+<section class="p section--light"><div class="container"><h2>Read before you invest</h2><p class="lead" style="margin-top:16px">Plain guides to value investing, written to be checked.</p><div class="linkrow"><a href="how-to-find-undervalued-stocks.html"><span>How to Find Undervalued Stocks</span><span>Six steps with a worked example</span></a><a href="value-investing-for-beginners.html"><span>Value Investing for Beginners</span><span>The main ideas and a simple start</span></a><a href="how-to-pick-stocks.html"><span>How to Pick Stocks</span><span>Ten checks before you decide</span></a><a href="how-to-calculate-intrinsic-value.html"><span>How to Calculate the Intrinsic Value of a Stock</span><span>Discount future cash flow, step by step</span></a><a href="what-is-margin-of-safety.html"><span>What Is Margin of Safety in Investing?</span><span>Why value investors leave room for error</span></a><a href="value-trap-warning-signs.html"><span>Value Trap Warning Signs</span><span>Nine checks before buying a cheap stock</span></a><a href="free-cash-flow-yield.html"><span>Free Cash Flow Yield Explained</span><span>Formula, good levels and common traps</span></a><a href="lists/stocks-below-intrinsic-value.html"><span>Stocks Trading Below Intrinsic Value</span><span>Ten companies from a dated run</span></a></div><h2 id="sectors" style="margin-top:72px">Browse Stocks by Sector</h2><div class="linkrow"><a href="sector-basic-materials.html"><span>Basic Materials</span><span>Mining, chemicals, commodities</span></a><a href="sector-communication-services.html"><span>Communication Services</span><span>Telecom, media, advertising</span></a><a href="sector-consumer-cyclical.html"><span>Consumer Cyclical</span><span>Retail, cars, leisure</span></a><a href="sector-consumer-defensive.html"><span>Consumer Defensive</span><span>Food and household staples</span></a><a href="sector-financial-services.html"><span>Financial Services</span><span>Banks, insurance, asset managers</span></a><a href="sector-healthcare.html"><span>Healthcare</span><span>Pharma, biotech, devices</span></a><a href="sector-industrials.html"><span>Industrials</span><span>Manufacturing, transport, logistics</span></a><a href="sector-technology.html"><span>Technology</span><span>Software, chips, cloud</span></a></div></div></section>
+<section class="p"><div class="container two"><div><h2>Frequently asked questions</h2><p class="lead" style="margin-top:20px">Something else? <a href="contact.html">Ask us</a>.</p></div><div><details open><summary><h3>What is Stedrok?</h3></summary><p>Stedrok is an independent stock research platform for long term investors. It ranks a curated list of companies based on valuation, business strength, resilience and price context. Scores are for research and idea generation only and are not personal financial advice.</p></details>
+<details><summary><h3>Is Stedrok giving me stock tips?</h3></summary><p>No. Stedrok does not give tips or signals to buy or sell. It applies a rules based framework over public company data so you can focus your own research on ideas that fit a value style. You remain responsible for your own decisions.</p></details>
+<details><summary><h3>Who is Stedrok for?</h3></summary><p>Stedrok is built for patient investors who care about downside risk and fundamentals. It suits value focused investors who want a simple screening tool instead of a complex trading terminal.</p></details>
+<details><summary><h3>What is AI Hybrid?</h3></summary><p>AI Hybrid is a separate research layer available to Pro members. It takes companies shortlisted by the Core model through an additional AI-assisted validation step - cross-checking data against live sources and current context before results are published. It checks only companies the Core model has shortlisted, and it does not change Core ratings. AI Hybrid is currently in beta. Results are published when the validation step meets the integrity threshold, so not every Core result will always have a corresponding AI Hybrid result.</p></details>
+<details><summary><h3>Is this financial advice?</h3></summary><p> No. Stedrok is a stock research platform. The scores are model outputs based on historical data and public information. They are designed for screening and research, not for automatic buy or sell decisions. Always consider your own objectives, financial situation, and risk tolerance before making investment decisions. </p></details>
+<details><summary><h3>What stocks are covered?</h3></summary><p> Stedrok scans thousands of companies across global markets and publishes a ranked daily list of those that passed the screen (a model result, not a recommendation). The number changes daily. It was 45 on 17 November 2026. Coverage keeps expanding as data quality and model confidence improve. </p></details>
+<details><summary><h3>How often is data updated?</h3></summary><p> Market prices and scores are refreshed each weekday. Financial statement data is updated shortly after companies report earnings. This is built for long-term investors, not day traders. </p></details>
+<details><summary><h3>Can I use the free tier long term?</h3></summary><p> Yes. The free tier gives you ongoing access to 3 stocks that passed the screen, from the current daily list. There is no credit card requirement and no expiry date. We intend to keep a free tier available long-term, and if that policy changes we will provide notice. Upgrade to $5/month when you want the full ranked daily list of companies that passed the screen (a model result, not a recommendation). </p></details>
+<details><summary><h3>How do I cancel my subscription?</h3></summary><p> You can cancel any time from your Account Settings page or directly through PayPal. There are no lock-in contracts or cancellation fees. </p></details>
+<details><summary><h3>Is my payment information secure?</h3></summary><p> All payments are processed by PayPal. Stedrok never sees or stores your credit card details. Your billing information stays with PayPal, a PCI-compliant payment processor. </p></details>
+<details><summary><h3>Can I export the data?</h3></summary><p> Yes. Paid subscribers can export the full ranked stock list to CSV format. This makes it easy to integrate Stedrok data into your own spreadsheets or research workflow. </p></details>
+<details><summary><h3>What if I disagree with a rating?</h3></summary><p> That's completely fine. Stedrok is a starting point, not an oracle. If your own research leads you to a different conclusion, trust your judgment. The model can't incorporate factors like management quality, competitive moats, or your personal risk tolerance. </p></details>
+</div></div></section>
+</main>
 
   <footer>
     <div class="container">
       <div class="footer-main">
         <div class="footer-left">
-          <a href="index.html" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20260319asset9" alt="" class="logo-icon" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
-          <p>&copy; 2026 Stedrok. All rights reserved.</p>
-          <p class="footer-tagline">
-            Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.
-          </p>
+          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
+          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
         </div>
-        <nav class="footer-links">
-          <a href="dashboard.html">Dashboard</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="methodology.html">Methodology</a>
-          <a href="faq.html">FAQ</a>
-          <a href="learn.html">Learn</a>
-          <a href="features.html">Features</a>
-          <a href="how-it-works.html">How It Works</a>
-          <a href="contact.html">Contact</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="site-map.html">Sitemap</a>
+        <nav class="footer-links" aria-label="Footer">
+          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
         </nav>
       </div>
     </div>
@@ -1017,7 +275,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228r1"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/screener-view.js?v=20261228r4" defer></script>
 </body>
 </html>

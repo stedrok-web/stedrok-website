@@ -5,7 +5,7 @@
 let currentUser = null;
 let userProfile = null;
 let allStocks = [];
-let currentSortColumn = 'market_cap';
+let currentSortColumn = 'discount_pct';
 let currentSortDirection = 'desc';
 let selectedExchange = '';
 const PAGE_SIZE = 50;
@@ -85,7 +85,7 @@ function showTableSkeleton() {
   if (!tbody) return;
   let html = '';
   for (let i = 0; i < 6; i++) {
-    html += '<tr class="skeleton-row">' + '<td>&nbsp;</td>'.repeat(15) + '</tr>';
+    html += '<tr class="skeleton-row">' + '<td>&nbsp;</td>'.repeat(11) + '</tr>';
   }
   tbody.innerHTML = html;
 }
@@ -101,9 +101,9 @@ function updateStatBar(stocks) {
   const avoid = stocks.filter(s => s.decision === 'AVOID').length;
   if (buy + watch + avoid === 0) { bar.style.display = 'none'; return; }
   let html =
-    (buy   ? '<span class="dash-stat buy">▲ ' + buy + ' BUY</span>' : '') +
-    (watch ? '<span class="dash-stat watch">◉ ' + watch + ' WATCH</span>' : '') +
-    (avoid ? '<span class="dash-stat avoid">▽ ' + avoid + ' AVOID</span>' : '');
+    (buy   ? '<span class="dash-stat buy">' + buy + (userProfile && userProfile.subscription_status === 'free' ? ' shown' : ' passed') + '</span>' : '') +
+    (watch ? '<span class="dash-stat watch">' + watch + ' on watch</span>' : '') +
+    (avoid ? '<span class="dash-stat avoid">' + avoid + ' did not pass</span>' : '');
 
   bar.innerHTML = html;
   bar.style.display = 'flex';
@@ -152,8 +152,8 @@ const DASHBOARD_LANE_LABELS = {
 };
 
 const DASHBOARD_LANE_DESCRIPTIONS = {
-  core: 'Core: Deterministic, rule-based picks from the production fundamental value and quality engine.',
-  hybrid: 'AI Hybrid (beta): Cross-checks shortlisted companies against live data and current context before publication. Core ratings remain unchanged.'
+  core: 'The same fixed rules for every company, using published accounts, share prices and analyst targets.',
+  hybrid: 'Beta. Companies from the Core list, checked again by AI against current data and news. Core ratings do not change.'
 };
 
 
@@ -779,9 +779,9 @@ function updateColumnHeadersForLane(mode) {
   if (!thMap.value_score) return;
   if (thMap.value_score) thMap.value_score.textContent = 'Value';
   if (thMap.quality_score) thMap.quality_score.textContent = 'Quality';
-  if (thMap.risk_score) thMap.risk_score.textContent = 'Risk';
-  if (thMap.dip_score) thMap.dip_score.textContent = 'Dip';
-  if (thMap.confidence) thMap.confidence.textContent = 'Conf.';
+  if (thMap.risk_score) thMap.risk_score.textContent = 'Resilience';
+  if (thMap.dip_score) thMap.dip_score.textContent = 'Price context';
+  if (thMap.confidence) thMap.confidence.textContent = 'Confidence';
 }
 
 
@@ -992,7 +992,7 @@ function updateDashboardMachineReadableMetadata(meta, laneMode, count) {
       {
         '@type': 'PropertyValue',
         name: 'refresh_cadence',
-        value: 'At least once per trading day; usually twice per trading day.'
+        value: 'Each weekday.'
       }
     ];
 
@@ -1197,7 +1197,7 @@ function updateDashboardHeading(count, isFreeUser, laneMode = currentLaneMode) {
 
   const lane = normalizeDashboardLane(laneMode);
   const laneLabel = DASHBOARD_LANE_LABELS[lane] || DASHBOARD_LANE_LABELS.core;
-  heading.textContent = `Current Ranked Stock Coverage (${laneLabel})`;
+  heading.textContent = `${laneLabel} list`;
 }
 
 // ============================================================
@@ -1208,21 +1208,9 @@ function showFreeUserBanner(count) {
   if (gate) {
     gate.style.display = 'block';
     gate.innerHTML = `
-      <div style="background: rgba(102,126,234,0.1); border: 1px solid rgba(102,126,234,0.3);
-                  color: var(--text-primary); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-        <h3 style="margin: 0 0 10px 0; color: var(--text-primary);">Free Research Access</h3>
-        <p style="margin: 0 0 15px 0; color: var(--text-secondary);">
-          You're viewing <strong>${count} preview rows</strong> from the current batch.
-          This view reflects the latest completed batch and includes abbreviated company notes.
-          Pro membership unlocks the full ranked research universe and full company research notes.
-        </p>
-        <p style="margin: 0 0 15px 0; color: var(--text-secondary); font-size: 14px;">
-          Pro members also get access to <strong>StedrokGPT Equity Research Lab</strong>, which applies additional structural validation checks and can be stricter than Core or AI Hybrid.
-        </p>
-        <a href="pricing.html" class="btn-primary" 
-           style="display: inline-block; padding: 12px 24px; border-radius: 6px; text-decoration: none;">
-          View Pricing
-        </a>
+      <div class="plan-strip">
+        <p><strong>Free plan.</strong> You can see ${count} companies from this list. Pro is $5 a month and shows the whole list, with the price, estimate and scores for every company.</p>
+        <a href="pricing.html" class="btn-primary">View pricing</a>
       </div>
     `;
   }
@@ -1245,17 +1233,10 @@ function showPaidUserStatus(paidUntil, count) {
     
     gate.style.display = 'block';
     gate.innerHTML = `
-      <div style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); 
-                  color: var(--text-primary); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-        <p style="margin:0 0 8px 0;"><strong>Pro Membership Active</strong> - Full research coverage (${count} stocks) | Subscription renews in ${daysLeft} days</p>
-        <p style="margin:0 0 12px 0; color: var(--text-secondary); font-size: 14px;">StedrokGPT Research Lab is included with Pro. It can be stricter than Core/AI Hybrid because additional structural hard-stop checks are applied.</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center;">
-          <a href="stedrokgpt-cli.html" class="btn-secondary" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:230px; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:800; border:1px solid rgba(34,211,238,0.55); background:linear-gradient(135deg, rgba(8,145,178,0.95), rgba(5,150,105,0.95)); color:#fff; text-align:center;">
-            <span>Open Research Lab</span>
-            <span style="display:inline-flex; align-items:center; justify-content:center; min-width:42px; height:20px; padding:0 6px; border-radius:999px; background:rgba(15,23,42,0.82); border:1px solid rgba(255,255,255,0.35); font-size:11px; font-weight:800; letter-spacing:0.04em;">BETA</span>
-          </a>
-          <a href="account.html" class="btn-secondary" style="display:inline-flex; align-items:center; justify-content:center; min-width:170px; padding:10px 16px; border-radius:8px; text-decoration:none; text-align:center;">Manage Account</a>
-        </div>
+      <div class="plan-strip is-pro">
+        <p><strong>Pro plan.</strong> Full list, ${count} companies. ${daysLeft} days left in this billing period.</p>
+        <a href="stedrokgpt-cli.html">Open Research Lab (beta)</a>
+        <a href="account.html">Manage account</a>
       </div>
     `;
   }
@@ -1426,8 +1407,8 @@ function setTickerInsightAvailability(isPaidUser) {
   if (hint) {
     hint.style.display = 'block';
     hint.textContent = isPaidUser
-      ? 'Select any symbol to open the company research note.'
-      : 'Select any symbol to read the abbreviated company note. Pro includes the full research note.';
+      ? 'Select any company to open the company research note.'
+      : 'Select any company to read the abbreviated company note. Pro includes the full research note.';
   }
 }
 
@@ -1572,25 +1553,28 @@ function buildFallbackSummary(stock) {
   const _fName = stock.company_name || stock.ticker || 'This company';
 
   const parts = [];
-  if (_fConfPct) {
-    parts.push(`${_fName} carries a ${_fConfPct}% confidence rating in the current screening cycle.`);
+  if (_fConfPct && !(Number(stock.current_price) > 0 && Number(stock.fair_value) > 0)) {
+    parts.push(`${_fName} has a confidence rating of ${_fConfPct}%. This covers how many methods could be used, how closely they agree and how recent the accounts are.`);
   }
-  if (_fDiscount != null && _fDiscount > 0) {
-    parts.push(`The stock is trading approximately ${_fDiscount.toFixed(0)}% below its estimated fair value, suggesting a meaningful margin of safety.`);
+  const _figuresShown = Number(stock.current_price) > 0 && Number(stock.fair_value) > 0;
+  if (_figuresShown) {
+    // Price, estimate and scores are drawn above this text.
+  } else if (_fDiscount != null && _fDiscount > 0) {
+    parts.push(`The stock is trading approximately ${_fDiscount.toFixed(0)}% below its estimated fair value.`);
   } else if (_fDiscount != null) {
     parts.push(`The stock is trading near its estimated fair value.`);
   }
-  if (_fSector) {
+  if (_fSector && !_figuresShown) {
     parts.push(`${_fName} operates in the ${_fSector} sector.`);
   }
-  if (_fRisk) {
-    parts.push(`Risk assessment scores ${_fRisk} out of 100.`);
+  if (_fRisk && !_figuresShown) {
+    parts.push(`Resilience scores ${_fRisk} out of 100.`);
   }
   if (stock.selection_reason) {
     parts.push(String(stock.selection_reason).trim());
   }
 
-  const fallbackSummaryText = parts.length > 0
+  const fallbackSummaryText = _figuresShown && !parts.length ? '' : parts.length > 0
     ? parts.join(' ')
     : `Detailed analysis for ${_fName} is temporarily loading. Score columns and pillar bars above reflect the latest data.`;
 
@@ -1598,7 +1582,7 @@ function buildFallbackSummary(stock) {
     symbol: stock.ticker || '',
     company_name: stock.company_name || '',
     decision,
-    headline: `${_fName} — current research status: ${decision}`,
+    headline: '',
     summary_short: fallbackSummaryText,
     news_guidance: '',
     news_theme: _fSector ? _fSector : '',
@@ -1724,14 +1708,14 @@ function renderTickerInsight(summary, stock) {
   if (subheadEl) subheadEl.textContent = company ? symbol : 'Ticker detail';
 
   if (decisionEl) {
-    decisionEl.textContent = decisionLabel;
+    decisionEl.textContent = ratingDisplayLabel(decisionLabel);
     decisionEl.classList.remove('badge-buy', 'badge-watch', 'badge-avoid');
     decisionEl.classList.add(decisionClassFromValue(decision));
   }
 
   if (themeEl) {
     const value = normalizeInsightChipValue(summary?.news_theme_display || summary?.news_theme || stock?.sector, 'Sector analysis');
-    themeEl.textContent = `Theme: ${value}`;
+    themeEl.textContent = value;
   }
 
   if (toneEl) {
@@ -1753,7 +1737,7 @@ function renderTickerInsight(summary, stock) {
   if (mcapEl) {
     const mcapValue = Number(stock?.market_cap_usd ?? stock?.market_cap ?? 0);
     if (Number.isFinite(mcapValue) && mcapValue > 0) {
-      mcapEl.textContent = 'Mkt Cap: ' + formatMarketCap(mcapValue, stock);
+      mcapEl.textContent = 'Size ' + formatMarketCap(mcapValue, stock);
       mcapEl.style.display = '';
     } else {
       mcapEl.style.display = 'none';
@@ -1764,6 +1748,8 @@ function renderTickerInsight(summary, stock) {
     headlineEl.textContent = String(summary?.headline || '').trim();
     headlineEl.style.display = headlineEl.textContent ? 'block' : 'none';
   }
+
+  renderNoteFigures(stock, isPreview);
 
   const summaryTextRaw = String(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w || '').trim();
   const summaryTextFull = cleanupInsightSummary(summaryTextRaw, headlineEl?.textContent || '');
@@ -1896,13 +1882,90 @@ async function showTickerInsight(ticker, triggerEl = null) {
 // ============================================================
 // Render stocks table
 // ============================================================
+// Plain words for the source-data warnings that come with a row.
+const DATA_FLAG_TEXT = {
+  SHARE_COUNT_DISCREPANCY: 'the share count differs between sources',
+  MARGIN_MISMATCH: 'profit margins differ between sources',
+  SUSPICIOUS_MARGIN: 'a profit margin looks unusual',
+  UNUSUAL_TTM_RATIO: 'a recent-year ratio looks unusual'
+};
+
+function dataWarnings(stock) {
+  const raw = stock?.dataQualityFlags ?? stock?.data_quality_flags ?? '';
+  const list = Array.isArray(raw) ? raw : String(raw || '').split(',');
+  return [...new Set(list.map(f => String(f).trim().toUpperCase()).filter(f => f && f !== 'OK' && f !== 'NONE'))]
+    .map(f => DATA_FLAG_TEXT[f] || 'a source figure needs checking');
+}
+
+// Price, estimate, ratios and strongest/weakest score inside the company note.
+function renderNoteFigures(stock, isPreview) {
+  const box = document.getElementById('noteFigures');
+  if (!box) return;
+  const price = Number(stock?.current_price);
+  const estimate = Number(stock?.fair_value);
+  if (isPreview || !stock || !(price > 0) || !(estimate > 0)) { box.innerHTML = ''; return; }
+  const max = Math.max(price, estimate);
+  const share = v => `${((v / max) * 100).toFixed(1)}%`;
+  const num = (...keys) => {
+    for (const k of keys) { const v = stock[k]; if (v != null && v !== '' && Number.isFinite(Number(v))) return Number(v); }
+    return null;
+  };
+  const pct = v => (v == null ? null : `${(Math.abs(v) <= 3 ? v * 100 : v).toFixed(1)}%`);
+  const times = v => (v == null || v <= 0 ? null : v.toFixed(1));
+  const facts = [
+    ['Confidence in the estimate', stock.confidence != null ? `${Math.round(stock.confidence)}%` : null],
+    ['Price to earnings', times(num('peRatio', 'pe_ratio'))],
+    ['Price to book', times(num('pbRatio', 'pb_ratio'))],
+    ['Free cash flow yield', pct(num('fcfYield', 'fcf_yield'))],
+    ['Return on equity', pct(num('roe'))],
+    ['Operating margin', pct(num('operatingMargin', 'operating_margin'))]
+  ].filter(f => f[1]);
+  const scores = [['quality', stock.quality_score], ['value', stock.value_score], ['resilience', stock.risk_score], ['price context', stock.dip_score]]
+    .filter(s => s[1] != null).sort((a, b) => b[1] - a[1]);
+  const methods = num('methodsUsed', 'methods_used');
+  const warnings = dataWarnings(stock);
+  const gap = Math.round((1 - price / estimate) * 100);
+  box.innerHTML = `
+    <div class="n-bars">
+      <div><span>Price</span><b>${formatPrice(price, stock)}</b><i style="width:${share(price)}"></i></div>
+      <div><span>Estimated value</span><b>${formatPrice(estimate, stock)}</b><i class="n-est" style="width:${share(estimate)}"><u style="width:${gap > 0 ? gap : 0}%"></u></i></div>
+    </div>
+    <p>${gap > 0 ? `The price is ${gap}% below the estimate.` : 'The price is at or above the estimate.'}${methods ? ` The estimate is the middle of ${methods} methods.` : ''}${scores.length > 1 ? ` Strongest score: ${scores[0][0]}. Weakest: ${scores[scores.length - 1][0]}.` : ''}</p>
+    ${warnings.length ? `<p class="n-warn"><strong>Check the data.</strong> For this company, ${warnings.join(', and ')}. Compare the figures with its latest report.</p>` : ''}
+    ${facts.length ? `<dl class="n-facts">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>` : ''}`;
+}
+
+// Country and sector menus list what is in the current list.
+function fillFilterMenus() {
+  [['countryFilter', 'country', 'All countries'], ['sectorFilter', 'sector', 'All sectors']].forEach(([id, key, label]) => {
+    const select = document.getElementById(id);
+    if (!select || select.tagName !== 'SELECT') return;
+    const values = [...new Set(allStocks.map(s => s[key]).filter(Boolean))].sort();
+    const signature = values.join('|');
+    if (select.dataset.signature === signature) return;
+    const keep = select.value;
+    select.dataset.signature = signature;
+    select.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${_escHtml(v)}">${_escHtml(v)}</option>`).join('');
+    select.value = values.includes(keep) ? keep : '';
+  });
+}
+
+function ratingDisplayLabel(decision) {
+  const key = String(decision || '').trim().toUpperCase();
+  return { BUY: 'Passed', WATCH: 'Watch', AVOID: 'Did not pass' }[key] || String(decision || '');
+}
+
+function shortCountryName(country) {
+  return { 'United States': 'US', 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' }[country] || country || '';
+}
+
 function renderTable(stocks) {
   _pagedStocks = stocks;
   // Update lane label above table
   const _llEl = document.getElementById('tableLaneLabel');
   if (_llEl) {
-    const _laneNames = { core: 'Core Picks', hybrid: 'Hybrid Pool' };
-    _llEl.textContent = _laneNames[normalizeDashboardLane(currentLaneMode)] || 'Core Picks';
+    const _laneNames = { core: 'Core list', hybrid: 'AI Hybrid list' };
+    _llEl.textContent = _laneNames[normalizeDashboardLane(currentLaneMode)] || 'Core list';
     _llEl.style.display = '';
   }
   const totalPages = Math.max(1, Math.ceil(stocks.length / PAGE_SIZE));
@@ -1924,11 +1987,11 @@ function renderTable(stocks) {
       document.getElementById('decisionFilter')?.value
     );
     const emptyMessage = (allStocks.length > 0 && hasActiveFilters)
-      ? 'No stocks match the current filter settings. Try adjusting your search, country, sector, or rating filter.'
-      : 'No research rows are available in the current batch. Please check the next scheduled refresh.';
+      ? 'No companies match these filters. Clear one to see more.'
+      : 'This list is empty right now. It is refreshed each weekday.';
     tbody.innerHTML = `
       <tr>
-        <td colspan="15" style="text-align:center; padding:40px; color:var(--text-secondary);">
+        <td colspan="11" class="d-empty">
           ${emptyMessage}
         </td>
       </tr>
@@ -1938,6 +2001,8 @@ function renderTable(stocks) {
 
   // Use profile subscription status, not missing fields
   const isFreeUser = userProfile && userProfile.subscription_status === 'free';
+  document.getElementById('stocksTable')?.classList.toggle('is-free', Boolean(isFreeUser));
+  document.getElementById('stocksTable')?.classList.toggle('same-rating', new Set(stocks.map(s => s.decision)).size < 2);
 
   pageStocks.forEach(stock => {
     const tr = document.createElement('tr');
@@ -1945,66 +2010,50 @@ function renderTable(stocks) {
     const tickerDisplay = getTickerDisplayParts(stock);
     const _ams = stock.added_at ? new Date(stock.added_at).getTime() : 0;
     const _rec = _ams > 0 ? (Date.now() - _ams < 86400000) : true;
-    const newBadgeHtml = (stock.is_new && isBuyDecision(stock.decision) && _rec) ? '<span class="badge badge-new ticker-new-badge">NEW</span>' : '';
+    const newBadgeHtml = (stock.is_new && isBuyDecision(stock.decision) && _rec) ? '<span class="badge badge-new ticker-new-badge">New</span>' : '';
+    const ratingLabel = stock.decision ? ratingDisplayLabel(stock.decision) : '';
+    const warnHtml = !isFreeUser && dataWarnings(stock).length ? `<span class="d-warn" title="Check data: ${_escHtml(dataWarnings(stock).join(', and '))}">!<span class="sr"> Check data</span></span>` : '';
+    const companyCellHtml = (action) => `
+        <td class="d-co" title="${_escHtml(stock.company_name || '')}">
+          <button type="button" class="ticker-insight-trigger" data-ticker="${_escHtml(stock.ticker)}" aria-label="View ${action} for ${_escHtml(stock.company_name || tickerDisplay.plain)}">
+            <b>${_escHtml(stock.company_name || tickerDisplay.main)}</b>
+          </button>${geminiBadgeHtml}${newBadgeHtml}
+          <small>${_escHtml([tickerDisplay.main, shortCountryName(stock.country), stock.sector].filter(Boolean).join(', '))}</small>${warnHtml}
+        </td>`;
     const geminiBadgeHtml = stock.gemini_selected ? '<span class="badge badge-ai-pick ticker-ai-badge" title="Selected by Gemini AI as a top high-conviction pick">★</span>' : '';
-    const riskScore = typeof stock.risk_score === 'number' ? stock.risk_score : null;
-    const riskBadgeHtml = '';
 
     if (isFreeUser) {
-      // Free user: Show only ticker, company, country, sector, then upgrade prompt
-      tr.innerHTML = `
-        <td>
-          <div class="ticker-cell">
-            <button type="button" class="ticker-insight-trigger" data-ticker="${_escHtml(stock.ticker)}" aria-label="View preview for ${_escHtml(tickerDisplay.plain)}">
-              <span class="ticker-label-main">${_escHtml(tickerDisplay.main)}</span>${tickerDisplay.secondary ? `<span class="ticker-label-secondary">(${_escHtml(tickerDisplay.secondary)})</span>` : ''}
-            </button>
-            ${geminiBadgeHtml}${newBadgeHtml}${riskBadgeHtml}
-          </div>
-        </td>
-        <td>${_escHtml(stock.company_name || '-')}</td>
-        <td>${_escHtml(stock.country || '-')}</td>
-        <td>${_escHtml(stock.sector || '-')}</td>
-        <td colspan="11" style="text-align:center; color:var(--text-secondary);">
-          <a href="pricing.html" style="color:var(--accent-green); font-weight:bold;">
-            Upgrade to Pro for full metrics &rarr;
-          </a>
+      // Free user: company and overall rating only, then a link to Pro
+      tr.innerHTML = `${companyCellHtml('preview')}
+        <td colspan="10" class="d-free">
+          <span class="d-lock">Price, estimate and scores are in Pro</span>
+          ${ratingLabel ? `<span class="badge ${decisionClass}">${_escHtml(ratingLabel)}</span>` : ''}
         </td>
       `;
     } else {
       const marketCapRaw = formatNumericDataValue(stock.market_cap);
       const confidenceRaw = formatNumericDataValue(stock.confidence);
-      const valueRaw = formatNumericDataValue(stock.value_score);
-      const qualityRaw = formatNumericDataValue(stock.quality_score);
-      const riskRaw = formatNumericDataValue(stock.risk_score);
-      const dipRaw = formatNumericDataValue(stock.dip_score);
       const currentPriceRaw = formatNumericDataValue(stock.current_price);
       const fairValueRaw = formatNumericDataValue(stock.fair_value);
       const discountRaw = formatNumericDataValue(stock.discount_pct);
       const discountValue = Number(stock.discount_pct);
-      const discountClassName = Number.isFinite(discountValue) && discountValue > 0 ? 'positive' : 'negative';
-      tr.innerHTML = `
-        <td>
-          <div class="ticker-cell">
-            <button type="button" class="ticker-insight-trigger" data-ticker="${_escHtml(stock.ticker)}" aria-label="View insight for ${_escHtml(tickerDisplay.plain)}">
-              <span class="ticker-label-main">${_escHtml(tickerDisplay.main)}</span>${tickerDisplay.secondary ? `<span class="ticker-label-secondary">(${_escHtml(tickerDisplay.secondary)})</span>` : ''}
-            </button>
-            ${geminiBadgeHtml}${newBadgeHtml}${riskBadgeHtml}
-          </div>
-        </td>
-        <td class="company-cell" title="${_escHtml(stock.company_name||'')}"><span class="cell-truncate">${_escHtml(truncate(stock.company_name||'-',22))}</span></td>
-        <td>${_escHtml(stock.country||'-')}</td>
-        <td class="sector-cell" title="${_escHtml(stock.sector||'')}"><span class="cell-truncate">${_escHtml(truncate(stock.sector||'-',16))}</span></td>
-        <td style="text-align:center;"><span class="badge ${decisionClass}">${_escHtml(stock.decision||'-')}</span></td>
-        <td data-value="${marketCapRaw}">${formatMarketCap(stock.market_cap, stock)}</td>
-        <td data-value="${confidenceRaw}">${stock.confidence != null ? stock.confidence.toFixed(1) + '%' : '-'}</td>
+      const hasGap = stock.discount_pct != null && Number.isFinite(discountValue);
+      const gapHtml = hasGap
+        ? `<span class="d-gap${discountValue > 0 ? '' : ' is-over'}"><i aria-hidden="true"><u style="width:${Math.max(4, Math.min(100, 100 - discountValue)).toFixed(0)}%"></u></i><b>${discountValue > 0 ? Math.round(discountValue) + '%' : Math.abs(Math.round(discountValue)) + '% above'}</b></span>`
+        : '-';
+      const priceText = formatPrice(stock.current_price, stock);
+      const estimateText = formatPrice(stock.fair_value, stock);
+      tr.innerHTML = `${companyCellHtml('insight')}
+        <td class="d-n" data-value="${currentPriceRaw}">${priceText}</td>
+        <td class="d-n" data-value="${fairValueRaw}">${estimateText}</td>
+        <td class="d-g" data-value="${discountRaw}">${gapHtml}<small class="d-m">${priceText} → ${estimateText}</small></td>
         ${scoreCell(stock.value_score)}
         ${scoreCell(stock.quality_score)}
         ${scoreCell(stock.risk_score)}
         ${scoreCell(stock.dip_score)}
-        <td data-value="${currentPriceRaw}">${formatPrice(stock.current_price,stock)}</td>
-        <td data-value="${fairValueRaw}">${formatPrice(stock.fair_value,stock)}</td>
-        <td class="${discountClassName}" data-value="${discountRaw}">${stock.discount_pct!=null?stock.discount_pct.toFixed(1)+'%':'-'}</td>
-
+        <td class="d-n" data-value="${confidenceRaw}">${stock.confidence != null ? Math.round(stock.confidence) + '%' : '-'}</td>
+        <td class="d-n" data-value="${marketCapRaw}">${formatMarketCap(stock.market_cap, stock)}</td>
+        <td class="d-r"><span class="badge ${decisionClass}">${_escHtml(ratingLabel || '-')}</span></td>
       `;
     }
 
@@ -2045,8 +2094,7 @@ function renderPaginationControls(totalCount) {
     'opacity:' + (prevOff ? '0.4' : '1') + ';">' +
     '\u00ab Prev</button>' +
     '<span style="color:var(--text-secondary);font-size:0.9em;">' +
-    pageStart + '\u2013' + pageEnd + ' of ' + totalCount + ' stocks' +
-    ' \u00b7 Page ' + (currentPage + 1) + ' of ' + totalPages +
+    pageStart + '\u2013' + pageEnd + ' of ' + totalCount + ' companies, page ' + (currentPage + 1) + ' of ' + totalPages +
     '</span>' +
     '<button onclick="goToPage(' + (currentPage + 1) + ')"' +
     (nextOff ? ' disabled' : '') +
@@ -2104,7 +2152,7 @@ function exportToCSV() {
     s.quality_score,
     s.risk_score,
     s.dip_score,
-    s.decision
+    ratingDisplayLabel(s.decision)
   ]);
 
   const csvContent = [
@@ -2549,6 +2597,15 @@ function setupExchangeGlobe(stocks) {
 // Filters and sorting
 // ============================================================
 function setupFilters() {
+  // Phones: show or hide the extra filters
+  const moreFilters = document.getElementById('moreFilters');
+  moreFilters?.addEventListener('click', () => {
+    const open = moreFilters.parentElement.classList.toggle('is-open');
+    moreFilters.setAttribute('aria-expanded', String(open));
+  });
+
+  document.getElementById('hideFlagged')?.addEventListener('change', applyFilters);
+
   // Search filter
   document.getElementById('searchInput')?.addEventListener('input', applyFilters);
   
@@ -2568,7 +2625,13 @@ function setupFilters() {
 function setupSorting() {
   const headers = document.querySelectorAll('#stocksTable th[data-sort]');
 
+  const sortSelect = document.getElementById('sortSelect');
+
   function updateSortIndicators() {
+    if (sortSelect) {
+      sortSelect.value = currentSortColumn;
+      if (sortSelect.selectedIndex < 0) sortSelect.value = '';
+    }
     headers.forEach(h => {
       const col = h.getAttribute('data-sort');
       if (col === currentSortColumn) {
@@ -2590,7 +2653,7 @@ function setupSorting() {
       currentSortDirection = currentSortDirection === 'desc' ? 'asc' : 'desc';
     } else {
       currentSortColumn = column;
-      currentSortDirection = 'desc';
+      currentSortDirection = ['company_name', 'decision'].includes(column) ? 'asc' : 'desc';
     }
 
     updateSortIndicators();
@@ -2610,6 +2673,20 @@ function setupSorting() {
       event.preventDefault();
       triggerSort(header);
     });
+  });
+
+  sortSelect?.addEventListener('change', () => {
+    if (!sortSelect.value) return;
+    currentSortColumn = sortSelect.value;
+    currentSortDirection = currentSortColumn === 'company_name' ? 'asc' : 'desc';
+    updateSortIndicators();
+    applyFilters();
+  });
+
+  // Clicking anywhere on a row opens the same note as the company name.
+  document.getElementById('stocksTableBody')?.addEventListener('click', event => {
+    if (event.target.closest('a, button') || String(window.getSelection?.() || '')) return;
+    event.target.closest('tr')?.querySelector('.ticker-insight-trigger')?.click();
   });
 
   updateSortIndicators();
@@ -2693,6 +2770,7 @@ function marketRegionRank(stock) {
 }
 
 function applyFilters() {
+  fillFilterMenus();
   let filtered = [...allStocks];
   const enforceChinaBottomForPaid = isPaidUserProfile() && normalizeDashboardLane(currentLaneMode) === 'core';
 
@@ -2744,6 +2822,17 @@ function applyFilters() {
     filtered = filtered.filter(s => s.decision === decisionFilter);
   }
 
+  // Optional: leave out companies with a source-data warning
+  const flaggedCount = allStocks.filter(s => dataWarnings(s).length).length;
+  const hideBox = document.getElementById('hideFlagged');
+  const hideRow = document.getElementById('hideFlaggedRow');
+  if (hideRow) hideRow.hidden = flaggedCount === 0 || !isPaidUserProfile();
+  const hideCount = document.getElementById('hideFlaggedCount');
+  if (hideCount) hideCount.textContent = flaggedCount;
+  if (hideBox?.checked && isPaidUserProfile()) {
+    filtered = filtered.filter(s => !dataWarnings(s).length);
+  }
+
   // Apply exchange filter from globe/chips
   if (selectedExchange) {
     filtered = filtered.filter(s => normalizeExchangeLabel(deriveExchangeLabel(s)) === selectedExchange);
@@ -2751,6 +2840,23 @@ function applyFilters() {
 
   // Apply sorting
   filtered.sort((a, b) => {
+    // A chosen column sorts the whole list. "region" keeps the grouped order below.
+    if (currentSortColumn !== 'region') {
+      const sortValue = row => currentSortColumn === 'market_cap' ? (row?.market_cap_usd ?? row?.market_cap) : row?.[currentSortColumn];
+      const x = sortValue(a);
+      const y = sortValue(b);
+      const xMissing = x == null || x === '';
+      const yMissing = y == null || y === '';
+      if (xMissing !== yMissing) return xMissing ? 1 : -1;
+      if (!xMissing) {
+        const nx = Number(x);
+        const ny = Number(y);
+        const delta = Number.isFinite(nx) && Number.isFinite(ny) ? nx - ny : String(x).localeCompare(String(y));
+        if (delta !== 0) return currentSortDirection === 'desc' ? -delta : delta;
+      }
+      return String(a?.ticker || '').localeCompare(String(b?.ticker || ''));
+    }
+
     // Region prioritization: USA -> UK -> Europe -> Australia for ALL lanes
     const regionDelta = marketRegionRank(a) - marketRegionRank(b);
     if (regionDelta !== 0) return regionDelta;
@@ -2833,7 +2939,7 @@ function formatPrice(value, stock = null) {
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return '-';
   const symbol = currencySymbolForStock(stock);
-  return `${symbol}${numeric.toFixed(2)}`;
+  return `${symbol}${numeric.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 // ============================================================
