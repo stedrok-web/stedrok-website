@@ -51,7 +51,7 @@
 .sh-mlabel b{display:block;color:var(--ink);font-size:1.45rem;font-weight:600;letter-spacing:-.025em}
 
 .sh-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;text-align:center}
-.sh-scores dt{color:var(--mist);font-size:.78rem;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center}
+.sh-scores dt{line-height:1.15;color:var(--mist);font-size:.78rem;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center}
 .sh-scores dd{font-size:1.35rem;font-weight:500;margin-top:3px}
 .sh-pass{border-radius:99px;background:rgba(114,211,166,.15);color:var(--leaf);padding:5px 14px;font-weight:600;font-size:.92rem}
 .sh-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:center}
@@ -85,7 +85,7 @@
 .sh-word{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:600;letter-spacing:.14em;padding-left:.14em}
 
 /* Scroll-driven layout, switched on by the script */
-.sh.is-live .sh-story{height:360vh;height:360svh;position:relative}
+.sh.is-live .sh-story{height:710vh;height:710svh;position:relative}
 .sh.is-live .sh-stage{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100svh - var(--top));overflow:hidden}
 .sh.is-live .sh-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sh.is-live .sh-scene{position:absolute;inset:0;padding:clamp(28px,5.5vh,64px) 20px clamp(20px,3vh,40px);gap:clamp(12px,3vh,32px)}
@@ -101,6 +101,8 @@
 .sh.is-live .sh-checks li{grid-area:1/1;overflow:hidden;padding-bottom:.1em}
 .sh.is-live .sh-checks li>span{gap:.5em;justify-content:center}
 .sh.is-live .sh-card,.sh.is-live .sh-mark,.sh.is-live .sh-fill{will-change:transform}
+.sh.is-live .sh-card{position:relative}
+.sh.is-live .sh-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(108deg,transparent calc(var(--gx,50%) - 26%),rgba(220,255,240,.085) var(--gx,50%),transparent calc(var(--gx,50%) + 26%))}
 .sh.is-live .sh-cta{height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;position:relative;justify-content:center;padding-block:24px}
 
 @media (max-width:600px){
@@ -159,3 +161,41 @@
   .sh .sh-card{padding:16px}
 }
 @media (max-width:1100px){.sh{--fold:68px}}
+
+/* reviewers' fixes */
+.sh-line>span{padding-inline:.06em}
+.sh-small,.sh-meta{text-wrap:balance}
+.sh.is-live .sh-intro{z-index:2}                                  /* the first two buttons must be clickable */
+.sh.is-live .sh-s2,.sh.is-live .sh-s3{padding-bottom:clamp(28px,5.5vh,64px)}
+.sh-figs dd{font-size:clamp(1.3rem,4.4vw,2rem)}
+@media (max-width:600px){
+  .sh .sh-figs{gap:6px;grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .sh .sh-figs dt{white-space:nowrap;font-size:.74rem}
+  .sh .sh-figs dd{font-size:clamp(1.05rem,4.6vw,1.45rem)}
+}
+@media (max-width:359px){
+  .sh .sh-figs dd{font-size:1rem}
+  .sh .sh-figs dt{font-size:.66rem}
+  .sh .sh-sample{white-space:nowrap;font-size:.66rem}
+  .sh .sh-scores dt{font-size:.66rem}
+}
+@media (max-height:740px){
+  .sh.is-live .sh-s2,.sh.is-live .sh-s3{gap:28px;padding-bottom:20px}
+}
+@media (max-height:740px) and (min-width:601px){
+  .sh.is-live .sh-card{padding:22px 36px}
+}
+@media (max-height:559px) and (orientation:landscape){
+  .sh-scene{padding-top:40px;gap:20px}
+  .sh .sh-s1 .sh-title{font-size:2.6rem}
+}
+@media (min-width:1900px) and (min-height:900px){
+  .sh .sh-card{width:min(880px,100%);padding:56px}
+  .sh .sh-title,.sh.is-live .sh-s1 .sh-title{font-size:7.5rem}
+  .sh .sh-figs dd{font-size:2.8rem}
+  .sh .sh-figs dt,.sh .sh-scores dt,.sh .sh-meta,.sh .sh-sample{font-size:1.05rem}
+  .sh .sh-scores dd{font-size:1.8rem}
+  .sh.is-live .sh-s1 .sh-title .sh-kw,.sh .sh-intro .sh-lede{font-size:1.45rem}
+  .sh .sh-small{font-size:1.05rem}
+  .sh .sh-intro a.sh-btn{font-size:1.2rem;min-height:56px;padding:0 30px}
+}

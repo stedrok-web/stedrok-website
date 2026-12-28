@@ -26,7 +26,9 @@
 
   /* ---------- where things happen, as a share of the scroll (0 to 1) ---------- */
   var WAVES = [[0.035, 0.115], [0.115, 0.195], [0.195, 0.275], [0.275, 0.35]];
-  var GAP_AT = 0.385, NOISE_AT = 0.615, FOLD = [0.69, 0.805], CARD_AT = 0.81, CTA_AT = 0.925;
+  var GAP_AT = 0.385, NOISE_AT = 0.615, FOLD = [0.69, 0.795], CARD_AT = 0.772, CTA_AT = 0.925;
+  // stretches of the timeline that get extra scrolling: [from, to, extra screens] - the gap card, the figures, the result
+  var HOLDS = [[0.108, 0.115, 0.22], [0.188, 0.195, 0.22], [0.268, 0.275, 0.22], [0.343, 0.35, 0.16], [0.5, 0.545, 0.8], [0.645, 0.69, 1.2], [0.86, 0.9, 0.7]];
   var KEEP = [5000, 1700, 560, 150, 7];          // dots left after each check
   var SHRINK = [1, 0.83, 0.66, 0.52, 0.4];       // each glass level is narrower
   var SIZE = [1.15, 1.55, 2.3, 3.4, 6];
@@ -52,26 +54,27 @@
     return actor(slot, enter, 0.24, function (v, leaving) {
       spans.forEach(function (s, i) {
         var e = out(clamp(v * (1 + 0.22 * (spans.length - 1)) - 0.22 * i));
-        s.style.transform = 'translate3d(0,' + ((leaving ? -1 : 1) * (1 - e) * 115).toFixed(2) + '%,0)';
+        s.style.transformOrigin = '50% 100%';
+        s.style.transform = e >= 1 ? 'none' : 'perspective(700px) translate3d(0,' + ((leaving ? -1 : 1) * (1 - e) * 115).toFixed(2) + '%,0) rotateX(' + ((leaving ? 1 : -1) * (1 - e) * 68).toFixed(1) + 'deg)';
       });
     });
   }
   function riseActor(slot, box, inner, enter) {
-    return actor(slot, enter, 0.16, function (v, leaving) {
-      inner.style.transform = 'translate3d(0,' + ((leaving ? -1 : 1) * (1 - out(v)) * 115).toFixed(2) + '%,0)';
+    return actor(slot, enter, 0.09, function (v, leaving) {
+      var q = 1 - out(v);
+      inner.style.transform = q <= 0 ? 'none' : 'perspective(600px) translate3d(0,' + ((leaving ? -1 : 1) * q * 115).toFixed(2) + '%,0) rotateX(' + ((leaving ? 1 : -1) * q * 62).toFixed(1) + 'deg)';
       box.style.visibility = v > 0 ? 'visible' : 'hidden';
     });
   }
   /* a card opens from a single point, and closes back into it: no see-through fade */
   var boxes = {};
   function cardActor(card, key) {
-    return actor(bodies, 0.85, 0.3, function (v) {
+    return actor(bodies, 0.42, 0.22, function (v) {
       var b = boxes[key]; if (!b) return;
       var e = ease(v), x = b.ax - b.x, y = b.ay - b.y;
       var full = Math.sqrt(Math.pow(Math.max(x, b.w - x), 2) + Math.pow(Math.max(y, b.h - y), 2)) + 130;
       var r = lerp(0, full, e);
       card.style.clipPath = v >= 1 ? 'none' : 'circle(' + r.toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
-      card.style.transform = 'translate3d(0,' + ((1 - out(v)) * 14).toFixed(2) + 'px,0) scale(' + (0.965 + 0.035 * out(v)).toFixed(4) + ')';
       var words = seg(v, 0.38, 0.62);
       for (var i = 0; i < card.children.length; i++) card.children[i].style.opacity = words.toFixed(3);
     });
@@ -82,20 +85,21 @@
   var T3 = lineActor(titles, $('.sh-title', s3), 0.65);
   var T4 = lineActor(titles, $('.sh-title', cta), 0.8);
   var lede = riseActor(caps, $('.sh-intro', s1), $('.sh-intro>div', s1), 0.5);
-  var checks = $$('.sh-checks li').map(function (li) { return riseActor(caps, li, li.firstElementChild, 0.45); });
+  var checks = $$('.sh-checks li').map(function (li) { return riseActor(caps, li, li.firstElementChild, 0.22); });
   var rest = $('.sh-rest');
   var REST = actor([], 0.8, 0.2, function (v) {
     var e = out(clamp(v * 1.4 - 0.4));
     rest.style.clipPath = v >= 1 ? 'none' : 'inset(-10% -10% ' + ((1 - e) * 110 - 10 * e).toFixed(1) + '% -10%)';
-    rest.style.transform = 'translate3d(0,' + ((1 - e) * 26).toFixed(2) + 'px,0)';
+    rest.style.transform = e >= 1 ? 'none' : 'perspective(900px) translate3d(0,' + ((1 - e) * 26).toFixed(2) + 'px,0) rotateX(' + ((1 - e) * -22).toFixed(1) + 'deg)';
   });
-  var brand = null, tip = $('.sh-tip'), mountain = $('.sh-mountain'), trend = $('.sh-trend'), star = $('.sh-star'), word = $('.sh-word');
+  var logoBox = $('.sh-logo'), brand = null, tip = $('.sh-tip'), mountain = $('.sh-mountain'), trend = $('.sh-trend'), star = $('.sh-star'), word = $('.sh-word');
   var B = actor([], 0.6, 0.2, function (v) {
     if (brand) brand.style.clipPath = v >= 1 ? 'none' : 'inset(0 ' + ((1 - ease(v)) * 100).toFixed(1) + '% 0 0)';
   });
   var CLIMB = [[53, 236], [107, 201], [123, 209], [171, 155], [208, 182], [236, 138], [294, 47], [304, 36]];
   var LOGO = actor([], 1.7, 0.25, function (v) {
     var up = out(seg(v, 0, 0.4)), run = ease(seg(v, 0.2, 0.74)), pop = seg(v, 0.72, 0.95), name = out(seg(v, 0.6, 1));
+    logoBox.style.transform = v >= 1 ? 'none' : 'perspective(700px) rotateY(' + ((1 - out(v)) * -58).toFixed(1) + 'deg) rotateX(' + ((1 - out(v)) * 16).toFixed(1) + 'deg)';
     mountain.style.clipPath = v >= 1 ? 'none' : 'inset(' + ((1 - up) * 100).toFixed(1) + '% 0 0 0)';
     trend.style.clipPath = v >= 1 || run >= 1 ? 'none' : 'inset(-10% ' + (100 - (53 + 251 * run) / 4.2).toFixed(1) + '% -10% 0)';
     trend.style.visibility = v > 0.12 ? '' : 'hidden';          // no stray line end before the climb starts
@@ -109,7 +113,7 @@
     tip.setAttribute('cy', lerp(p0[1], p1[1], clamp((x - p0[0]) / (p1[0] - p0[0]))).toFixed(1));
     tip.setAttribute('r', (17 * seg(v, 0.12, 0.24) * (1 - seg(v, 0.74, 0.84))).toFixed(1));
   });
-  var F = actor(bodies, 0.5, 0.34, function () {});   // the funnel (drawn on canvas)
+  var F = actor(bodies, 0.5, 0.24, function () {});   // the funnel (drawn on canvas)
   var C2 = cardActor(card2, 'two');
   var N = actor(bodies, 0.45, 0.25, function () {});  // the wall of figures
   var C3 = cardActor(card3, 'three');
@@ -123,7 +127,7 @@
     titles.forEach(function (a) { a.want = a === t; });
     caps.forEach(function (a) { a.want = a === c; });
     bodies.forEach(function (a) { a.want = a === b; });
-    REST.want = LOGO.want = p >= CTA_AT;
+    REST.want = LOGO.want = p >= CTA_AT && C3.v === 0;   // never on top of the card
     B.want = p < CTA_AT;
   }
   function direct(p, dt, instant) {
@@ -134,14 +138,14 @@
       slot.forEach(function (a) {
         var to = a.want ? 1 : 0;
         if (instant) a.v = to;
-        else if (a.want) { if (free) { a.leaving = false; a.v = Math.min(1, a.v + dt / a.enter); } }
+        else if (a.want) { if ((free || (a === C3 && p > 0.772 && C2.v === 0)) && !(a === C3 && LOGO.v > 0)) { a.leaving = false; a.v = Math.min(1, a.v + dt / a.enter); } }
         else if (a.v > 0) { a.leaving = true; a.v = Math.max(0, a.v - dt / a.leave); }
         if (a.v !== to) busy = true;
       });
     });
-    var to = p >= GAP_AT + 0.02 && p < NOISE_AT && C2.v > 0.7 ? 1 : p >= NOISE_AT ? (C2.v > 0 ? open : 0) : 0;
+    var to = p >= GAP_AT + 0.02 && p < NOISE_AT && C2.v > 0.35 ? 1 : p >= NOISE_AT && C2.v > 0 ? 1 : 0;
     if (instant) open = p >= GAP_AT + 0.02 && p < NOISE_AT ? 1 : 0;
-    else if (open < to) open = Math.min(to, open + dt / 1.5);
+    else if (open < to) open = p >= NOISE_AT ? 1 : Math.min(to, open + dt / 0.75);   // never leaves showing a half-counted figure
     else if (open > to) open = Math.max(to, open - dt / 0.4);
     if (C2.want && open !== 1) busy = true;
     everyone.forEach(function (a) { a.apply(a.v, a.leaving); });
@@ -187,22 +191,38 @@
   function buildNoise() {
     var R = rng(90125), head = offset($('.sh-title', s3)), font = getComputedStyle(root).fontFamily;
     var body = { y: head.y + head.h + 8 }; body.h = H - body.y - 16;   // everything under the headline
-    var small = W < 600 ? 0.82 : 1;
+    var small = W < 600 ? 0.78 : 1;
+    var lead = ['ROIC ', 'ROE ', 'P/E ', 'EV/EBITDA ', 'D/E ', 'FCF ', 'P/B ', 'PEG ', 'RSI ', 'Z '], n0 = 0;   // the big ones: each metric once before any repeats
     var kinds = ['P/E ', 'P/B ', 'ROE ', 'ROIC ', 'D/E ', 'PEG ', 'RSI ', 'FCF ', 'Z ', 'EV/EBITDA '];
-    var area = Math.min(1.25, W * body.h / 700000);
-    var layers = [{ n: 90, size: 11, alpha: 0.24, soft: 3, pace: 30 }, { n: 34, size: 17, alpha: 0.34, soft: 1.8, pace: 90 }, { n: 11, size: 30, alpha: 0.58, soft: 1, pace: 190 }];
+    var area = Math.min(1.25, W * body.h / 600000);
+    var layers = [{ n: 12, size: 30, alpha: 1, soft: 1, pace: 80 }, { n: 36, size: 19, alpha: 0.78, soft: 1, pace: 66 }, { n: 70, size: 13.5, alpha: 0.52, soft: 1, pace: 52 }];   // nearest first, so it gets room
     var placed = [];
     noise = [];
+    var card3At = offset(card3); mid = { x: W / 2, y: card3At.y + card3At.h / 2 };
+    var big = W >= 1900 && H >= 900 ? 1.35 : 1;
     layers.forEach(function (L) {
-      L.size *= small;
-      var want = Math.round(L.n * Math.max(0.45, area)), made = 0, tries = 0;
+      L.size *= small * big;
+      var want = Math.round(L.n * Math.max(W < 600 ? 0.8 : 0.6, area)), made = 0, tries = 0;
       while (made < want && tries++ < 3000) {
         var turn = R() * 6.2832, far = Math.pow(R(), 0.62);      // denser in the middle, thinning out
-        var x = W / 2 + Math.cos(turn) * far * Math.min(W * 0.5 - L.size * 3.3, 660), y = body.y + body.h / 2 + Math.sin(turn) * far * body.h * 0.52, near = L.size * 3.1;
-        if (placed.some(function (q) { return Math.abs(q.x - x) < (near + q.near) * 0.9 && Math.abs(q.y - y) < (near + q.near) * 0.3; })) continue;
+        var top = body.y + 44 + L.size + L.pace * 0.44, foot = body.y + body.h - L.size;
+        var x = W / 2 + Math.cos(turn) * far * Math.min(W * 0.5 - L.size * 3.3, big > 1 ? Math.min(W * 0.36, 1000) : 660), y = (top + foot) / 2 + Math.sin(turn) * far * (foot - top) * 0.52, near = L.size * 3.1;
         var kind = kinds[R() * kinds.length | 0], text;
-        if (R() < 0.12) text = null;
+        if (L.alpha === 1) kind = lead[n0 % lead.length];
+        if (L.alpha < 1 && R() < 0.1) text = null;
         else text = kind + (kind === 'RSI ' ? (20 + R() * 60).toFixed(0) : kind === 'ROE ' || kind === 'ROIC ' || kind === 'FCF ' ? (R() * 30).toFixed(1) + '%' : (R() * (kind === 'P/E ' ? 40 : 6)).toFixed(2));
+        ctx.font = L.size + 'px ' + font;
+        var half = (text ? ctx.measureText(text).width : L.size * 5) / 2;
+        var side = Math.max(30, W * 0.06); x = Math.max(side + half, Math.min(W - side - half, x));
+        var z = (L.alpha === 1 ? 80 : L.alpha > 0.6 ? 0 : -100) + (R() - 0.5) * 30;
+        var seen = [[-0.14, 0], [-0.07, 0.11], [0.02, 0.21]].map(function (view) {   // as the camera will show it: [swing, drift]
+          var lens = 1100, X = (x - W / 2) * (lens - z) / lens, cs = Math.cos(view[0]), sn = Math.sin(view[0]), k = lens / (lens - (-X * sn + z * cs));
+          var mY = mid.y, dy = y - view[1] * L.pace * 2 - mY;
+          return { x: W / 2 + (X * cs + z * sn) * k, y: mY + dy * k * (lens - z) / lens, half: half * k, size: L.size * k };
+        });
+        if (seen.some(function (a) { return a.x - a.half < 10 || a.x + a.half > W - 10; })) continue;
+        if (placed.some(function (q) { return seen.some(function (a, i) { var b = q[i]; return Math.abs(a.x - b.x) < a.half + b.half + 8 && Math.abs(a.y - b.y) < (a.size + b.size) * 0.7; }); })) continue;
+        if (L.alpha === 1) n0++;
         var w = L.size * 9, h = L.size * 1.8;
         var sharp = document.createElement('canvas'); sharp.width = w * dpr; sharp.height = h * dpr;
         var g = sharp.getContext('2d'); g.scale(dpr, dpr);
@@ -218,10 +238,11 @@
           img = document.createElement('canvas'); img.width = Math.ceil(sharp.width / L.soft); img.height = Math.ceil(sharp.height / L.soft);
           var s = img.getContext('2d'); s.imageSmoothingQuality = 'high'; s.drawImage(sharp, 0, 0, img.width, img.height);
         }
-        placed.push({ x: x, y: y, near: near }); made++;
-        noise.push({ img: img, x: x, y: y, w: w, h: h, alpha: L.alpha, pace: L.pace });
+        placed.push(seen); made++;
+        noise.push({ img: img, x: x, y: y, z: z, w: w, h: h, alpha: L.alpha, pace: L.pace });
       }
     });
+    noise.reverse();                                             // paint the far ones first
     var cardAt = offset(card3);
     mid = { x: W / 2, y: cardAt.y + cardAt.h / 2 };
     boxes.noiseTop = body.y;
@@ -230,10 +251,10 @@
   function measure() {
     var f = offset(field), c = offset(captions), title = offset($('.sh-title', s1));
     var room = c.y + c.h - f.y - (W < 600 ? 96 : 104);          // height left for the funnel above its caption
-    var R = Math.min(W * 0.465, 500, room * 1.2);
+    var R = Math.min(W * 0.465, W >= 1900 ? 680 : 500, room * 1.2);
     var tilt = Math.max(0.36, Math.min(0.8, room * 0.82 / (2 * R)));
-    var above = offset($('.sh-intro', s1)).y - f.y - 8;           // space over the paragraph and buttons
-    geo = { cx: W / 2, cy: f.y + room / 2 + 6, cy0: f.y + Math.max(40, above) / 2, s0: Math.max(0.3, Math.min(1, above / (2 * R * tilt * 1.2))), R: R, tilt: tilt, gap: Math.max(R * tilt * 1.2, 150), top: title.y + title.h, capY: c.y };
+    var introY = offset($('.sh-intro', s1)).y, above = introY - f.y - 8;           // space over the paragraph and buttons
+    geo = { introY: introY, cx: W / 2, cy: f.y + room / 2 + 6, cy0: f.y + Math.max(40, above) / 2, s0: Math.max(0.3, Math.min(1, above / (2 * R * tilt * 1.2))), R: R, tilt: tilt, gap: Math.max(R * tilt * 1.2, 150), top: title.y + title.h, capY: c.y };
     var two = offset(card2), three = offset(card3);
     boxes.two = { x: two.x, y: two.y, w: two.w, h: two.h, ax: geo.cx, ay: Math.min(two.y + two.h - 40, Math.max(two.y + 40, geo.cy)) };
     boxes.three = { x: three.x, y: three.y, w: three.w, h: three.h, ax: W / 2, ay: three.y + three.h / 2 };
@@ -327,17 +348,37 @@
 
   function drawNoise(p) {
     var v = N.v; if (v <= 0) return;
-    var c = seg(p, FOLD[0], FOLD[1]), drift = (p - NOISE_AT) * -1;
+    var c = seg(p, FOLD[0], FOLD[1]), drift = -((p - NOISE_AT) + 0.14 * seg(p, 0.645, 0.69));   // keeps moving while it is held
     var reach = Math.sqrt(mid.x * mid.x + 90000);
+    var swing = lerp(-0.14, 0.1, seg((p - NOISE_AT) + 0.14 * seg(p, 0.645, 0.69), 0, 0.3)), cs = Math.cos(swing), sn = Math.sin(swing), lens = 1100, dolly = (1 - out(v)) * 700;
     for (var i = 0; i < noise.length; i++) {
       var n = noise[i], dx = n.x - mid.x, y0 = n.y + drift * n.pace * 2, dy = y0 - mid.y;
       var far = clamp(Math.sqrt(dx * dx + dy * dy) / reach);
       var t = ease(clamp(c * 1.45 - far * 0.45));
       var a = n.alpha * out(v) * (1 - t * t * t); if (a <= 0.01) continue;
-      var k = lerp(1, 0.08, t), x = mid.x + dx * (1 - t) * (0.94 + 0.06 * out(v)), y = mid.y + dy * (1 - t);
+      var X = dx * (lens - n.z) / lens, depth = -X * sn + n.z * cs - dolly - t * 500, s = lens / (lens - depth);   // perspective
+      var px = (X * cs + n.z * sn) * s, py = dy * s * (lens - n.z) / lens, spin = t * t * 1.6, c1 = Math.cos(spin), s1n = Math.sin(spin);
+      var k = lerp(1, 0.08, t) * s, x = mid.x + (px * c1 - py * s1n) * (1 - t), y = mid.y + (px * s1n + py * c1) * (1 - t);
       ctx.globalAlpha = a; ctx.drawImage(n.img, x - n.w * k / 2, y - n.h * k / 2, n.w * k, n.h * k);
     }
     ctx.globalAlpha = 1;
+  }
+
+  /* a card floats in space: it swings in from a tilt, keeps turning slowly as you scroll,
+     and what is printed on it sits at slightly different depths */
+  function float(actorOf, card, p, from, to, hold) {
+    var v = actorOf.v; if (v <= 0) return;
+    var q = 1 - out(v), t = 0.25 * seg(p, from, to) + 0.75 * seg(p, hold[0] - 0.02, hold[1] + 0.01), m = W < 900 ? 0.5 : 1, ry = (lerp(-11, 11, t) - q * 24) * m, rx = lerp(6, -4, t) + q * 30;
+    card.style.transform = 'perspective(1100px) translate3d(0,' + (q * 34).toFixed(1) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + (0.94 + 0.06 * out(v)).toFixed(4) + ')';
+    var key = Math.round(rx) + ',' + Math.round(ry);
+    if (card.getAttribute('data-tilt') === key && card.style.boxShadow) return;
+    card.setAttribute('data-tilt', key); rx = Math.round(rx); ry = Math.round(ry); t = Math.round(t * 24) / 24;
+    card.style.boxShadow = (-ry * 2.2).toFixed(1) + 'px ' + (30 + rx * 1.6).toFixed(1) + 'px 70px rgba(0,0,0,.55), ' + (-ry * 0.45).toFixed(1) + 'px ' + (rx * 0.5 + 3).toFixed(1) + 'px 0 rgba(118,190,160,.16)';   // the lit edge gives it thickness
+    card.style.setProperty('--gx', (15 + 70 * t).toFixed(1) + '%');          // a reflection that travels across the glass
+    for (var i = 0; i < card.children.length; i++) {
+      var depth = [0.35, 1, 0.75, 0.5, 0.3][Math.min(i, 4)];
+      card.children[i].style.transform = 'translate3d(' + (ry * depth * 0.7).toFixed(2) + 'px,' + (-rx * depth * 0.6).toFixed(2) + 'px,0)';
+    }
   }
 
   /* the bright edge of a card as it opens or closes */
@@ -369,31 +410,45 @@
       captions.style.transform = 'translate3d(0,' + (y - geo.capY).toFixed(1) + 'px,0)';   // caption stays with the action
       if (p < GAP_AT) erase(y + 4, y - 26);              // panes rising from below never cross the words
       erase(geo.top + 2, geo.top + 62);                  // nor slide under the headline
+      if (lede.v > 0.5 && p > 0.02) erase(geo.introY + 2, geo.introY - 16);   // nor over the opening paragraph
     }
+    float(C2, card2, p, GAP_AT, NOISE_AT, HOLDS[4]); float(C3, card3, p, CARD_AT, CTA_AT, HOLDS[6]);
     drawNoise(p);
     if (N.v > 0) erase(boxes.noiseTop - 6, boxes.noiseTop + 56);
     drawRing(C2, boxes.two); drawRing(C3, boxes.three);
 
-    var a1 = lerp(MID, START, ease(open)), b1 = lerp(MID, END, ease(open)), gw = gap.offsetWidth;
+    var a1 = lerp(MID, START, out(open)), b1 = lerp(MID, END, out(open));
     mP.style.transform = 'translate3d(' + ((a1 - START) * gw).toFixed(2) + 'px,0,0)';
     mE.style.transform = 'translate3d(' + ((b1 - END) * gw).toFixed(2) + 'px,0,0)';
-    fill.style.transform = 'scaleX(' + ease(open).toFixed(4) + ')';
-    labels[0].style.opacity = labels[1].style.opacity = seg(open, 0.3, 0.75).toFixed(3);
-    var shown = Math.round(discount * ease(open)) + '%';
+    fill.style.transform = 'scaleX(' + out(open).toFixed(4) + ')';
+    labels[0].style.opacity = labels[1].style.opacity = seg(open, 0.3, 0.6).toFixed(3);
+    var shown = Math.round(discount * out(open)) + '%';
     if (pct.textContent !== shown) pct.textContent = shown;
   }
 
   /* ---------- wiring ---------- */
-  var live = false, current = 0, raf = 0, last = 0, lastClock = 0, born = 0;
+  var gw = 0, live = false, current = 0, raf = 0, last = 0, lastClock = 0, born = 0;
   function clock() {
     var t = root.getAttribute('data-time');          // lets a recorder step time by hand
     return t !== null ? +t : (performance.now() - born) / 1000;
   }
   function progress() {
     var r = story.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0;
-    return clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight));
+    var all = Math.max(1, r.height - stage.offsetHeight), h = stage.offsetHeight, extra = 0, i;
+    for (i = 0; i < HOLDS.length; i++) extra += HOLDS[i][2] * h;
+    var rest = Math.max(1, all - extra), u = clamp((top - r.top) / all) * all;    // rest = the timeline without the extras
+    var p0 = 0, u0 = 0;
+    for (i = 0; i < HOLDS.length; i++) {
+      var from = HOLDS[i][0], to = HOLDS[i][1], lead = (from - p0) * rest, len = (to - from) * rest + HOLDS[i][2] * h;
+      if (u < u0 + lead) break;
+      u0 += lead; p0 = from;
+      if (u < u0 + len) return from + (u - u0) / len * (to - from);
+      u0 += len; p0 = to;
+    }
+    return clamp(p0 + (u - u0) / rest);
   }
   function frame(now) {
+    if (!live) { raf = 0; last = 0; return; }       // a frame queued before the layout changed must not hide things again
     var stepped = root.getAttribute('data-time') !== null;
     var dtReal = Math.min(50, now - (last || now - 16)); last = now;
     var time = clock(), dt = Math.max(0, Math.min(0.1, time - lastClock)); lastClock = time;
@@ -415,13 +470,18 @@
 
   function reset() {
     $$('[style]').forEach(function (el) {
-      ['transform', 'clipPath', 'visibility', 'opacity'].forEach(function (p) { el.style[p] = ''; });
+      ['transform', 'clipPath', 'visibility', 'opacity', 'boxShadow', 'transformOrigin'].forEach(function (p) { el.style[p] = ''; });
     });
     pct.textContent = discount + '%';
   }
+  var allowed, allowedAt = -1;
+  function tallEnough() {
+    if (window.innerWidth !== allowedAt || !window.matchMedia('(pointer: coarse)').matches) { allowedAt = window.innerWidth; allowed = tall.matches; }
+    return allowed;
+  }
   function layout() {
     var was = live;
-    live = !reduce.matches && tall.matches;
+    live = !reduce.matches && tallEnough();
     root.classList.toggle('is-live', live);
     if (!live) { if (was) reset(); return; }
     if (was) reset();
@@ -431,6 +491,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gap.style.setProperty('--a', START); gap.style.setProperty('--b', END);
+    gw = gap.offsetWidth;
     fill.style.transformOrigin = '50% 50%';
     measure(); buildDots(); buildNoise();
     if (!born) born = performance.now();
@@ -440,15 +501,15 @@
     wake();
   }
 
-  var lastW = 0, lastH = 0, timer;
+  var timer;
   function resized() {
-    if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) return; // mobile toolbars
-    lastW = window.innerWidth; lastH = window.innerHeight;
+    if (live && stage.clientWidth === W && stage.clientHeight === H) return;       // mobile toolbars don't change the stage
     clearTimeout(timer); timer = setTimeout(layout, 120);
   }
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', resized);
   if (reduce.addEventListener) { reduce.addEventListener('change', layout); tall.addEventListener('change', layout); }
-  lastW = window.innerWidth; lastH = window.innerHeight;
+  window.addEventListener('pageshow', wake);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout); else layout();
 })();
