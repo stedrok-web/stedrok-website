@@ -1,0 +1,161 @@
+/* Home page hero animation. Script: js/hero-animation.js */
+.sh{
+  --bg:#07140f; --ink:#f2f7f4; --mist:#9db5aa; --line:rgba(214,235,224,.14);
+  --leaf:#72d3a6; --sand:#e8d6a8;
+  --top:0px; /* set to your header height if the header is sticky */
+  position:relative; background:var(--bg); color:var(--ink); line-height:1.4;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; text-align:center;
+}
+.sh *,.sh *::before,.sh *::after{box-sizing:border-box}
+.sh :where(h1,h2,p,ol,dl,dd,figure){margin:0;padding:0}
+.sh .sh-title{font-size:clamp(2.6rem,7.6vw,6.25rem);line-height:1;letter-spacing:-.048em;font-weight:600;color:var(--ink);margin-inline:auto;font-family:inherit;max-width:100%}
+.sh-line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.16em;text-wrap:balance}
+.sh-line>span{display:block;padding-bottom:.06em;background:linear-gradient(180deg,#fff 35%,#b4d2c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (forced-colors:active){.sh-line>span{background:none;color:CanvasText}}
+.sh a.sh-skip{position:absolute;left:-9999px;top:12px;z-index:5;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.sh a.sh-skip:focus{left:12px}
+
+/* Static layout: what shows without JavaScript and with reduced motion */
+.sh-scene{padding:96px 20px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.sh-canvas{display:none}
+.sh-lede{color:var(--mist);font-size:clamp(1.05rem,1.8vw,1.35rem);max-width:30em;margin-inline:auto;text-wrap:balance}
+.sh-handful{width:min(360px,100%);height:auto;fill:var(--leaf)}
+.sh-captions{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sh-checks{list-style:none;display:grid;gap:12px;text-align:left;font-size:clamp(1rem,1.5vw,1.15rem)}
+.sh-checks li>span{display:flex;align-items:center;gap:12px}
+.sh-checks svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.sh-body{width:100%;display:flex;justify-content:center}
+.sh-card{width:min(680px,100%);border-radius:36px;padding:clamp(24px,4vw,48px);text-align:left;
+  background:radial-gradient(120% 90% at 20% 0%,rgba(190,240,218,.11),transparent 55%),linear-gradient(180deg,#112b21,#0b1f18);
+  box-shadow:inset 0 1px 0 rgba(240,255,248,.2),inset 0 0 0 1px rgba(214,240,228,.07),0 60px 100px -50px rgba(0,0,0,.9)}
+.sh-co{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sh-name{font-size:1.3rem;font-weight:600;letter-spacing:-.015em}
+.sh-tick{color:var(--mist);font-size:.95rem;display:flex;gap:10px;align-items:center;margin-top:4px}
+.sh-chip{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--ink);font-size:.82rem}
+.sh-sample{color:var(--sand);font-size:.86rem;text-align:right}
+.sh-big{display:block;text-align:center;margin:clamp(4px,2vh,20px) 0 0}
+.sh-big b{display:block;font-size:clamp(4.6rem,11vw,8rem);line-height:1.02;letter-spacing:-.06em;font-weight:600;
+  background:linear-gradient(180deg,#b9f1d6 20%,#5cc795);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (forced-colors:active){.sh-big b{background:none;color:CanvasText}}
+.sh-big span{color:var(--mist);font-size:1.1rem}
+
+.sh-gap{position:relative;height:96px;margin-top:20px}
+.sh-fill{position:absolute;top:19px;height:3px;border-radius:3px;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);background:linear-gradient(90deg,rgba(114,211,166,.9),rgba(114,211,166,.16),rgba(114,211,166,.9))}
+.sh-mark{position:absolute;top:0;bottom:0;width:0}
+.sh-mark i{position:absolute;top:13px;left:-8px;width:16px;height:16px;border-radius:50%;background:var(--leaf)}
+.sh-mark.is-price{left:calc(var(--a)*100%)}
+.sh-mark.is-est{left:calc(var(--b)*100%)}
+.sh-mark.is-est i{background:#0e251c;border:2px solid var(--leaf)}
+.sh-mlabel{position:absolute;top:42px;left:0;transform:translateX(-50%);white-space:nowrap;text-align:center;color:var(--mist);font-size:.9rem}
+.sh-mlabel b{display:block;color:var(--ink);font-size:1.45rem;font-weight:600;letter-spacing:-.025em}
+
+.sh-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;text-align:center}
+.sh-scores dt{color:var(--mist);font-size:.78rem;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center}
+.sh-scores dd{font-size:1.35rem;font-weight:500;margin-top:3px}
+.sh-pass{border-radius:99px;background:rgba(114,211,166,.15);color:var(--leaf);padding:5px 14px;font-weight:600;font-size:.92rem}
+.sh-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:center}
+.sh-figs dt{color:var(--mist);font-size:.82rem}
+.sh-figs dd{font-size:clamp(1.3rem,4.4vw,2.4rem);font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.sh-figs .is-disc dd{color:var(--leaf)}
+.sh-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:36px;color:var(--mist);font-size:.8rem;text-align:center}
+.sh-meta+.sh-meta{margin-top:8px}
+.sh-warn{display:flex;align-items:center;gap:7px}
+.sh-warn::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--leaf)}
+/* If an example has a data warning, add class "has-warning" to .sh-warn */
+.sh-warn.has-warning{color:var(--sand)}
+.sh-warn.has-warning::before{border-color:var(--sand);background:var(--sand)}
+
+.sh-cta{padding:clamp(96px,18vh,180px) 20px clamp(72px,12vh,120px);display:flex;flex-direction:column;align-items:center;gap:24px}
+.sh-rest{display:flex;flex-direction:column;align-items:center;gap:24px}
+.sh-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+.sh a.sh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;font-weight:600;text-decoration:none;font-size:1.05rem}
+.sh a.sh-primary{background:var(--leaf);color:#06140e}
+.sh a.sh-primary:hover{background:#8fe0ba}
+.sh a.sh-secondary{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(214,235,224,.35)}
+.sh a.sh-secondary:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sh a:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.sh-small{color:var(--mist);font-size:.82rem;max-width:34em;margin-top:14px}
+
+/* Stedrok name and logo */
+.sh-end{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sh-logo{position:relative;width:clamp(150px,15vw,196px);aspect-ratio:420/276}
+.sh-logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sh-star{transform-origin:72.4% 13%}
+.sh-word{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:600;letter-spacing:.14em;padding-left:.14em}
+
+/* Scroll-driven layout, switched on by the script */
+.sh.is-live .sh-story{height:360vh;height:360svh;position:relative}
+.sh.is-live .sh-stage{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100svh - var(--top));overflow:hidden}
+.sh.is-live .sh-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sh.is-live .sh-scene{position:absolute;inset:0;padding:clamp(28px,5.5vh,64px) 20px clamp(20px,3vh,40px);gap:clamp(12px,3vh,32px)}
+.sh.is-live .sh-handful{display:none}
+.sh.is-live .sh-field{flex:1;min-height:0;width:100%}
+.sh.is-live .sh-body{flex:none;align-items:center}
+.sh.is-live .sh-s2,.sh.is-live .sh-s3{justify-content:center;gap:clamp(24px,5vh,56px)}
+.sh.is-live .sh-captions{display:grid;justify-items:center;align-items:start;height:5.5rem;flex:none;width:100%;position:relative}
+.sh.is-live .sh-lede,.sh.is-live .sh-checks{grid-area:1/1}
+.sh.is-live .sh-lede{overflow:hidden}
+.sh.is-live .sh-lede>span{display:block}
+.sh.is-live .sh-checks{display:grid;justify-items:center;text-align:center;font-size:clamp(1.55rem,3.2vw,2.6rem);letter-spacing:-.028em;font-weight:500;width:100%}
+.sh.is-live .sh-checks li{grid-area:1/1;overflow:hidden;padding-bottom:.1em}
+.sh.is-live .sh-checks li>span{gap:.5em;justify-content:center}
+.sh.is-live .sh-card,.sh.is-live .sh-mark,.sh.is-live .sh-fill{will-change:transform}
+.sh.is-live .sh-cta{height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;position:relative;justify-content:center;padding-block:24px}
+
+@media (max-width:600px){
+  .sh-scene,.sh.is-live .sh-scene{padding-inline:16px}
+  .sh-card{border-radius:30px}
+  .sh-sample{font-size:.8rem}
+  .sh-scores{gap:6px}
+  .sh-scores dt{font-size:.72rem}
+  .sh.is-live .sh-checks{font-size:clamp(1.1rem,5.2vw,1.45rem);white-space:nowrap}
+  .sh-name{font-size:1.15rem}
+  .sh-sample{font-size:.74rem}
+  .sh-actions{flex-direction:column;align-self:stretch}
+}
+@media (max-height:740px){
+  .sh.is-live .sh-scene{padding-top:20px;gap:12px}
+  .sh.is-live .sh-title{font-size:clamp(2.2rem,6vw,3.8rem)}
+  .sh.is-live .sh-card{padding:20px}
+  .sh.is-live .sh-big{margin:0}
+  .sh.is-live .sh-big b{font-size:4rem}
+  .sh.is-live .sh-gap{margin-top:6px;height:84px}
+  .sh.is-live .sh-scores{margin-top:12px}
+  .sh.is-live .sh-figs{margin-top:20px}
+  .sh.is-live .sh-meta{margin-top:18px}
+  .sh.is-live .sh-meta+.sh-meta{margin-top:6px}
+  .sh.is-live .sh-cta{gap:12px}
+  .sh.is-live .sh-rest{gap:12px}
+  .sh.is-live .sh-logo{width:110px}
+  .sh.is-live .sh-actions{margin-top:0}
+  .sh.is-live .sh-small{margin-top:0}
+}
+
+
+/* ---- fitting into the site ---- */
+.sh{--fold:76px;overflow-wrap:normal;font-family:"Instrument Sans","Instrument Fallback",system-ui,sans-serif}
+.sh li{margin:0}
+.sh ol{padding:0}
+.sh .sh-kw{font-size:clamp(1rem,1.5vw,1.2rem);letter-spacing:-.005em;line-height:1.35;font-weight:500;margin-top:clamp(10px,1.8vh,18px)}
+.sh .sh-kw>span{background:none;color:var(--leaf)}
+.sh-intro{order:1;width:100%}
+.sh-intro>div{display:flex;flex-direction:column;align-items:center;gap:14px}
+.sh-intro .sh-lede{font-size:clamp(.95rem,1.4vw,1.15rem);max-width:38em;line-height:1.5}
+.sh-intro .sh-actions{flex-direction:row;align-self:center;margin-top:2px}
+.sh .sh-intro a.sh-btn{min-height:46px;padding:0 22px;font-size:1rem}
+.sh .sh-intro .sh-small{margin:0}
+.sh-s1 .sh-field{order:2}
+.sh-s1 .sh-captions{order:3}
+.sh.is-live .sh-intro{position:absolute;left:16px;right:16px;width:auto;bottom:calc(var(--fold) + clamp(10px,2vh,28px));overflow:hidden;padding:4px 0}
+.sh.is-live .sh-scene{padding-bottom:calc(var(--fold) + clamp(16px,3vh,40px))}
+.sh.is-live .sh-s1 .sh-title{font-size:clamp(2.4rem,min(6.6vw,10vh),5.25rem)}
+.sh.is-live .sh-s1 .sh-title .sh-kw{font-size:clamp(.95rem,1.5vw,1.2rem)}
+@media (max-width:359px){
+  .sh .sh-intro .sh-lede{font-size:.86rem;line-height:1.45}
+  .sh .sh-intro a.sh-btn{padding:0 14px;font-size:.92rem;min-height:44px}
+  .sh .sh-intro .sh-actions{gap:8px}
+  .sh .sh-intro>div{gap:10px}
+  .sh .sh-card{padding:16px}
+}
+@media (max-width:1100px){.sh{--fold:68px}}
