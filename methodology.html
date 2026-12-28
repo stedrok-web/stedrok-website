@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228v1">
   <meta charset="UTF-8">
   <title>Transparent Value Stock Scoring Methodology | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,8 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <!-- JSON-LD: TechArticle / methodology -->
   <script type="application/ld+json">
@@ -121,12 +122,12 @@
   </script>
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
-<body>
+<body class="inner">
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
       <nav class="navbar" aria-label="Main">
-        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" class="logo-icon" width="52" height="34" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -154,8 +155,9 @@
       <div class="container hero-inner mhero">
         <div class="hero-copy">
           <h1>How the Stedrok Value Framework Works</h1>
-      <p class="lead">A transparent, rules-based model that scores every company on the same published checks. Fair values are estimates, not facts.</p>
+      <p class="lead">A transparent, rules-based model that scores every company on fundamental quality, using the same published checks. Fair values are estimates, not facts.</p>
         <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
+          <p class="hero-tagline">Stedrok scans 5,000+ listed companies across 30+ global exchanges each weekday, cleans the data, and applies a rules-based value lens. The goal is simple — surface sound businesses at sensible prices and avoid fragile balance sheets. The system is clear enough to follow and strict enough to repeat. Alongside this Core process, AI Hybrid adds a separate layer of internet validation and integrity checks before results are published.</p>
           <p class="hero-subtext">
             Stedrok does not provide personal financial advice. The scores are
             research tools to help you focus your own analysis.
@@ -169,11 +171,13 @@
     <section class="section section--light">
       <div class="container two-m">
         <div><h2 id="investment-philosophy">Investment Philosophy</h2>
-        <p>Stedrok is built for patient investors who care more about what can go wrong than about momentum or stories. The aim is to find sound businesses at sensible prices and to keep fragile balance sheets out.</p>
-        <p>The model looks at how quality, resilience, valuation and the recent share price fit together. It does not try to guess tomorrow's move.</p></div>
+        <p>Stedrok is built for patient, conservative investors who care more about downside risk and fundamentals than momentum or stories. We clean noisy fields, then apply a research-backed set of rules that point to value and resilience. The output is a simple ranked view and a clear label that guides your work. The model is open enough to understand, yet strict enough to stay consistent.</p>
+        <p>Rather than chasing themes or short-term noise, we concentrate on the relationship between quality, resilience, valuation, and where the current price sits in its recent history.</p></div>
         <div><h2>Universe and Refresh Cycle</h2>
-        <p>The model tracks 5,000+ listed companies across 30+ global exchanges. It runs once each weekday and applies the same checks everywhere, with some limits adjusted by sector.</p>
-        <p>Shares that trade too thinly are left out before scoring. Where two data sources disagree or a figure looks unusual, the company can stay on the list, but it should be checked against its latest report.</p></div>
+        <p>Behind each rating sits a wide universe and a strict refresh routine. The aim is not to guess tomorrow's move but to keep a clean, timely snapshot of fundamentals and price context.</p>
+        <p>The model tracks 5,000+ listed companies across 30+ global exchanges. Prices and fundamentals are pulled into our data tables then standardised so the same rules apply across regions, sectors and sizes, with some limits adjusted by sector.</p>
+        <p>The scoring scripts run once each weekday. Fresh data flows through the value, quality, resilience and price context layers, and the rankings update on the dashboard. This approach keeps the list current without encouraging constant trading or overreaction to intraday noise.</p>
+        <p>The universe itself is filtered for liquidity and basic data quality before any scoring begins. Illiquid names are pushed out of the main ranked list so that the remaining ideas are practical for most self-directed investors. Where two data sources disagree or a figure looks unusual, the company can stay on the list, but it should be checked against its latest report.</p></div>
       </div>
     </section>
 
@@ -186,8 +190,8 @@
     <section class="section">
       <div class="container">
         <h2>Core and AI Hybrid Process</h2>
-        <p>Core is the main process. Every company goes through the same checks, and the same numbers always give the same result. Nobody overrides a rating by hand.</p>
-        <p>AI Hybrid is a separate, AI-assisted check of the companies Core has shortlisted. It compares them with current data and news from more than one source, and publishes only those with enough support.</p>
+        <div class="pair"><div><h3>Stedrok Core</h3><p>Stedrok Core is the primary rules-based process. It applies the same valuation, quality, resilience, and price context logic consistently across the tracked universe. Every rating produced by Core follows a deterministic set of gates — no discretion, no overrides. The same numbers always give the same result.</p></div>
+        <div><h3>AI Hybrid (beta)</h3><p>AI Hybrid runs as a separate AI-assisted process on top of Core output. It adds live internet validation, multi-source news checks, cross-source consistency checks, and a confidence-ranking layer before candidates are published. An AI language model layer powers the RSS and news checks; Gemini supports source-linked consistency checks where available. Results are promoted when internal integrity and confidence thresholds indicate sufficient support.</p></div></div>
       </div>
     </section>
 
@@ -208,7 +212,7 @@
               The model estimates fair value using up to five methods, depending on the data available: PE-based, PB-based, analyst consensus target, 52-week range anchor, and PEG-based. These are combined using a median aggregation that prevents any single method from dominating. A confidence score reflects how many methods could be used, how closely they agree, and how recent the accounts are.
             </p>
             <p>
-              A Passed rating needs a discount to intrinsic value of at least 20%, or 12% when quality and resilience scores are strong. Outlier estimates are capped before aggregation to limit noise. The same inputs always give the same estimate. We do not publish the exact weight of each score.
+              A Passed rating usually needs a discount to intrinsic value of at least 20%. The bar is lower for some large or high-quality companies and higher for smaller ones trading near their past-year high. Outlier estimates are capped before aggregation to limit noise. The same inputs always give the same estimate. We do not publish the exact weight of each score.
             </p>
             <p class="pillar-note">
               Typical inputs include trailing and forward earnings, book value per share, analyst price targets, and the 52-week price range.
@@ -257,7 +261,7 @@
           Each pillar maps to a common internal scale. The system combines them with valuation given the strongest voice. Resilience acts as a guard. If balance sheet checks fail, the rating stays capped even when other parts look good.
         </p>
         <p>
-          A practical way to use it: look through the top-ranked names, then check earnings dates, recent news and how easily the shares trade. The model does the scanning and you make the final call.
+          A practical way to use it: look through the top-ranked names, then check earnings dates, recent news and how easily the shares trade. The model does the scanning; you make the final call.
         </p>
         <p class="text-muted">
           The rating is a tool for prioritisation. It is not a shortcut around
@@ -270,8 +274,7 @@
           <p>Stedrok is an independent stock research platform. The method does not consider your personal situation. It is not advice.</p>
         </div>
 
-        <div>
-          <a href="learn.html">Learn hub</a>
+        <div class="rel"><a href="learn.html">Learn hub</a>
           <span>&middot;</span>
           <a href="philosophy.html">Read the Stedrok philosophy</a>
           <span>&middot;</span>
@@ -295,9 +298,9 @@
     <!-- Rating Levels -->
     <section class="section section--light">
       <div class="container">
-        <h2>How We Rate Stocks: Passed, Watch and Did Not Pass</h2>
+        <h2>How to Read Stedrok Research States</h2>
         <p class="section-lead">
-          Stedrok groups companies into broad bands to help you
+          How we rate stocks: Stedrok groups companies into broad bands (Passed, Watch and Did not pass) to help you
           prioritize review time with a clearer sense of relative opportunity and risk.
         </p>
 
@@ -430,34 +433,28 @@
         </div>
       </div>
     </section>
-
-  <section class="cta-section">
+    <section class="cta-section">
     <div class="container">
       <h2>Ready to start screening?</h2>
-      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div>
-        <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
-      </div>
-      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
+      <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
+      <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
-  </main>
+</main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div class="footer-left">
-          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
-          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
-          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
-        </div>
-        <nav class="footer-links" aria-label="Footer">
-          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
-          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
-          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-        </nav>
+  <footer class="site-footer">
+    <div class="sf-in">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" width="52" height="34"><span>STEDROK</span></a>
+        <p>Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
       </div>
+      <nav class="sf-links" aria-label="Footer">
+        <div><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+        <div><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+        <div><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+      </nav>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

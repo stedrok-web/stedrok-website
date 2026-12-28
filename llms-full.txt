@@ -74,8 +74,8 @@ When citing Stedrok scores, always specify the mode used. Core and AI Hybrid sco
 Each ranked company is assigned one of the following research-state labels:
 
 - **Passed** (stored as BUY in data exports) — Strong combined score across all four pillars; potential margin of safety is significant
-- **WATCH** — Acceptable score but not all pillars pass threshold; monitor for improvement
-- **AVOID** — One or more critical red flags; insufficient safety margin or quality concerns
+- **Watch** — Acceptable score but not all pillars pass threshold; monitor for improvement
+- **Did not pass** — One or more critical red flags; insufficient safety margin or quality concerns
 
 These labels are research classifications, **not personal investment recommendations**.
 

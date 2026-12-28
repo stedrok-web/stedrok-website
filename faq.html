@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228v1">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stedrok FAQ: Data, Ratings and Billing</title>
@@ -24,20 +24,42 @@
   <meta name="twitter:description" content="Answers to common questions about Stedrok, the independent global value stock screener.">
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "name": "Stedrok FAQ",
-    "url": "https://stedrok.org/faq.html",
-    "mainEntity": [
-      {"@type":"Question","name":"What is Stedrok?","acceptedAnswer":{"@type":"Answer","text":"Stedrok is an independent global value stock screener covering 5,000+ companies across 30+ exchanges, scored on four pillars: intrinsic value discount, business quality, balance sheet resilience, and price context."}},
-      {"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Stedrok provides general information for research purposes only. Nothing on this site constitutes personal financial advice. Always do your own due diligence."}},
-      {"@type":"Question","name":"How often is the data updated?","acceptedAnswer":{"@type":"Answer","text":"The screener runs once each weekday, after the US market close. Scores and rankings are refreshed with each run."}}
-    ]
-  }
-  </script>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Stedrok FAQ",
+  "url": "https://stedrok.org/faq.html",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Stedrok?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stedrok is an independent global value stock screener built for long-term investors. Every trading day, the engine scans 5,000+ listed companies across 30+ global exchanges and ranks them on a four-pillar framework: intrinsic value discount, business quality, balance sheet resilience, and price context. The output is a focused ranked list of the strongest fundamental candidates — updated each weekday, with a research note on every name (Pro)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Stedrok provides general information for research and screening purposes only. Nothing on this site constitutes personal financial advice. Scores are model outputs based on public financial data. Always conduct your own due diligence before making any investment decisions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is the data updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The screener runs once each weekday, after the US market close. Scores and rankings are refreshed with each run. The timestamp of the most recent batch is shown on the Dashboard. Stedrok is designed for patient, fundamental-focused investors — not for intraday trading."
+      }
+    }
+  ]
+}
+</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,12 +72,12 @@
   </script>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
-<body>
+<body class="inner">
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
       <nav class="navbar" aria-label="Main">
-        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" class="logo-icon" width="52" height="34" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -114,7 +136,7 @@
 
         <div class="faq-item">
           <h2>What does the free tier include?</h2>
-          <p>The free tier gives you access to 3 system-selected stocks from the ranked output — enough to see which companies come through before committing. No credit card is required to sign up. The no-login <a href="demo.html">Demo</a> shows sample companies with their prices, estimates and scores.</p>
+          <p>The free tier gives you access to 3 system-selected stocks from the ranked output — enough to see which companies come through before committing. No credit card is required to sign up. The no-login <a href="demo.html">Demo</a> also shows a delayed snapshot of the output: sample companies with their prices, estimates and scores.</p>
         </div>
 
         <div class="faq-item">
@@ -154,34 +176,28 @@
         </p>
       </div>
     </div>
-
-  <section id="faq-cta">
+  
+  <section class="cta-section">
     <div class="container">
       <h2>Ready to start screening?</h2>
-      <p>5,000+ companies scored each weekday. Free tier &#8212; no card required. Cancel anytime.</p>
-      <div>
-        <a href="register.html" class="btn-primary btn-large">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn-secondary btn-large">View No-Login Demo</a>
-      </div>
-      <p>Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
+      <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
+      <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
+      <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
-  
 </main>
-  <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div class="footer-left">
-          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
-          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
-          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
-        </div>
-        <nav class="footer-links" aria-label="Footer">
-          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
-          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
-          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-        </nav>
+  <footer class="site-footer">
+    <div class="sf-in">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" width="52" height="34"><span>STEDROK</span></a>
+        <p>Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
       </div>
+      <nav class="sf-links" aria-label="Footer">
+        <div><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+        <div><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+        <div><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+      </nav>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

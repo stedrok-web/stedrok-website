@@ -61,7 +61,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 - **Risk (Resilience) Score:** Altman Z-Score, debt-to-equity, current and quick ratios, cash backing of profits
 
 ## Key Concepts
-- **Margin of Safety:** To pass, a company needs a discount to estimated fair value of at least 20%, or 12% when quality and resilience scores are strong
+- **Margin of Safety:** To pass, a company usually needs a discount to estimated fair value of at least 20%; the bar is lower for some large or high-quality companies
 - **Fair Value:** Computed as median of multiple valuation methods, capped at 52-week high
 - **Hard Gates:** 11+ binary pass/fail checks that must ALL pass for a company to pass. This is a model result, not a recommendation
 - **Zero Overlap:** Core and AI Hybrid views are mutually exclusive — no stock appears in multiple views

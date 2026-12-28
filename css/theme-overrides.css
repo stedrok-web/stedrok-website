@@ -2501,9 +2501,8 @@ body,body :is(h1,h2,h3,h4,button,input,select,textarea,.logo-text,.btn-primary,.
 body{background:var(--bg-base)!important}
 .auth-full-screen,.hero,.report-hero{background:var(--bg-surface)!important}
 .auth-full-screen::before,.hero::before,.logo::before,.nav-links a::after{display:none!important}
-.logo-text.logo-text{text-transform:lowercase;font-weight:600!important;font-size:22px!important;letter-spacing:-.025em!important;background:none!important;color:var(--text-primary)!important;-webkit-text-fill-color:currentColor!important}
-.logo-text.logo-text::first-letter{text-transform:uppercase}
-.logo .logo-icon{width:30px!important;height:30px!important;filter:none!important}
+.logo-text.logo-text{text-transform:none;font-weight:600!important;font-size:21px!important;letter-spacing:.04em!important;background:none!important;color:var(--text-primary)!important;-webkit-text-fill-color:currentColor!important}
+.logo .logo-icon{width:52px!important;height:34px!important;filter:none!important}
 body h1,body h2{letter-spacing:-.03em!important;font-weight:500!important}
 .btn-primary,.btn-secondary{box-shadow:none!important;border-radius:8px!important}
 footer{background:var(--bg-base)!important}

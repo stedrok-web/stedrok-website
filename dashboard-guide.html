@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228v1">
   <meta charset="UTF-8">
   <title>Dashboard Guide: Filters, Scores and Exports | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,8 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok dashboard usage guide">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,7 +96,7 @@
         "@type": "HowToStep",
         "position": 3,
         "name": "Review pillar scores",
-        "text": "Inspect the four-pillar breakdown for each company: Value Score (price vs fair value), Quality Score (return on equity, return on assets and margins), Resilience Score (balance sheet strength), and Dip Score (further from recent highs)."
+        "text": "Inspect the four-pillar breakdown for each company: Value Score (price vs fair value), Quality Score (return on equity, return on assets and margins), Resilience Score (balance sheet strength), and Dip Score (how far the price has fallen from its recent high, with a moderate fall scoring best)."
       },
       {
         "@type": "HowToStep",
@@ -121,12 +122,12 @@
   
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
-<body>
+<body class="inner">
   <a href="#main" class="skip-link">Skip to content</a>
   <header>
     <div class="container">
       <nav class="navbar" aria-label="Main">
-        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" class="logo-icon" width="52" height="34" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -155,16 +156,16 @@
     <p class="lead">A practical walkthrough for getting research value from the Core and AI Hybrid views in under five minutes per session.</p>
 
     </div>
-<nav class="toc" aria-label="On this page"><p>On this page</p><details open><summary>On this page</summary><div><a href="#step-0-choose-a-dashboard-view">Step 0: Choose a Dashboard View</a><a href="#step-1-apply-the-right-filters-first">Step 1: Apply the Right Filters First</a><a href="#step-2-read-confidence-before-anything-else">Step 2: Read Confidence Before Anything Else</a><a href="#step-3-read-the-four-pillar-scores">Step 3: Read the Four Pillar Scores</a><a href="#step-3b-fair-value-and-discount">Step 3b: Fair Value and Discount</a><a href="#step-4-use-ticker-insights-as-a-starting-point">Step 4: Use Ticker Insights as a Starting Point</a><a href="#step-5-export-and-track-pro">Step 5: Export and Track (Pro)</a><a href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a></div></details></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#step-0-choose-a-dashboard-view">Step 0: Choose a Dashboard View</a><a href="#step-1-apply-the-right-filters-first">Step 1: Apply the Right Filters First</a><a href="#step-2-read-confidence-before-anything-else">Step 2: Read Confidence Before Anything Else</a><a href="#step-3-read-the-four-pillar-scores">Step 3: Read the Four Pillar Scores</a><a href="#step-3b-fair-value-and-discount">Step 3b: Fair Value and Discount</a><a href="#step-4-use-ticker-insights-as-a-starting-point">Step 4: Use Ticker Insights as a Starting Point</a><a href="#step-5-export-and-track-pro">Step 5: Export and Track (Pro)</a><a href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a></div></details></nav>
 <div class="prose"><h2 id="step-0-choose-a-dashboard-view">Step 0: Choose a Dashboard View</h2>
     <p><strong>Core</strong> is the primary rules-based view. Every score is derived from reported financial data using the same transparent ruleset. Start here.</p>
     <p><strong>AI Hybrid</strong> is a separate validation layer. Companies shortlisted by Core are cross-checked against live data and current context. Use AI Hybrid as a second confirmation, not a replacement for Core.</p>
-    <p><strong>AI Hybrid</strong> provides an AI-assisted validation layer with live news checks, multi-source evidence, and confidence scoring. Use it to see whether several sources agree.</p>
+    <p><strong>AI Hybrid</strong> provides an AI-assisted validation layer with live news checks, multi-source evidence, and confidence scoring. Use it to find candidates with strong cross-source agreement.</p>
 
     <h2 id="step-1-apply-the-right-filters-first">Step 1: Apply the Right Filters First</h2>
     <p>Before reading individual rows, narrow the table to what&#39;s relevant for you:</p>
     <ul>
-      <li><strong>Research State:</strong> Choose Passed to see companies that met every check. Watch shows companies that came close and may be worth following.</li>
+      <li><strong>Research State:</strong> Choose Passed to see companies that met every check. Watch shows companies that came close and may be worth following. They are valuable for building a watchlist but shouldn&#39;t be your first action.</li>
       <li><strong>Country/Region:</strong> Narrow to markets you can access through your broker before spending time on ideas you can&#39;t act on.</li>
       <li><strong>Sector:</strong> If you have sector convictions (or restrictions), apply them here.</li>
       <li><strong>Market Cap:</strong> Filter by size if your strategy targets small-, mid-, or large-cap stocks specifically.</li>
@@ -180,8 +181,8 @@
     <ul>
       <li><strong>Value Score:</strong> How cheap is it relative to intrinsic estimates? Higher = more discounted.</li>
       <li><strong>Quality Score:</strong> How good is the underlying business? Higher = stronger returns on equity and assets, and wider margins.</li>
-      <li><strong>Resilience Score:</strong> How resilient is the balance sheet? Higher = lower debt and better liquidity.</li>
-      <li><strong>Dip Score:</strong> How far has the price fallen from its recent high? Higher = further from recent highs.</li>
+      <li><strong>Resilience Score:</strong> How resilient is the balance sheet? Higher = lower debt and better liquidity ratios.</li>
+      <li><strong>Dip Score:</strong> Is the price at an interesting entry point in its recent history? It measures how far the price has fallen from its recent high. A moderate fall scores best; a price still close to its high scores low.</li>
     </ul>
     <p>Look at all four together. If Quality or Resilience is weak, find out why &#8212; it may be a value trap.</p>
 
@@ -199,13 +200,13 @@
     <ul>
       <li>Drop the CSV into a spreadsheet and add your own notes column.</li>
       <li>Track rating changes over time &#8212; a move from Watch to Passed tells you something changed, so check what it was.</li>
-      <li>Note which companies pass for several weeks in a row, and add them to your own research list.</li>
+      <li>Build a personal shortlist from companies that pass for consecutive weeks, to identify persistent value ideas.</li>
     </ul>
 
     <h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
     <ul>
-      <li><strong>Don&#39;t act on a Passed rating alone.</strong> It means a company met the model&#39;s checks. It is not a signal to buy.</li>
-      <li><strong>Don&#39;t ignore Watch candidates.</strong> Some pass later, when the price or the figures change.</li>
+      <li><strong>Don&#39;t act on a Passed rating alone.</strong> It means a company met the model&#39;s checks. It&#39;s a shortlist tool, not a buy signal.</li>
+      <li><strong>Don&#39;t ignore Watch candidates.</strong> Some pass later, when the price or the figures change &#8212; building a watchlist from Watch is good process.</li>
       <li><strong>Don&#39;t filter out unfamiliar geographies automatically.</strong> The screen covers 30+ exchanges, including markets many investors overlook.</li>
       <li><strong>Don&#39;t confuse low price with cheap.</strong> The Value Score measures discount to intrinsic value, not absolute price level.</li>
     </ul>
@@ -214,32 +215,27 @@
   </div>
 </div>
 </section>
-  
-  <section class="section cta-section">
+  <section class="cta-section">
     <div class="container">
       <h2>Ready to start screening?</h2>
-      <p class="lead">See 3 ranked stocks free, with no card and no time limit.</p>
-      <div class="cta-buttons">
-        <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn btn-secondary">Try the Demo</a>
-      </div>
+      <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
+      <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
+      <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
 </main>
-  <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div class="footer-left">
-          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
-          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
-          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
-        </div>
-        <nav class="footer-links" aria-label="Footer">
-          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
-          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
-          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-        </nav>
+  <footer class="site-footer">
+    <div class="sf-in">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" width="52" height="34"><span>STEDROK</span></a>
+        <p>Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
       </div>
+      <nav class="sf-links" aria-label="Footer">
+        <div><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+        <div><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+        <div><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+      </nav>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

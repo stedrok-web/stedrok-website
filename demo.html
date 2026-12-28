@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228r1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=20261228v1">
   <meta charset="UTF-8">
   <title>Stock Screener Demo, No Login Needed | Stedrok</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +36,8 @@
   <meta name="twitter:image" content="https://stedrok.org/img/sample-output-table.jpg">
   <meta name="twitter:image:alt" content="Stedrok delayed demo ranked table">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228r7">
+  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
     <script type="application/ld+json">
   {
@@ -140,13 +141,13 @@
   </script>
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
-<body class="demo-page">
+<body class="demo-page inner">
   <a href="#main" class="skip-link">Skip to content</a>
 
   <header>
     <div class="container">
       <nav class="navbar" aria-label="Main">
-        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
+        <a href="/" class="logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" class="logo-icon" width="52" height="34" aria-hidden="true"/><span class="logo-text">STEDROK</span></a>
         <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -171,9 +172,9 @@
   <main id="main">
     <section class="demo-hero">
       <div class="container">
-        <h1 class="demo-hero-title">See the screener output. No login.</h1>
+        <h1 class="demo-hero-title">See the screener output in action. No login required.</h1>
         <p class="demo-lead">
-          A delayed sample of the ranked list Pro members see each weekday, with scores for <strong>value</strong>, <strong>quality</strong>, <strong>resilience</strong> and <strong>price context</strong>. <a href="register.html">Create a free account</a> to see 3 current stocks.
+          This is a delayed public preview of the Stedrok four-pillar output, the same ranked format Pro members see each weekday, with scores for <strong>value</strong>, <strong>quality</strong>, <strong>resilience</strong> and <strong>price context</strong>. Below is a limited sample. <a href="register.html">Create a free account</a> to see 3 current stocks.
         </p>
 
         <div class="demo-actions">
@@ -334,32 +335,28 @@
         <p id="tickerInsightUpdated" class="ticker-insight-updated"></p>
       </div>
     </aside>
-  
-  <section class="section cta-section">
+  <section class="cta-section">
     <div class="container">
       <h2>Ready to use the real screener?</h2>
-      <p class="lead">A free account shows 3 current stocks. Pro shows the full ranked list for $5 a month.</p>
-      <div class="cta-buttons">
-        <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
-      </div>
+      <p>A free account shows 3 current stocks. Pro shows the full ranked list for $5 a month.</p>
+      <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="pricing.html" class="btn-secondary">View Pricing</a></div>
+      <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
 </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div class="footer-left">
-          <a href="/" class="logo footer-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228r1" alt="" class="logo-icon" width="30" height="30" aria-hidden="true"/><span class="logo-text">Stedrok</span></a>
-          <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
-          <p class="footer-tagline">Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
-        </div>
-        <nav class="footer-links" aria-label="Footer">
-          <div class="footer-col"><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
-          <div class="footer-col"><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
-          <div class="footer-col"><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
-        </nav>
+  <footer class="site-footer">
+    <div class="sf-in">
+      <div class="sf-brand">
+        <a href="/" class="sf-logo" aria-label="Stedrok home"><img src="img/logo-icon.svg?v=20261228v1" alt="" width="52" height="34"><span>STEDROK</span></a>
+        <p>Independent stock research for long-term investors. General information only, not personal financial advice. Past results do not guarantee future performance. Always do your own research before investing.</p>
+        <p>&copy; 2026 Stedrok (pronounced Steadrock). All rights reserved.</p>
       </div>
+      <nav class="sf-links" aria-label="Footer">
+        <div><b>Screener</b><a href="demo.html">Demo</a><a href="features.html">Features</a><a href="how-it-works.html">How It Works</a><a href="pricing.html">Pricing</a><a href="dashboard.html">Dashboard</a></div>
+        <div><b>Learn</b><a href="learn.html">Guides</a><a href="learn.html#free-tools">Free tools</a><a href="methodology.html">Methodology</a><a href="faq.html">FAQ</a><a href="site-map.html">Sitemap</a></div>
+        <div><b>Stedrok</b><a href="about.html">About</a><a href="research-trust-disclosures.html">Disclosures</a><a href="contact.html">Contact</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+      </nav>
     </div>
   </footer>
 

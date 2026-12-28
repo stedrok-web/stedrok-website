@@ -1,0 +1,14 @@
+/* The one footer, used on every page (public, account and dashboard) */
+.site-footer{--fi:#17201d;--fs:#50605a;--fl:#d9dfdc;--fb:#fff}
+@media(prefers-color-scheme:dark){.site-footer{--fi:#eef2f0;--fs:#a9b7b1;--fl:#34403b;--fb:#111614}}
+footer.site-footer{display:block!important;margin:0!important;padding:56px 0 64px!important;background:var(--fb)!important;border:0!important;border-top:1px solid var(--fl)!important;font:400 15px/1.62 "Instrument Sans",system-ui,sans-serif!important;color:var(--fs)!important;text-align:left!important;width:100%;position:static!important}
+.site-footer .sf-in{box-sizing:border-box;width:100%;max-width:1216px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.5fr 3fr;gap:40px 72px}
+.site-footer .sf-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none!important;color:var(--fi)!important}
+.site-footer .sf-logo img{display:block;width:52px;height:34px;margin:0}.site-footer .sf-logo span{font:600 21px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--fi)}
+.site-footer p{margin:12px 0 0!important;max-width:44ch;font-size:15px!important;line-height:1.62!important;color:var(--fs)!important;text-align:left!important}
+.site-footer .sf-links{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;padding:0;margin:0}
+.site-footer b{display:block;margin:0 0 6px;padding-top:8px;font-size:15px;font-weight:600;color:var(--fi)}
+.site-footer .sf-links a{display:block;padding:7px 0;margin:0;font-size:15px;font-weight:400;color:var(--fs)!important;text-decoration:none}.site-footer .sf-links a:hover{color:var(--fi)!important;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){.site-footer .sf-in{grid-template-columns:minmax(0,1fr);padding:0 20px}.site-footer .sf-links{gap:24px 16px}}
+@media(max-width:380px){.site-footer .sf-links{grid-template-columns:1fr 1fr}}
+@media print{.site-footer{display:none!important}}
