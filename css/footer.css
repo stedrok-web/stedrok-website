@@ -12,3 +12,45 @@ footer.site-footer{display:block!important;margin:0!important;padding:56px 0 64p
 @media(max-width:768px){.site-footer .sf-in{grid-template-columns:minmax(0,1fr);padding:0 20px}.site-footer .sf-links{gap:24px 16px}}
 @media(max-width:380px){.site-footer .sf-links{grid-template-columns:1fr 1fr}}
 @media print{.site-footer{display:none!important}}
+
+/* The one header, used on every page: same height, side margins, logo and menu button. Display only. */
+header{--hi:#17201d;--hs:#50605a;--hl:#d9dfdc;--hb:#fff;--he:#7f8b86}
+@media(prefers-color-scheme:dark){header{--hi:#eef2f0;--hs:#a9b7b1;--hl:#34403b;--hb:#111614;--he:#73827b}}
+header:has(.navbar){background:var(--hb)!important;border-bottom:1px solid var(--hl)!important}
+header>.container.container{box-sizing:border-box;width:100%!important;max-width:1216px!important;margin:0 auto!important;padding:0 28px!important;overflow:visible!important}
+header .navbar.navbar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:32px!important;min-height:76px!important;margin:0!important;padding:0!important}
+header .logo.logo{display:inline-flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;margin:0 0 0 -2px!important;padding:0!important}
+header .auth-buttons.auth-buttons{gap:8px!important;align-items:center!important;border:0!important;background:none!important;box-shadow:none!important}
+header .auth-buttons.auth-buttons>:is(.btn-primary,.btn-secondary){box-sizing:border-box!important;min-height:44px!important;height:44px;padding:9px 18px!important;font-size:16px!important;line-height:1.3!important}
+header .auth-buttons .btn-secondary:last-child{margin-right:-18px!important}
+header .mobile-menu-toggle.mobile-menu-toggle{box-sizing:border-box!important;width:44px!important;height:44px!important;margin:0 -10px 0 0!important;padding:12px 10px!important;flex:none!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--hi)!important}
+header .mobile-menu-toggle.mobile-menu-toggle span{display:block!important;width:auto!important;height:2px!important;margin:0!important;border-radius:0!important;background:currentColor!important}
+header .mobile-menu-toggle.active span:nth-child(1){transform:translateY(9px) rotate(45deg)!important}header .mobile-menu-toggle.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)!important}
+@media(min-width:1101px){header .mobile-menu-toggle.mobile-menu-toggle{display:none!important}header .nav-links.nav-links{gap:4px!important;margin:0 0 0 auto!important}header .nav-links.nav-links a{padding:10px 12px!important;font-size:16px!important;font-weight:400!important}}
+@media(max-width:1100px){
+header .navbar.navbar{flex-wrap:wrap!important;gap:0 10px!important;min-height:68px!important}
+header .mobile-menu-toggle.mobile-menu-toggle{display:flex!important;order:3!important}
+header .auth-buttons.auth-buttons{order:2!important;margin:0 0 0 auto!important}
+header .auth-buttons .btn-secondary:last-child{margin-right:0!important}
+header .navbar:not(.menu-open) .auth-buttons.auth-buttons{display:flex!important;width:auto!important;padding:0!important}
+header .navbar:not(.menu-open) .auth-buttons .btn-secondary{display:none!important}
+header .navbar:not(.menu-open) .auth-buttons .btn-primary{width:auto!important;min-height:44px!important;padding:9px 18px!important;font-size:16px!important}
+header .navbar.menu-open .mobile-menu-toggle.mobile-menu-toggle{margin-left:auto!important}
+header .navbar.menu-open .auth-buttons.auth-buttons{display:flex!important;flex-direction:row!important;order:5!important;width:100%!important;margin:0!important;padding:8px 0 20px!important}
+header .navbar.menu-open .auth-buttons>*{display:inline-flex!important;flex:1!important;width:auto!important;margin:0!important;justify-content:center!important}
+header .navbar.menu-open .auth-buttons .btn-secondary{border:1px solid var(--he)!important}
+header .nav-links.active{order:4!important;width:100%!important;margin:0!important;padding:8px 0!important}
+}
+@media(max-width:768px){header>.container.container{padding:0 20px!important}}
+
+/* The one page edge: content lines up with the header and footer on every page */
+main>.container.container,main>section>.container.container{padding-left:28px!important;padding-right:28px!important}
+@media(max-width:768px){main>.container.container,main>section>.container.container{padding-left:20px!important;padding-right:20px!important}}
+@media(max-width:768px){.auth-full-screen.auth-full-screen{padding-left:20px!important;padding-right:20px!important}}
+/* Account and dashboard titles are centred like every other page */
+.account-section.account-section{max-width:720px;margin:0 auto!important;padding:56px 0 64px}
+.account-section.account-section h1,.d-head.d-head h1{text-align:center!important;font-size:clamp(36px,4vw,46px)!important;line-height:1.1!important}
+@media(max-width:768px){.account-section.account-section{padding:36px 0 40px}}
+/* Narrow phones: keep the header on one line */
+@media(max-width:379px){header .navbar.navbar{gap:0 6px!important}header .navbar:not(.menu-open) .auth-buttons.auth-buttons .btn-primary{padding:9px 10px!important}}
+@media(max-width:349px){header .navbar:not(.menu-open) .auth-buttons.auth-buttons{display:none!important}header .navbar.navbar .mobile-menu-toggle.mobile-menu-toggle{margin-left:auto!important}}
