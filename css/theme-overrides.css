@@ -2511,12 +2511,25 @@ header{box-shadow:none!important;border-bottom:1px solid var(--border-color)!imp
 /* Same header and form look as the public pages. Display only. */
 header .navbar{min-height:76px!important;padding:0!important;gap:32px!important}
 header .nav-links{margin-left:auto!important;gap:4px!important}header .nav-links a{font-weight:400!important;font-size:16px!important;padding:10px 12px!important}
-header .nav-links li:has(a[href="dashboard.html"]){order:0}header .nav-links li:has(a[href="demo.html"]){order:1}header .nav-links li:has(a[href="methodology.html"]){order:2}header .nav-links li:has(a[href="learn.html"]){order:3}header .nav-links li:has(a[href="pricing.html"]){order:4}header .nav-links li:has(a[href="philosophy.html"]){order:5}header .nav-links li:has(a[href="contact.html"]){order:6}
 header .auth-buttons :is(.btn-primary,.btn-secondary){min-height:44px!important;padding:9px 18px!important;font-size:16px!important;font-weight:600!important}header .auth-buttons .btn-secondary{background:none!important;border-color:transparent!important}
 .mobile-menu-toggle{background:none!important;border:0!important;box-shadow:none!important}
 .auth-full-screen .auth-card,.auth-card{border:0!important;border-radius:14px!important;box-shadow:none!important}
 .auth-card form{margin-top:18px}.auth-card label{font-size:16px!important;font-weight:600!important}.auth-card p,.auth-card a{font-size:15px}
 .auth-card p a{font-size:inherit!important}
-.auth-card.auth-card{text-align:left!important}.auth-card :is(h1,h2,p,.subtitle,.legal-notice,.form-footer){text-align:left!important}
+.auth-card.auth-card,.auth-card :is(h1,h2,p,.subtitle,.legal-notice,.form-footer){text-align:center!important}.auth-card label{text-align:left}
 .auth-card .auth-branding{display:none!important}.auth-card h1{font-size:34px!important;margin:0 0 10px!important}.auth-card p{font-size:16px!important;line-height:1.5!important}
 .auth-card .legal-notice,.auth-card .legal-notice a{font-size:14px!important;line-height:1.5!important}.auth-card .legal-notice a{text-decoration:underline}.auth-card .form-footer,.auth-card .form-footer a{font-size:16px!important}.auth-card input[minlength]+small{display:none}
+
+/* dark and light contrast */
+#subscriptionStatus p[style*="#facc15"]{color:var(--accent-amber)!important}
+.symbol-input,.auth-card input,.filters input,.filters select,.d-more,.calc-field input,.calc-field select{border-color:var(--border-active)!important}
+:is(.symbol-input,.auth-card input,.filters input,.filters select,.calc-field input,.calc-field select):focus{border-color:var(--accent-fill)!important;box-shadow:0 0 0 2px var(--accent-fill)!important}
+.symbol-input:disabled{opacity:1}
+header{background:var(--bg-base)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pillar-track{background:var(--bg-raised)!important}
+.skeleton-row td{background:linear-gradient(90deg,var(--bg-surface) 25%,var(--bg-raised) 50%,var(--bg-surface) 75%)!important;background-size:200% 100%!important}
+.exchange-chip:hover{border-color:var(--accent-green)!important}.exchange-chip.active{border-color:var(--accent-green)!important;background:rgba(var(--accent-green-rgb),.14)!important}
+.error-message,#deleteMessage[style*="239"]{background:rgba(var(--accent-red-rgb),.1)!important}.success-message{background:rgba(var(--accent-green-rgb),.1)!important}
+main .metrics-legend-panel strong[style*="accent-green"]{color:var(--accent-green)!important}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:var(--accent-fill)!important}
+@media(max-width:768px){header .nav-links.active{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:8px 0!important;gap:0!important}header .nav-links.active a{border:0!important;border-top:1px solid var(--border-color)!important;border-radius:0!important;background:none!important;padding:13px 0!important;font-size:18px!important}}

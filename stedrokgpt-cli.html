@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/main.css?v=20260409c">
   <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v1">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   <style>
     *,
@@ -124,7 +124,7 @@
       min-width: 150px;
       min-height: 56px;
       border-radius: 10px;
-      border: 1px solid rgba(16, 185, 129, 0.54);
+      border: 1px solid rgba(var(--accent-green-rgb), 0.54);
       background: linear-gradient(135deg, var(--buy), var(--accent-green-dark));
       color: var(--text-inverse);
       font-weight: 800;
@@ -168,18 +168,18 @@
       font-weight: 700;
     }
     .access-notice.success {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(var(--accent-green-rgb), 0.45);
+      background: rgba(var(--accent-green-rgb), 0.08);
       color: var(--text-primary);
     }
     .access-notice.warn {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(var(--accent-amber-rgb), 0.45);
+      background: rgba(var(--accent-amber-rgb), 0.08);
       color: var(--text-primary);
     }
     .access-notice.error {
-      border-color: rgba(244, 63, 94, 0.48);
-      background: rgba(244, 63, 94, 0.09);
+      border-color: rgba(var(--accent-red-rgb), 0.48);
+      background: rgba(var(--accent-red-rgb), 0.09);
       color: var(--text-primary);
     }
 
@@ -262,24 +262,24 @@
       max-width: 100%;
     }
     .decision-hub.tone-buy {
-      border-color: rgba(16, 185, 129, 0.48);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2) inset;
+      border-color: rgba(var(--accent-green-rgb), 0.48);
+      box-shadow: 0 0 0 1px rgba(var(--accent-green-rgb), 0.2) inset;
     }
     .decision-hub.tone-overvalued {
-      border-color: rgba(245, 158, 11, 0.5);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18) inset;
+      border-color: rgba(var(--accent-amber-rgb), 0.5);
+      box-shadow: 0 0 0 1px rgba(var(--accent-amber-rgb), 0.18) inset;
     }
     .decision-hub.tone-avoid {
-      border-color: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.22) inset;
+      border-color: rgba(var(--accent-red-rgb), 0.55);
+      box-shadow: 0 0 0 1px rgba(var(--accent-red-rgb), 0.22) inset;
     }
     .decision-hub.tone-hold {
       border-color: rgba(56, 189, 248, 0.45);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18) inset;
     }
     .decision-hub.tone-watch {
-      border-color: rgba(245, 158, 11, 0.52);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.22) inset;
+      border-color: rgba(var(--accent-amber-rgb), 0.52);
+      box-shadow: 0 0 0 1px rgba(var(--accent-amber-rgb), 0.22) inset;
     }
     .decision-top {
       display: flex;
@@ -313,19 +313,19 @@
       text-align: center;
     }
     .verdict-pill.verdict-buy {
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(var(--accent-green-rgb), 0.15);
       color: var(--buy);
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(var(--accent-green-rgb), 0.4);
     }
     .verdict-pill.verdict-overvalued {
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(var(--accent-amber-rgb), 0.16);
       color: var(--watch);
-      border-color: rgba(245, 158, 11, 0.45);
+      border-color: rgba(var(--accent-amber-rgb), 0.45);
     }
     .verdict-pill.verdict-avoid {
-      background: rgba(244, 63, 94, 0.16);
+      background: rgba(var(--accent-red-rgb), 0.16);
       color: var(--avoid);
-      border-color: rgba(244, 63, 94, 0.45);
+      border-color: rgba(var(--accent-red-rgb), 0.45);
     }
     .verdict-pill.verdict-hold {
       background: rgba(56, 189, 248, 0.16);
@@ -333,9 +333,9 @@
       border-color: rgba(56, 189, 248, 0.45);
     }
     .verdict-pill.verdict-watch {
-      background: rgba(245, 158, 11, 0.2);
+      background: rgba(var(--accent-amber-rgb), 0.2);
       color: var(--watch);
-      border-color: rgba(245, 158, 11, 0.5);
+      border-color: rgba(var(--accent-amber-rgb), 0.5);
     }
     .verdict-pill.verdict-neutral {
       background: rgba(148, 163, 184, 0.2);
@@ -751,9 +751,9 @@
       max-width: 100%;
     }
     .section-card.hard-stop {
-      border-color: rgba(244, 63, 94, 0.48);
+      border-color: rgba(var(--accent-red-rgb), 0.48);
       background: linear-gradient(180deg, rgba(var(--accent-red-rgb), 0.14), var(--lab-surface-3));
-      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.16) inset;
+      box-shadow: 0 0 0 1px rgba(var(--accent-red-rgb), 0.16) inset;
     }
     .section-card.hard-stop h3,
     .section-card.hard-stop h4 {
@@ -1380,6 +1380,13 @@
     .analyze-btn{background:var(--accent-green);border-color:transparent;font-weight:600}
     .cta-section{background:#163f34!important;padding:88px 0!important;border:0!important}
     .cta-section :is(h2,p){color:#fff!important}.cta-section .btn-primary{background:#fff!important;color:#163f34!important}.cta-section .btn-secondary{background:transparent!important;color:#fff!important;border-color:#b9d2c7!important}
+  
+    .decision-map-point{background:rgb(var(--decision-map-rgb))!important;box-shadow:none!important}
+    .decision-map-point-symbol{color:var(--text-inverse)!important;text-shadow:none!important}
+    .dm-ax-row,.dm-ax-y{color:var(--text-muted)!important}
+    .inline-tag.tag-miss{color:var(--accent-amber)!important;background:rgba(var(--accent-amber-rgb),.12)!important;border-color:rgba(var(--accent-amber-rgb),.5)!important}
+    .cta-section :focus-visible{outline-color:#fff!important}
+    @media (prefers-color-scheme:dark){.cta-section{background:#1b3a31!important}}
   </style>
   <!-- Open Graph -->
   <meta property="og:title" content="StedrokGPT Equity Research Lab | Stedrok">
@@ -1493,7 +1500,7 @@
   
   <section class="section cta-section">
     <div class="container" style="text-align:center">
-      <h2>Ready to start screening?</h2>
+      <h2>Ready to Start Screening?</h2>
       <p class="lead">5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons">
         <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
@@ -1521,8 +1528,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/stedrokgpt-cli.js?v=20260519b"></script>
+  <script src="js/stedrokgpt-cli.js?v=20261228v2"></script>
 </body>
 </html>

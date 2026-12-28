@@ -457,6 +457,14 @@
     return key ? key.charAt(0) + key.slice(1).toLowerCase() : 'Metric';
   }
 
+  function plainRating(value) {
+    const v = String(value || '').trim().toUpperCase();
+    if (v === 'BUY' || v === 'STRONG BUY') return 'Passed';
+    if (v === 'WATCH' || v === 'HOLD') return 'Watch';
+    if (v === 'AVOID' || v === 'STRONG AVOID') return 'Did not pass';
+    return value;
+  }
+
   function getVerdictTone(verdict) {
     const v = String(verdict || '').trim().toUpperCase();
     if (v.includes('AVOID')) return 'avoid';
@@ -534,7 +542,7 @@
   function getDecisionZoneLabel(rewardScore, convictionScore, tone) {
     if (tone === 'avoid') return 'Stand Aside';
     if (tone === 'overvalued' && rewardScore >= 60) return 'Quality, Price Rich';
-    if (rewardScore >= 60 && convictionScore >= 65) return 'Buy Zone';
+    if (rewardScore >= 60 && convictionScore >= 65) return 'Strong on both';
     if (rewardScore < 60 && convictionScore >= 65) return 'Quality, Price Rich';
     if (rewardScore >= 60 && convictionScore < 65) return 'Interesting, Needs Proof';
     return 'Stand Aside';
@@ -630,7 +638,7 @@
     const bubbleSize = clamp(Math.round(74 + (uncertaintyScore * 0.62)), 82, 128);
     const zoneLabel = getDecisionZoneLabel(rewardScore, convictionScore, tone);
     const zonePositionMap = {
-      'Buy Zone': 'zone-top-right',
+      'Strong on both': 'zone-top-right',
       'Quality, Price Rich': 'zone-top-left',
       'Interesting, Needs Proof': 'zone-bottom-right',
       'Stand Aside': 'zone-bottom-left'
@@ -919,11 +927,11 @@
               <p class="decision-kicker">Investment Verdict · ${escapeHtml(verdict.date)}</p>
               <h3 class="decision-symbol">${escapeHtml(meta.symbol || 'N/A')}</h3>
             </div>
-            <span class="verdict-pill verdict-${escapeHtml(tone)}">${escapeHtml(verdict.verdict)}</span>
+            <span class="verdict-pill verdict-${escapeHtml(tone)}">${escapeHtml(plainRating(verdict.verdict))}</span>
           </div>
           <p class="decision-lede"><strong>${escapeHtml(meta.symbol || 'Stock')}</strong> shows ${escapeHtml(decisionMap.summaryLine)}.</p>
           <div class="decision-metric-grid decision-detail-grid">
-            <article class="decision-metric"><span class="label">Buy Below</span><span class="value">${escapeHtml(verdict.buyBelow)}</span></article>
+            <article class="decision-metric"><span class="label">Price for Target Margin</span><span class="value">${escapeHtml(verdict.buyBelow)}</span></article>
             <article class="decision-metric"><span class="label">Fair Value (Bear/Base/Bull)</span><span class="value">${escapeHtml(verdict.fairValue)}</span></article>
             <article class="decision-metric"><span class="label">${escapeHtml(verdict.premiumOrMosLabel)}</span><span class="value">${escapeHtml(verdict.premiumOrMosValue)}</span></article>
             <article class="decision-metric"><span class="label">Map Zone</span><span class="value">${escapeHtml(decisionMap.zoneLabel)}</span></article>
@@ -944,7 +952,7 @@
           <figure class="decision-map action-${escapeHtml(decisionMap.actionTone)}${incompleteClass}" aria-label="${escapeHtml(decisionMap.ariaLabel)}">
             <div class="decision-map-surface">
               <span class="decision-map-zone zone-top-left${decisionMap.zonePosition === 'zone-top-left' ? ' zone-active' : ''}">Quality,<br>Price Rich</span>
-              <span class="decision-map-zone zone-top-right${decisionMap.zonePosition === 'zone-top-right' ? ' zone-active' : ''}">Buy Zone</span>
+              <span class="decision-map-zone zone-top-right${decisionMap.zonePosition === 'zone-top-right' ? ' zone-active' : ''}">Strong on both</span>
               <span class="decision-map-zone zone-bottom-left${decisionMap.zonePosition === 'zone-bottom-left' ? ' zone-active' : ''}">Stand Aside</span>
               <span class="decision-map-zone zone-bottom-right${decisionMap.zonePosition === 'zone-bottom-right' ? ' zone-active' : ''}">Interesting,<br>Needs Proof</span>
               <span class="dm-ax-y" aria-hidden="true">↑ Conviction</span>
@@ -967,7 +975,7 @@
                 <span><b>Reward</b> Price discount to fair value. Higher = more upside.</span>
                 <span><b>Conviction</b> Strength of fundamental &amp; forensic signals. Higher = cleaner story.</span>
                 <span><b>Uncertainty</b> Data quality gaps. Lower = more reliable analysis.</span>
-                <span><b>Action</b> Overall readiness score. Teal = act · Amber = monitor · Red = pass.</span>
+                <span><b>Action</b> Overall readiness score. Green = strong · Amber = mixed · Red = weak.</span>
               </div>
               <span class="dm-disclaimer">Not investment advice.</span>
             </figcaption>

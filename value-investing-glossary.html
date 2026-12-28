@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/site.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -79,10 +79,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -100,7 +100,7 @@
 <div class="intro">
         <p class="author-byline">By <a href="authors.html">Stedrok Research Team</a></p>
         <p class="lead">
-          This glossary explains the main terms used in the Stedrok framework in plain language. These are the same concepts the engine applies when it scans 5,000+ companies each weekday.
+          This glossary explains the main terms used in the Stedrok framework in plain language. Many are used by the engine when it scans 5,000+ companies each weekday.
         </p>
 
         <p>
@@ -145,7 +145,7 @@
             DCF is theoretically the most rigorous valuation approach because it anchors value
             in the actual economics of the business rather than market comparisons. In practice,
             its output is sensitive to growth rate and discount rate assumptions, which is why
-            Stedrok’s Fair Value model does not rely on DCF — its sensitivity to growth-rate and discount-rate assumptions makes it unsuitable for a broad multi-market screener. Instead, Stedrok uses a five-method consensus (PE, PB, analyst target, 52-week anchor, PEG) aggregated by median.
+            Stedrok’s Fair Value model does not rely on DCF — its sensitivity to growth-rate and discount-rate assumptions makes it unsuitable for a broad multi-market screener. Instead, Stedrok uses a consensus of up to five methods (PE, PB, analyst target, 52-week anchor, PEG) aggregated by median.
           </p>
         </article>
 
@@ -390,15 +390,11 @@
         <article class="card">
           <h2 id="pick-score">Pick Score</h2>
           <p>
-            The Pick Score is the output of the AI Hybrid lane &#8212; the most heavily checked
-            layer of the Stedrok research process. Candidates are evaluated using live internet
-            validation, multi-source news integrity checks, and independent evidence
-            verification before being promoted to the published list.
+            The Pick Score belongs to the AI Hybrid list, a separate list of companies that are not on the Core list.
+            Candidates are checked by AI against current data and news before they are added.
           </p>
           <p>
-            A stock earns a Pick Score only when it clears a strict confidence-ranking gate
-            that includes evidence quality thresholds and a final Gemini-grounded integrity
-            review. It is a second check, not a guarantee.
+            It is a model result, not a guarantee. On this list, the estimated value is the average price target set by analysts.
           </p>
         </article>
 
@@ -449,7 +445,7 @@
           </p>
           <p>
             Context matters critically: a low P/E can mean genuine undervaluation, but it
-            can also signal deteriorating earnings, a cyclical trough, or structural decline.
+            can also signal deteriorating earnings, a cyclical peak, or structural decline.
             P/E is unreliable for companies with negative earnings, heavy non-cash charges,
             or highly cyclical profits. Stedrok uses earnings yield (the inverse of P/E) alongside EV/EBITDA, price-to-book, free cash flow yield and its Fair Value estimate, rather than relying on any single multiple.
           </p>
@@ -471,7 +467,7 @@
             industries typically carry higher multiples.
           </p>
           <p>
-            Stedrok uses its inverse, free cash flow yield, as an input to the Value Score. These are combined to reduce the noise from any single metric.
+            Stedrok uses its inverse, free cash flow yield, as an input to the Value Score. It is combined with the other valuation inputs to reduce the noise from any single metric.
           </p>
         </article>
 
@@ -560,7 +556,7 @@
     </section>
     <section class="cta-section">
     <div class="container">
-      <h2>Ready to start screening?</h2>
+      <h2>Ready to Start Screening?</h2>
       <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
       <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
@@ -582,12 +578,12 @@
       </nav>
     </div>
   </footer>
-  <script src="js/metric-definitions.js?v=20260317"></script>
+  <script src="js/metric-definitions.js?v=20261228v2"></script>
   <script src="js/glossary-schema-sync.js?v=20260317"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/screener-view.js?v=20261228r4" defer></script>
+  <script src="js/screener-view.js?v=20261228v2" defer></script>
 </body>
 </html>

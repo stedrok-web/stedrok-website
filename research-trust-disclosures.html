@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/site.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -75,10 +75,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -102,21 +102,21 @@
 <nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#about-stedrok">About Stedrok</a><a href="#regulatory-status">Regulatory Status</a><a href="#data-sources-and-quality">Data Sources and Quality</a><a href="#model-methodology-summary">Model Methodology Summary</a><a href="#conflicts-of-interest">Conflicts of Interest</a><a href="#what-stedrok-does-not-do">What Stedrok Does Not Do</a><a href="#past-performance-disclaimer">Past Performance Disclaimer</a><a href="#model-limitations">Model Limitations</a><a href="#copyright-and-use">Copyright and Use</a><a href="#contact">Contact</a></div></details></nav>
 <div class="prose"><h2 id="about-stedrok">About Stedrok</h2>
     <p>Stedrok is an independent stock research platform based in Australia. It is not a registered financial adviser, broker, or fund manager in any jurisdiction. Stedrok does not hold, manage, or execute client funds or securities.</p>
-    <p>Stedrok currently publishes two research views: <strong>Core</strong> (rules-based systematic screening) and <strong>AI Hybrid</strong> (AI-assisted validation layer using AI language model analysis, currently in beta). See <a href="methodology.html">Methodology</a> for how scoring works.</p>
+    <p>Stedrok currently publishes two research views: <strong>Core</strong> (rules-based systematic screening) and <strong>AI Hybrid</strong> (a separate AI-assisted list of companies that are not on the Core list, currently in beta). See <a href="methodology.html">Methodology</a> for how scoring works.</p>
 
     <h2 id="regulatory-status">Regulatory Status</h2>
     <p>Stedrok is not licensed under the Australian Financial Services (AFS) framework or any equivalent regulatory scheme in other jurisdictions. The platform provides general research information only. Nothing published by Stedrok constitutes personal financial advice, a recommendation to buy or sell any security, or a statement about the suitability of any investment for any specific person.</p>
     <p>Users outside Australia should check whether access to or use of a service of this type is permitted under the laws of their own jurisdiction.</p>
-    <p><strong>Note on “Passed”, “Watch” and “Did not pass” labels:</strong> Rating labels used on this platform (“Passed”, “Watch” and “Did not pass”, with “BUY” used for “Passed” in some older notes and exports) are internal algorithmic ranking classifications applied uniformly by a rules-based scoring model. They are <em>not</em> investment recommendations, analyst ratings, or opinions about the suitability of any security for any individual investor. These labels exist solely as a shorthand for a quantitative score threshold and carry no advisory meaning.</p>
+    <p><strong>Note on “Passed”, “Watch” and “Did not pass” labels:</strong> Rating labels used on this platform (“Passed”, “Watch” and “Did not pass”) are internal algorithmic ranking classifications applied uniformly by a rules-based scoring model. They are <em>not</em> investment recommendations, analyst ratings, or opinions about the suitability of any security for any individual investor. These labels exist solely as a shorthand for a quantitative score threshold and carry no advisory meaning.</p>
 
     <h2 id="data-sources-and-quality">Data Sources and Quality</h2>
     <p>Company financial data (earnings, cash flow, balance sheet items) and price data are sourced from third-party financial data services, including Yahoo Finance data services. These are aggregated third-party feeds &#8212; they are not primary exchange data and carry the inherent limitations of their underlying sources, including potential delays, data gaps, corporate-action adjustments, and provider errors. Stedrok does not itself originate or warehouse primary financial statement data.</p>
-    <p>Data is refreshed on each scoring run (typically once each weekday). All input fields are passed through an automated anomaly-detection step before scoring begins. Records with missing, stale, or inconsistent data are flagged. Some are left out. Others stay on the list and are marked “Check data”.</p>
+    <p>Data is refreshed on each scoring run (typically once each weekday). All input fields are passed through an automated anomaly-detection step before scoring begins. Records with missing, stale, or inconsistent data are flagged. Some are left out. Others stay on the list. The dashboard also checks that each price, estimated value and discount agree, and marks a row “Check data” when they do not.</p>
     <p>Despite these controls, data errors do occur. Financial API data for smaller or less-covered companies can be incomplete or delayed. Stedrok scores should be treated as a starting point for research, not as a definitive statement of a company&#39;s financial position.</p>
 
     <h2 id="model-methodology-summary">Model Methodology Summary</h2>
     <p>The scoring engine applies a transparent, rules-based framework across four pillars: value, quality, resilience, and price context. The checks and inputs are published at <a href="methodology.html">Methodology</a>.  The exact weight of each score is not published. The same rules are applied to every covered security, with some thresholds adjusted by sector.</p>
-    <p>The AI Hybrid layer takes shortlisted Core candidates through an additional validation step: cross-referencing current financial context using AI language model analysis before publication. AI Hybrid results are published when internal data-quality and confidence checks indicate sufficient support. LLM outputs are probabilistic and may contain errors or inconsistencies; they are not reviewed by a licensed financial professional prior to publication.</p>
+    <p>The AI Hybrid list looks at companies that are not on the Core list, scores them, and checks current financial context using AI language model analysis before publication. AI Hybrid results are published when internal data-quality and confidence checks indicate sufficient support. LLM outputs are probabilistic and may contain errors or inconsistencies; they are not reviewed by a licensed financial professional prior to publication.</p>
 
     <h2 id="conflicts-of-interest">Conflicts of Interest</h2>
     <p>Stedrok has no paid placement, sponsored content, or affiliate arrangement that influences ranking output. No company pays Stedrok to be included in, excluded from, or elevated within research results. Educational content on this platform describes process and methodology &#8212; it does not constitute a recommendation for any specific company.</p>
@@ -151,7 +151,7 @@
 </section>
   <section class="cta-section">
     <div class="container">
-      <h2>Ready to start screening?</h2>
+      <h2>Ready to Start Screening?</h2>
       <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
       <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
@@ -174,8 +174,8 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/screener-view.js?v=20261228r4" defer></script>
+  <script src="js/screener-view.js?v=20261228v2" defer></script>
 </body>
 </html>

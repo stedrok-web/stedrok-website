@@ -45,7 +45,9 @@
       $('oGap').textContent = `${gap}%`;
       $('oQuality').textContent = quality;
       const key = $('fSort').value;
-      items.sort((a, b) => num(b, key) - num(a, key)).forEach((li) => list.appendChild(li));
+      // US-listed companies stay on top; other listings carry a suffix such as .TO
+      const us = (li) => Number(!li.dataset.ticker.includes('.'));
+      items.sort((a, b) => us(b) - us(a) || num(b, key) - num(a, key)).forEach((li) => list.appendChild(li));
       const shown = items.filter((li) => {
         const ok = num(li, 'gap') >= gap && num(li, 'quality') >= quality;
         li.hidden = !ok;

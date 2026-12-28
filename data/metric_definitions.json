@@ -34,22 +34,22 @@
     "dip_score": {
       "label": "Dip Score",
       "slug": "dip-score",
-      "definition": "Price context score based on position within the 52-week range. Higher score = price is closer to its 52-week low (more depressed entry point). Lower score = price is near its 52-week high."
+      "definition": "Price context score based on the fall from the 52-week high, RSI and price against the 200-day average. A moderate fall scores best. A price close to its high scores low."
     },
     "confidence": {
       "label": "Confidence",
       "slug": "confidence-score",
-      "definition": "Data-quality confidence based on completeness of source fundamentals and analyst coverage depth. Higher = scores are more reliable. Lower = treat scores with additional caution."
+      "definition": "How many valuation methods could be used, how closely they agree, and how recent the accounts are. 100% is the highest."
     },
     "fair_value": {
       "label": "Fair Value",
       "slug": "fair-value",
-      "definition": "Model-estimated intrinsic value. Uses analyst price target if available and plausible, otherwise forward-earnings multiple, otherwise book-value multiple. Used as the benchmark for the Discount calculation."
+      "definition": "Model-estimated value per share: the middle of up to five methods (P/E, price-to-book, PEG, analyst targets and the 52-week range), rounded. Used to work out the discount."
     },
     "discount_pct": {
       "label": "Discount",
       "slug": "discount-to-fair-value",
-      "definition": "How far the stock trades below its estimated fair value. Positive = undervalued (stock is below fair value, potential upside). Negative = stock is trading above estimated fair value."
+      "definition": "One minus the price divided by the estimated value. If the price is at or above the estimated value, no discount is shown."
     },
     "market_cap": {
       "label": "Market Capitalization",

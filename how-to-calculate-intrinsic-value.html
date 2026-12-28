@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/site.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -136,10 +136,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -161,12 +161,12 @@
         <p class="disclosure"><strong>Disclosure:</strong> This article is general education only. It is not personal financial advice or a recommendation to buy or sell any security. Investing involves risk, including loss of capital. Do your own research and consider a licensed adviser.</p>
 
 </div>
-<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#the-intrinsic-value-formula">The intrinsic value formula</a><a href="#how-to-calculate-intrinsic-value-in-five-steps">How to calculate intrinsic value in five steps</a><a href="#worked-example">Worked example</a><a href="#how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to calculate intrinsic value of a stock in Excel</a><a href="#how-much-the-assumptions-matter">How much the assumptions matter</a><a href="#when-this-method-does-not-work">When this method does not work</a><a href="#what-to-do-with-the-number">What to do with the number</a><a href="#frequently-asked-questions">Frequently asked questions</a><a href="#related-guides-and-tools">Related guides and tools</a></div></details></nav>
-<div class="prose"><h2 id="the-intrinsic-value-formula">The intrinsic value formula</h2>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#the-intrinsic-value-formula">The Intrinsic Value Formula</a><a href="#how-to-calculate-intrinsic-value-in-five-steps">How to Calculate Intrinsic Value in Five Steps</a><a href="#worked-example">Worked Example</a><a href="#how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to Calculate Intrinsic Value of a Stock in Excel</a><a href="#how-much-the-assumptions-matter">How Much the Assumptions Matter</a><a href="#when-this-method-does-not-work">When This Method Does Not Work</a><a href="#what-to-do-with-the-number">What to Do with the Number</a><a href="#frequently-asked-questions">Frequently Asked Questions</a><a href="#related-guides-and-tools">Related Guides and Tools</a></div></details></nav>
+<div class="prose"><h2 id="the-intrinsic-value-formula">The Intrinsic Value Formula</h2>
 <p>The usual method is a discounted cash flow (DCF) model. It adds up the cash a business should produce in future and reduces each year's amount, because money received later is worth less than money today:</p>
 <p><strong>Present value of one year's cash = cash flow &divide; (1 + discount rate)<sup>number of years</sup></strong></p>
 <p>Add the present values together, add a terminal value for everything after the forecast, then adjust for cash and debt. The result per share is your estimate.</p>
-<h2 id="how-to-calculate-intrinsic-value-in-five-steps">How to calculate intrinsic value in five steps</h2>
+<h2 id="how-to-calculate-intrinsic-value-in-five-steps">How to Calculate Intrinsic Value in Five Steps</h2>
 <h3>1. Find free cash flow per share</h3>
 <p>Free cash flow is operating cash flow minus capital spending. Both are in the cash flow statement. Divide by diluted shares outstanding. If the latest year was unusual, use an average of three to five years.</p>
 <h3>2. Choose growth rates</h3>
@@ -177,7 +177,7 @@
 <p>After year ten, assume slow growth that continues indefinitely, usually 2-3% and no more than the long-run growth of the economy. The formula is year-ten cash flow &times; (1 + terminal growth) &divide; (discount rate &minus; terminal growth). Discount that back ten years.</p>
 <h3>5. Adjust for cash and debt</h3>
 <p>Add cash per share and subtract debt per share. What is left is the estimated value of one share.</p>
-<h2 id="worked-example">Worked example</h2>
+<h2 id="worked-example">Worked Example</h2>
 <p>A made-up company has free cash flow of $4.00 per share and net debt of $3.00 per share. Assume 5% growth for five years, 3% for the next five, 2% after that and a 9% discount rate.</p>
 <ul class="article-list">
   <li><strong>Year 1:</strong> cash flow is $4.20, worth $3.85 today.</li>
@@ -187,7 +187,7 @@
   <li><strong>Less net debt:</strong> $3.00.</li>
 </ul>
 <p>The estimate is about <strong>$65.37 per share</strong>. You can enter the same numbers in the <a href="intrinsic-value-calculator.html">intrinsic value calculator</a>, using &minus;3 for net cash, and see every year.</p>
-<h2 id="how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to calculate intrinsic value of a stock in Excel</h2>
+<h2 id="how-to-calculate-intrinsic-value-of-a-stock-in-excel">How to Calculate Intrinsic Value of a Stock in Excel</h2>
 <p>The same model fits on one small sheet in Excel, Google Sheets or Numbers. <a href="files/intrinsic-value-template.xlsx" download>Download the free template</a>, or build it yourself:</p>
 <ol class="article-list">
 <li>In B1 to B6, enter free cash flow per share, growth for years 1-5, growth for years 6-10, terminal growth, the discount rate and net cash per share (negative for net debt).</li>
@@ -198,7 +198,7 @@
 <li>In C20, the estimate, enter <code>=SUM(C9:C19)+B6</code>.</li>
 </ol>
 <p>With the numbers from the example above, C20 shows about $65.37.</p>
-<h2 id="how-much-the-assumptions-matter">How much the assumptions matter</h2>
+<h2 id="how-much-the-assumptions-matter">How Much the Assumptions Matter</h2>
 <p>Change one input at a time and the answer moves a lot:</p>
 <div class="table-wrap"><table class="guide-table"><thead><tr><th scope="col">Change</th><th scope="col">Estimated value</th></tr></thead><tbody>
 <tr><td>Starting case</td><td>$65.37</td></tr>
@@ -208,25 +208,25 @@
 <tr><td>First five years grow 7% instead of 5%</td><td>$71.39</td></tr>
 </tbody></table></div>
 <p>So treat intrinsic value as a range. Run a cautious case and a hopeful case, and be wary if the stock only looks cheap in the hopeful one.</p>
-<h2 id="when-this-method-does-not-work">When this method does not work</h2>
+<h2 id="when-this-method-does-not-work">When This Method Does Not Work</h2>
 <ul class="article-list">
   <li><strong>Companies with negative or erratic cash flow:</strong> there is nothing stable to project.</li>
   <li><strong>Banks and insurers:</strong> debt is part of how they operate, so free cash flow means little. Investors often look at book value and return on equity instead.</li>
   <li><strong>Cyclical companies at a peak or a low:</strong> starting from one extreme year skews everything after it.</li>
 </ul>
-<h2 id="what-to-do-with-the-number">What to do with the number</h2>
+<h2 id="what-to-do-with-the-number">What to Do with the Number</h2>
 <p>Compare it with the share price and leave room for error. The gap between the two is the <a href="what-is-margin-of-safety.html">margin of safety</a>. Then check whether the business is sound, because a low price can be a fair price for a company in decline. Our guide to <a href="value-trap-warning-signs.html">value traps</a> covers the warning signs.</p>
 
-        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
         <h3>What is the easiest way to calculate intrinsic value?</h3><p>A two-stage DCF needs only free cash flow per share, two growth rates, a terminal growth rate and a discount rate. The Graham number is quicker, but it ignores growth and suits fewer companies.</p><h3>Is intrinsic value the same as market price?</h3><p>No. The market price is what buyers and sellers agree on today. Intrinsic value is an estimate of what the business is worth, and two careful people can reach different answers.</p><h3>How accurate is a DCF?</h3><p>It is only as accurate as its inputs. Small changes to the discount rate or growth can move the result by 10% or more, so use a range and a margin of safety.</p>
-        <h2 id="related-guides-and-tools">Related guides and tools</h2>
+        <h2 id="related-guides-and-tools">Related Guides and Tools</h2>
         <ul class="article-list"><li><a href="intrinsic-value-calculator.html">Intrinsic Value Calculator</a></li><li><a href="what-is-margin-of-safety.html">What Is Margin of Safety in Investing?</a></li><li><a href="free-cash-flow-yield.html">Free Cash Flow Yield Explained</a></li><li><a href="how-to-pick-stocks.html">How to Pick Stocks: A Checklist for Long-Term Investors</a></li></ul>
       </div>
 </div>
     </article>
     <section class="cta-section">
     <div class="container">
-      <h2>Ready to start screening?</h2>
+      <h2>Ready to Start Screening?</h2>
       <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
       <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
@@ -250,8 +250,8 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/screener-view.js?v=20261228r4" defer></script>
+  <script src="js/screener-view.js?v=20261228v2" defer></script>
 </body>
 </html>

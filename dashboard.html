@@ -41,8 +41,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/main.css?v=20260409c">
   <link rel="stylesheet" href="css/tokens.css?v=20261228r2">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v1">
-  <link rel="stylesheet" href="css/dashboard.css?v=20261228v1">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v2">
+  <link rel="stylesheet" href="css/dashboard.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   
   <script type="application/ld+json">
@@ -184,13 +184,13 @@
   <main id="main">
     <div class="container">
       <div class="d-head">
-        <h1 id="dashboardTitle">Core list</h1>
+        <h1 id="dashboardTitle">Core List</h1>
         <div id="dashboardLaneToggle" class="dashboard-lane-toggle" role="group" aria-label="Choose a list">
           <button type="button" id="laneToggleCore" class="btn-secondary is-active" data-dashboard-lane="core" aria-pressed="true">Core</button>
-          <button type="button" id="laneToggleHybrid" class="btn-secondary" data-dashboard-lane="hybrid" aria-pressed="false" aria-label="AI Hybrid (Beta)" title="AI Hybrid (Beta)">AI Hybrid</button>
+          <button type="button" id="laneToggleHybrid" class="btn-secondary" data-dashboard-lane="hybrid" aria-pressed="false" aria-label="AI Hybrid (Beta)" title="AI Hybrid (Beta)">AI Hybrid<small>BETA</small></button>
         </div>
         <p id="dashboardLaneDescription">The same fixed rules for every company, using published accounts, share prices and analyst targets.</p>
-        <div class="d-meta"><div id="dashStatBar" class="dash-stat-bar" style="display:none;"></div><p class="last-updated">Updated <span id="lastUpdated">Pending refresh</span></p></div>
+        <div class="d-meta"><div id="dashStatBar" class="dash-stat-bar" style="display:none;"></div><p class="last-updated">Data as of <span id="lastUpdated">Pending refresh</span></p></div>
       </div>
 
       <!-- Subscription gate -->
@@ -202,7 +202,8 @@
       </div>
 
       <div class="filters">
-        <input type="text" id="searchInput" placeholder="Search company or symbol" aria-label="Search company or symbol">
+        <input type="text" id="searchInput" placeholder="Company or symbol" aria-label="Search company or symbol">
+        <select id="exchangeFilter" aria-label="Filter by exchange"><option value="">All exchanges</option></select>
         <button type="button" id="moreFilters" class="d-more" aria-expanded="false">Filters</button>
         <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
         <select id="sectorFilter" aria-label="Filter by sector"><option value="">All sectors</option></select>
@@ -212,15 +213,16 @@
           <option value="BUY">Passed</option>
           <option value="WATCH">Watch</option>
           <option value="AVOID">Did not pass</option>
+          <option value="CHECK">Needs checking</option>
         </select>
         <select id="sortSelect" aria-label="Sort the list">
           <option value="" hidden>Sort by column</option>
-          <option value="discount_pct" selected>Biggest gap first</option>
+          <option value="market_cap" selected>Largest first</option>
+          <option value="discount_pct">Biggest discount</option>
           <option value="quality_score">Best quality first</option>
           <option value="value_score">Best value score first</option>
           <option value="risk_score">Most resilient first</option>
           <option value="company_name">Company A to Z</option>
-          <option value="region">Grouped by region</option>
         </select>
       </div>
 
@@ -230,29 +232,32 @@
       <div id="tableLaneLabel" class="table-lane-label" style="display:none;"></div>
       <div class="table-container" style="overflow-x:auto;-webkit-overflow-scrolling:touch;" role="region" aria-label="Scrollable stock rankings table" tabindex="0">
         <table class="d-table" id="stocksTable">
-          <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Current ranked stock coverage table with sortable columns for company, price, estimate, gap, scores, confidence, company size and rating.</caption>
+          <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Current ranked stock coverage table with sortable columns for symbol, company, country, sector, rating, market cap, confidence, scores, price, estimated value and discount.</caption>
           <thead>
             <tr>
+              <th scope="col" data-sort="ticker">Symbol</th>
               <th scope="col" data-sort="company_name">Company</th>
-              <th scope="col" data-sort="current_price">Price</th>
-              <th scope="col" data-sort="fair_value">Estimate</th>
-              <th scope="col" data-sort="discount_pct">Gap</th>
+              <th scope="col" data-sort="country">Country</th>
+              <th scope="col" data-sort="sector">Sector</th>
+              <th scope="col" data-sort="decision">Rating</th>
+              <th scope="col" data-sort="market_cap">Mkt Cap</th>
+              <th scope="col" data-sort="confidence">Confidence</th>
               <th scope="col" data-sort="value_score">Value</th>
               <th scope="col" data-sort="quality_score">Quality</th>
               <th scope="col" data-sort="risk_score">Resilience</th>
-              <th scope="col" data-sort="dip_score">Price context</th>
-              <th scope="col" data-sort="confidence">Confidence</th>
-              <th scope="col" data-sort="market_cap">Size</th>
-              <th scope="col" data-sort="decision">Rating</th>
+              <th scope="col" data-sort="dip_score">Dip</th>
+              <th scope="col" data-sort="current_price">Price</th>
+              <th scope="col" data-sort="fair_value">Est. Value</th>
+              <th scope="col" data-sort="discount_pct">Discount</th>
             </tr>
           </thead>
           <tbody id="stocksTableBody">
-            <tr><td colspan="11" class="d-empty">Loading the list...</td></tr>
+            <tr><td colspan="14" class="d-empty">Loading the list...</td></tr>
           </tbody>
         </table>
       </div>
 
-      <p class="d-note"><strong>Not financial advice.</strong> These are model results from public data, for research only. An estimate can be wrong. <span class="pro-only">The ! mark means “check data”: two sources disagree or a figure looks unusual.</span> Do your own checks before you invest. Companies marked New joined the list recently.</p>
+      <p class="d-note"><strong>Not financial advice.</strong> These are model results from public data, for research only. An estimate can be wrong. <span class="pro-only">The ! mark means “check data”: a figure is missing, unusual or does not match.</span> Do your own checks before you invest. Companies marked New joined the list recently. US companies are always listed first, then the UK, Europe, Australia, Japan and other markets.</p>
 
       <p id="tickerInsightHint" class="ticker-insight-hint" style="display:none;">
         Select any company to open the company research note.
@@ -302,7 +307,7 @@
               <span id="pillarValRisk" class="pillar-value-label">—</span>
             </div>
             <div class="pillar-item">
-              <span class="pillar-label">Price context</span>
+              <span class="pillar-label">Dip (Price Context)</span>
               <div class="pillar-track"><div id="pillarFillDip" class="pillar-fill dip" style="width:0%"></div></div>
               <span id="pillarValDip" class="pillar-value-label">—</span>
             </div>
@@ -317,8 +322,8 @@
       <section class="exchange-globe-panel" id="exchangeGlobePanel" aria-label="Exchange globe filter">
         <div class="exchange-globe-head">
           <div>
-            <h2>Filter by exchange</h2>
-            <p>Tap a dot on the globe, or pick an exchange from the list.</p>
+            <h2>Filter by Exchange</h2>
+            <p>Drag the globe and tap a dot, or pick an exchange from the list.</p>
           </div>
           <button id="clearExchangeFilterBtn" class="btn-secondary" type="button">Show all</button>
         </div>
@@ -338,19 +343,19 @@
 
       <!-- Metrics Legend -->
       <details class="metrics-legend-panel" style="margin: 32px 0 24px; border-radius: 8px; padding: 16px;">
-        <summary class="metrics-legend-summary" style="cursor: pointer; font-weight: 600; margin-bottom: 12px; user-select: none;">What the columns mean</summary>
+        <summary class="metrics-legend-summary" style="cursor: pointer; font-weight: 600; margin-bottom: 12px; user-select: none;">Understanding the Metrics</summary>
         <div style="font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin-top: 12px;">
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Value:</strong> Quantifies undervaluation relative to intrinsic worth. Higher scores reflect deeper discounts to fair value.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Quality:</strong> Measures financial health, competitive positioning, and operational efficiency.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Resilience:</strong> Evaluates balance sheet strength and earnings stability. Higher scores indicate greater resilience in downturns.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Price context:</strong> Where the price sits against its past year. A fall of 15 to 35% from the high scores best. A share within 5% of its high scores low, which is why 30 is common.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Quality:</strong> Measures profitability: return on equity, return on assets, and gross, operating and net margins.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Resilience:</strong> Evaluates balance sheet strength, liquidity, and how well profits are backed by cash. Higher scores indicate greater resilience.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Dip (Price Context):</strong> Where the price sits against its past year. A fall of 15 to 35% from the high scores best. A share within 5% of its high scores low, which is why 30 is common.</p>
           <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Confidence:</strong> How many valuation methods could be used, how closely they agree, and how recent the accounts are. 100% is the highest.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Gap:</strong> Current price versus estimated fair value. Positive percentages indicate undervaluation.</p>
-          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Research Status:</strong> Passed highlights the strongest current combination of valuation, business quality, resilience, and price context. Watch means it came close and warrants further review. Did not pass sits outside the preferred range under current conditions.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Discount:</strong> One minus the price divided by the estimated value. If the price is at or above the estimated value, the row shows no discount and is not marked Passed.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Estimated value:</strong> On the Core list, the middle of up to five valuation methods. On the AI Hybrid list, the average price target set by analysts. Both are rounded, because no estimate is exact. Price and estimated value are in the currency shown under the price.</p>
+          <p style="margin-bottom: 10px;"><strong style="color: var(--accent-green);">Rating:</strong> Passed highlights the strongest current combination of valuation, business quality, resilience, and price context. The list shows companies that passed. Needs checking means the price is not below the estimated value, or a figure is missing.</p>
           <p class="metrics-legend-footnote" style="margin-top: 16px; padding-top: 12px; font-size: 14px;">
             Scores are model outputs based on public data. They are for screening and research only, not advice. Always do your own due diligence before making investment decisions. 
-            <a href="methodology.html" style="color: var(--accent-green); text-decoration: underline;">How the model works</a> &middot; 
-            <a href="value-investing-glossary.html" style="color: var(--accent-green); text-decoration: underline;">Glossary of terms</a>
+                        <a href="value-investing-glossary.html" style="color: var(--accent-green); text-decoration: underline;">Glossary of terms</a>
           </p>
         </div>
       </details>
@@ -381,9 +386,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
   <script src="js/config.js?v=20260317b"></script>
-  <script src="js/metric-definitions.js?v=20260317b"></script>
-  <script src="js/metric-tooltips.js?v=20260317b"></script>
-  <script src="js/dashboard.js?v=20261228r7"></script>
-  <script src="js/mobile-menu.js?v=20260409c"></script>
+  <script src="js/metric-definitions.js?v=20261228v2"></script>
+  <script src="js/metric-tooltips.js?v=20261228v2"></script>
+  <script src="js/valuation-check.js?v=20261228v2"></script>
+  <script src="js/dashboard.js?v=20261228v2"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
 </body>
 </html>

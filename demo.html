@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/sample-output-table.jpg">
   <meta name="twitter:image:alt" content="Stedrok delayed demo ranked table">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/site.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
     <script type="application/ld+json">
@@ -155,10 +155,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -172,9 +172,9 @@
   <main id="main">
     <section class="demo-hero">
       <div class="container">
-        <h1 class="demo-hero-title">See the screener output in action. No login required.</h1>
+        <h1 class="demo-hero-title">See the Screener Output in Action. No Login Required.</h1>
         <p class="demo-lead">
-          This is a delayed public preview of the Stedrok four-pillar output, the same ranked format Pro members see each weekday, with scores for <strong>value</strong>, <strong>quality</strong>, <strong>resilience</strong> and <strong>price context</strong>. Below is a limited sample. <a href="register.html">Create a free account</a> to see 3 current stocks.
+          This is a delayed public preview of the Stedrok four-pillar output, the same ranked format Pro members see each weekday, with scores for <strong>value</strong>, <strong>quality</strong>, <strong>resilience</strong> and <strong>price context</strong>. Below is an example from a past date, not today’s list. <a href="register.html">Create a free account</a> to see 3 current stocks.
         </p>
 
         <div class="demo-actions">
@@ -188,9 +188,9 @@
       </div>
     </section>
 
-    <section class="stage" id="sample-output" aria-label="Sample screener results"><div class="container"><noscript><style>.scr-bar{display:none!important}</style></noscript><div class="scr">
-<div class="scr-bar"><label for="fGap">Priced at least <output id="oGap">20%</output> below estimate<input type="range" id="fGap" min="20" max="45" step="1" value="20"></label><label for="fQuality">Quality score of <output id="oQuality">50</output> or more<input type="range" id="fQuality" min="50" max="85" step="1" value="50"></label><label for="fSort">Sort by<select id="fSort"><option value="gap">Gap to estimate</option><option value="value">Value score</option><option value="quality">Quality score</option><option value="resilience">Resilience score</option></select></label><p id="scrCount" aria-live="polite">10 of 10 shown</p></div>
-<div><div class="hd" aria-hidden="true"><span>Company</span><span>Price</span><span>Estimate</span><span>Gap to estimate</span></div><ul id="scrList">
+    <section class="stage" id="sample-output" aria-label="Sample screener results"><div class="container"><p class="ex"><b>EXAMPLE ONLY</b> <span>These prices and results are from 17 November 2026 and are not correct as of today. They show how Stedrok works and what you get as a member.</span></p><noscript><style>.scr-bar{display:none!important}</style></noscript><div class="scr">
+<div class="scr-bar"><label for="fGap">Priced at least <output id="oGap">20%</output> below estimate<input type="range" id="fGap" min="20" max="45" step="1" value="20"></label><label for="fQuality">Quality score of <output id="oQuality">50</output> or more<input type="range" id="fQuality" min="50" max="85" step="1" value="50"></label><label for="fSort">Sort by<select id="fSort"><option value="gap">Discount</option><option value="value">Value score</option><option value="quality">Quality score</option><option value="resilience">Resilience score</option></select></label><p id="scrCount" aria-live="polite">10 of 10 shown</p></div>
+<div><div class="hd" aria-hidden="true"><span>Company</span><span>Price</span><span>Estimate</span><span>Discount</span></div><ul id="scrList">
 <li data-name="Veracyte" data-ticker="VCYT" data-sector="Healthcare" data-country="United States" data-price="$24.01" data-est="$41.38" data-gap="42" data-value="87" data-quality="59" data-resilience="98" data-context="30"><button type="button" aria-expanded="false"><span><b>Veracyte</b><small>VCYT</small></span><span class="v">$24.01</span><span class="v">$41.38</span><span class="gap"><i><u style="width:58%"></u></i><b>42%</b></span></button></li>
 <li data-name="Sandisk" data-ticker="SNDK" data-sector="Technology" data-country="United States" data-price="$809.11" data-est="$1,264.69" data-gap="36" data-value="83" data-quality="81" data-resilience="87" data-context="30"><button type="button" aria-expanded="false"><span><b>Sandisk</b><small>SNDK</small></span><span class="v">$809.11</span><span class="v">$1,264.69</span><span class="gap"><i><u style="width:64%"></u></i><b>36%</b></span></button></li>
 <li data-name="Paysign" data-ticker="PAYS" data-sector="Technology" data-country="United States" data-price="$9.54" data-est="$14.07" data-gap="32" data-value="51" data-quality="63" data-resilience="75" data-context="70"><button type="button" aria-expanded="false"><span><b>Paysign</b><small>PAYS</small></span><span class="v">$9.54</span><span class="v">$14.07</span><span class="gap"><i><u style="width:68%"></u></i><b>32%</b></span></button></li>
@@ -204,9 +204,9 @@
 </ul><p class="scr-none" id="scrNone" hidden>No sample company meets both settings. Move a slider back to the left.</p></div>
 <div><div class="scr-d" id="scrDetail"><h3 id="dName">Veracyte</h3><p class="m" id="dMeta">VCYT, Healthcare, United States</p><div class="big"><div><span>Price</span><b id="dPrice">$24.01</b><i id="dBar" style="width:58%"></i></div><div><span>Estimated value</span><b id="dEst">$41.38</b><i><u id="dGap" style="width:42%"></u></i></div></div><p class="say" id="dSay">The price was 42% below the estimated value.</p><div class="bars"><div><span>Value</span><i><u id="b_value" style="width:87%"></u></i><b id="d_value">87</b></div><div><span>Quality</span><i><u id="b_quality" style="width:59%"></u></i><b id="d_quality">59</b></div><div><span>Resilience</span><i><u id="b_resilience" style="width:98%"></u></i><b id="d_resilience">98</b></div><div><span>Price context</span><i><u id="b_context" style="width:30%"></u></i><b id="d_context">30</b></div></div></div></div>
 </div>
-<p class="scr-note">Twenty of the 45 companies that passed on 17 November 2026 carried a data warning. These ten come from the other 25, with that day's prices. Scores are out of 100. These are model results from a past date, not current prices or recommendations. <a href="lists/stocks-below-intrinsic-value.html">See how the list was made</a>.</p></div></section>
+<p class="scr-note">Ten companies from one past run, with the prices used that day. Scores are out of 100. This is not a current list and not a recommendation. <a href="lists/stocks-below-intrinsic-value.html">See how the list was made</a>.</p></div></section>
 <section class="demo-section demo-anchor" id="demoTableShot">
-      <div class="container"><details class="old"><summary><h2>A sample from our stock screener for undervalued stocks</h2><span>Three companies from February 2026, with the full company note</span></summary>
+      <div class="container"><details class="old"><summary><h2>A Sample from Our Stock Screener for Undervalued Stocks</h2><span>Example only: three companies from February 2026, with the full company note</span></summary>
         <p class="demo-section-lead">
           Three sample companies from 25 February 2026. Select a symbol to open its insight card.
         </p>
@@ -285,7 +285,7 @@
           </article>
           <article class="demo-pillar">
             <h3>Quality</h3>
-            <p>Tracks business durability and operating quality, including profitability consistency and balance-sheet discipline.</p>
+            <p>Tracks business quality using return on equity, return on assets, and gross, operating and net margins.</p>
           </article>
           <article class="demo-pillar">
             <h3>Resilience</h3>
@@ -303,7 +303,7 @@
         </div>
       </div>
       <div class="container">
-        <h2>Looking for a screener for high ROIC, low debt stocks?</h2>
+        <h2>Looking for a Screener for High ROIC, Low Debt Stocks?</h2>
         <p class="demo-section-lead">Stedrok covers part of this. It scores return on equity, return on assets, margins and debt for every company, but it does not calculate ROIC. For ROIC on one company, use the free <a href="roic-calculator.html">ROIC calculator</a>.</p>
       </div>
     </section>
@@ -337,8 +337,8 @@
     </aside>
   <section class="cta-section">
     <div class="container">
-      <h2>Ready to use the real screener?</h2>
-      <p>A free account shows 3 current stocks. Pro shows the full ranked list for $5 a month.</p>
+      <h2>Ready to Use the Real Screener?</h2>
+      <p>A free account shows 3 current stocks. Pro shows the full ranked list for US$5 a month.</p>
       <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="pricing.html" class="btn-secondary">View Pricing</a></div>
       <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
@@ -362,9 +362,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
   <script src="js/demo.js?v=20261228b"></script>
-  <script src="js/screener-view.js?v=20261228r4" defer></script>
+  <script src="js/screener-view.js?v=20261228v2" defer></script>
 </body>
 </html>

@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <p style="color: var(--text-secondary); font-weight:600;">Free Plan</p>
       <p style="color: var(--text-secondary); margin-top:6px; font-size:13px;">You&#39;re tracking up to 3 stocks. Upgrade to unlock unlimited stocks, full analytics, StedrokGPT Research Lab access, and priority support.</p>
       <a href="pricing.html" class="btn-primary" style="margin-top:12px; display:inline-block;">
-        Upgrade to Pro &mdash; $5/month
+        Upgrade to Pro &mdash; US$5/month
       </a>
     `;
   }

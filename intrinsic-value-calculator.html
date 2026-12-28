@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v1">
+  <link rel="stylesheet" href="css/site.css?v=20261228v2">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -112,10 +112,10 @@
         </button>
         <ul class="nav-links" id="navLinks">
           <li><a href="demo.html">Demo</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
           <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="learn.html">Learn</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="auth-buttons" id="authButtons">
@@ -142,18 +142,18 @@
         <p class="calc-note"><strong>Note:</strong> These calculators are general educational tools. They are not personal financial advice or a recommendation to buy or sell any security. The result is only as good as the numbers you enter, and every input is an estimate. Do your own research and consider a licensed adviser before investing. Everything is calculated in your browser; nothing you type is sent anywhere.</p>
 
 </div>
-<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#how-this-two-stage-dcf-calculator-works">How this two-stage DCF calculator works</a><a href="#worked-example-sample-numbers">Worked example (sample numbers)</a><a href="#real-example-microsoft-fiscal-2026">Real example: Microsoft, fiscal 2026</a><a href="#when-not-to-use-a-dcf-to-value-a-stock">When not to use a DCF to value a stock</a><a href="#how-stedrok-uses-intrinsic-value">How Stedrok uses intrinsic value</a><a href="#frequently-asked-questions">Frequently asked questions</a><a href="#embed">Add this calculator to your site</a><a href="#more-free-tools">More free tools</a></div></details></nav>
-<div class="prose"><h2 id="how-this-two-stage-dcf-calculator-works">How this two-stage DCF calculator works</h2>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#how-this-two-stage-dcf-calculator-works">How This Two-Stage DCF Calculator Works</a><a href="#worked-example-sample-numbers">Worked Example (Sample Numbers)</a><a href="#real-example-microsoft-fiscal-2026">Real Example: Microsoft, Fiscal 2026</a><a href="#when-not-to-use-a-dcf-to-value-a-stock">When Not to Use a DCF to Value a Stock</a><a href="#how-stedrok-uses-intrinsic-value">How Stedrok Uses Intrinsic Value</a><a href="#frequently-asked-questions">Frequently Asked Questions</a><a href="#embed">Add This Calculator to Your Site</a><a href="#more-free-tools">More Free Tools</a></div></details></nav>
+<div class="prose"><h2 id="how-this-two-stage-dcf-calculator-works">How This Two-Stage DCF Calculator Works</h2>
 <p>A discounted cash flow (DCF) model values a business as the sum of the cash it will produce in the future, with each future dollar reduced (discounted) because money later is worth less than money now. This calculator uses a common two-stage model:</p>
 <ol class="calc-list">
   <li><strong>Years 1-10:</strong> free cash flow grows at your stage-one rate for five years, then at your stage-two rate for the next five. Each year's cash flow is divided by (1 + discount rate)<sup>year</sup>.</li>
   <li><strong>Terminal value:</strong> after year 10 the business is assumed to grow at the terminal rate forever. Its value at year 10 is cash flow &times; (1 + terminal growth) &divide; (discount rate &minus; terminal growth), then discounted back ten years.</li>
   <li><strong>Net cash:</strong> cash minus debt per share is added at the end, because a buyer of the whole company would get the cash and take on the debt.</li>
 </ol>
-<h2 id="worked-example-sample-numbers">Worked example (sample numbers)</h2>
+<h2 id="worked-example-sample-numbers">Worked Example (Sample Numbers)</h2>
 <p>The form starts with a sample company: $5.00 of free cash flow per share, 8% growth for five years, 5% for the next five, 2.5% terminal growth, a 9% discount rate and $2.00 of net cash per share. Ten years of cash flow are worth about $45.69 today and the terminal value about $62.46, so with the $2.00 of net cash the estimate is about <strong>$110.15 per share</strong>. At a $95 share price that is a margin of safety of about 14%.</p>
 <p>Notice that more than half of the value sits in the terminal value. That is normal for a DCF, and it is why small changes to the assumptions move the answer a lot: change the discount rate from 9% to 10% and the estimate drops to about $94.95, below the $95 price.</p>
-<h2 id="real-example-microsoft-fiscal-2026">Real example: Microsoft, fiscal 2026</h2>
+<h2 id="real-example-microsoft-fiscal-2026">Real Example: Microsoft, Fiscal 2026</h2>
 <p>Figures are from Microsoft's <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/" rel="noopener">annual report (Form 10-K) for the year ended 30 June 2026</a>, rounded.</p>
 <ul class="calc-list">
   <li><strong>Free cash flow:</strong> $182.9 billion of operating cash flow minus $115.9 billion of capital spending is $67.0 billion, or about $8.99 for each of 7.453 billion diluted shares.</li>
@@ -161,30 +161,31 @@
   <li><strong>Assumptions (ours, for illustration):</strong> 8% growth for five years, 5% for the next five, 2.5% after that and a 9% discount rate.</li>
 </ul>
 <p>The calculator returns about <strong>$199.35 per share</strong>, with 58% of the discounted cash flow coming from the terminal value. At a 10% discount rate it returns about $172.03. Capital spending was unusually high that year, up from $64.6 billion the year before, so free cash flow was low compared with profit. A single year can mislead, and a different starting figure gives a very different answer. It shows the arithmetic only and says nothing about whether the shares suit you.</p>
-<h2 id="when-not-to-use-a-dcf-to-value-a-stock">When not to use a DCF to value a stock</h2>
+<h2 id="when-not-to-use-a-dcf-to-value-a-stock">When Not to Use a DCF to Value a Stock</h2>
 <ul class="calc-list">
   <li><strong>Negative or erratic free cash flow:</strong> start-ups, turnarounds and cyclical companies at the bottom of a cycle. The calculator refuses negative cash flow on purpose.</li>
   <li><strong>Banks and insurers:</strong> for them, debt is raw material rather than financing, so free cash flow is not meaningful. Price-to-book and return on equity work better.</li>
   <li><strong>One-off years:</strong> use a normalised figure, such as the average of the last three to five years, rather than a single unusually good year.</li>
 </ul>
-<h2 id="how-stedrok-uses-intrinsic-value">How Stedrok uses intrinsic value</h2>
+<h2 id="how-stedrok-uses-intrinsic-value">How Stedrok Uses Intrinsic Value</h2>
 <p>The Stedrok screener estimates intrinsic value for every company it scores, using several methods and data-quality checks rather than one formula, then ranks companies by the gap between price and value alongside quality and balance-sheet strength. The <a href="methodology.html">methodology</a> explains the scoring in detail.</p>
 
         <p>Read the guide: <a href="how-to-calculate-intrinsic-value.html">How to Calculate the Intrinsic Value of a Stock</a>.</p>
-        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
         <h3>What discount rate should I use in a DCF?</h3><p>Use the annual return you require to own the stock. Many investors use 8-10% for large, stable companies and 10-12% or more for smaller or riskier ones. A higher rate gives a lower value.</p><h3>Why is the terminal value so large?</h3><p>Cash flows after year 10 continue forever, so they usually make up 50-75% of the total. That is why the terminal growth rate should be conservative, at or below long-run economic growth.</p><h3>Is the result the price I should pay?</h3><p>No. It is an estimate that depends entirely on your assumptions. Value investors usually want a margin of safety, buying only when the price is well below their estimate.</p>
-        <h2 id="embed">Add this calculator to your site</h2>
+        <h2 id="embed">Add This Calculator to Your Site</h2>
         <p><label for="embed-code">Free to use. Copy this code into your page. The credit link is optional.</label></p>
         <textarea id="embed-code" readonly rows="5" spellcheck="false">&lt;iframe src=&quot;https://stedrok.org/embed/intrinsic-value-calculator.html&quot; title=&quot;Intrinsic Value Calculator for Stocks (Two-Stage DCF)&quot; width=&quot;100%&quot; height=&quot;1290&quot; style=&quot;border:0;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p&gt;Calculator by &lt;a rel=&quot;nofollow&quot; href=&quot;https://stedrok.org/intrinsic-value-calculator.html&quot;&gt;Stedrok&lt;/a&gt;&lt;/p&gt;</textarea>
-        <h2 id="more-free-tools">More free tools</h2>
+        <p>On narrow pages and phones, set the height to 1900.</p>
+        <h2 id="more-free-tools">More Free Tools</h2>
         <div class="tool-links"><a href="intrinsic-value-calculator.html" aria-current="page">Intrinsic Value Calculator</a><a href="graham-number-calculator.html">Graham Number Calculator</a><a href="roic-calculator.html">ROIC Calculator</a><a href="altman-z-score-calculator.html">Altman Z-Score Calculator</a><a href="margin-of-safety-calculator.html">Margin of Safety Calculator</a></div>
       </div>
 </div>
     </article>
     <section class="cta-section">
     <div class="container">
-      <h2>Ready to start screening?</h2>
+      <h2>Ready to Start Screening?</h2>
       <p>5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
       <div class="cta-buttons"><a href="register.html" class="btn-primary">Start Free &#8212; No Card Required</a><a href="demo.html" class="btn-secondary">View No-Login Demo</a></div>
       <p class="fine">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
@@ -208,9 +209,9 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228r1"></script>
+  <script src="js/mobile-menu.js?v=20261228v2"></script>
   <script src="js/public-auth-nav.js?v=20260317"></script>
   <script src="js/calculators.js?v=20261208"></script>
-  <script src="js/screener-view.js?v=20261228r4" defer></script>
+  <script src="js/screener-view.js?v=20261228v2" defer></script>
 </body>
 </html>

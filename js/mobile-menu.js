@@ -19,9 +19,25 @@ document.addEventListener('DOMContentLoaded', () => {
     ['methodology.html', 'methodology.html'],
     ['learn.html', 'learn.html'],
     ['etfs.html', 'methodology.html'],
-    ['dashboard-guide.html', 'methodology.html'],
-    ['guide-long-term-value-portfolio.html', 'methodology.html'],
-    ['value-investing-glossary.html', 'methodology.html'],
+    ['dashboard-guide.html', 'learn.html'],
+    ['guide-long-term-value-portfolio.html', 'learn.html'],
+    ['value-investing-glossary.html', 'learn.html'],
+    ['altman-z-score-calculator.html', 'learn.html'],
+    ['free-cash-flow-yield.html', 'learn.html'],
+    ['graham-number-calculator.html', 'learn.html'],
+    ['how-to-calculate-intrinsic-value.html', 'learn.html'],
+    ['how-to-find-undervalued-stocks.html', 'learn.html'],
+    ['how-to-pick-stocks.html', 'learn.html'],
+    ['intrinsic-value-calculator.html', 'learn.html'],
+    ['margin-of-safety-calculator.html', 'learn.html'],
+    ['roic-calculator.html', 'learn.html'],
+    ['stocks-below-graham-number.html', 'learn.html'],
+    ['stocks-below-intrinsic-value.html', 'learn.html'],
+    ['value-investing-for-beginners.html', 'learn.html'],
+    ['value-trap-warning-signs.html', 'learn.html'],
+    ['what-is-a-good-roic.html', 'learn.html'],
+    ['what-is-margin-of-safety.html', 'learn.html'],
+    ['what-is-the-graham-number.html', 'learn.html'],
     ['pricing.html', 'pricing.html'],
     ['contact.html', 'contact.html'],
     ['site-map.html', 'contact.html'],
@@ -71,7 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncA11yState = (isOpen) => {
     mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-    navLinks.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (isMobileViewport()) navLinks.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    else navLinks.removeAttribute('aria-hidden');
   };
 
   mobileMenuToggle.type = 'button';

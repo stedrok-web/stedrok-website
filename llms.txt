@@ -76,7 +76,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 - Demo data is intentionally delayed and limited
 
 ## Pricing
-- Stedrok Pro: $5 USD/month - full access to all dashboard views (Core, AI Hybrid), the full ranked list, and CSV export
+- Stedrok Pro: US$5/month - full access to all dashboard views (Core, AI Hybrid), the full ranked list, and CSV export
 - Free tier: 3 ranked preview stocks per data batch, no credit card required
 - [Pricing page](https://stedrok.org/pricing.html)
 
