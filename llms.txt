@@ -7,7 +7,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 - Ranks value stocks by four pillars: Value Score, Quality Score, Risk Score, and Price Context (Dip) Score
 - Computes intrinsic value (fair value) as the median of five methods: PE-based, PB-based, PEG-based, analyst consensus target and a 52-week range anchor
 - Applies 11+ hard gates including margin of safety, Altman Z-score, sector-aware PE/PB limits, and earnings quality
-- Provides two independent screening views: Core (deterministic) and AI Hybrid (Gemini/Groq LLM tournament)
+- Provides two independent screening views: Core (deterministic) and AI Hybrid (beta: a separate list checked by AI against current data and news)
 - Updated each weekday
 
 ## Canonical Pages
@@ -49,8 +49,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 - [Technology](https://stedrok.org/sector-technology.html)
 
 ## Data Surfaces
-- [Public delayed demo dataset](https://stedrok.org/data/demo_sample.json)
-- [Public delayed demo summaries](https://stedrok.org/data/demo_ticker_summaries.json)
+- [Public demo](https://stedrok.org/demo.html): a dated example that shows what the screener can do
 - [ETF picks API (public)](https://stedrok-api.stedrok.workers.dev/api/etf-picks)
 - [Authenticated dashboard](https://stedrok.org/dashboard.html)
 
@@ -73,7 +72,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 
 ## Freshness
 - Stedrok data is refreshed once each weekday, after the US market close
-- Demo data is intentionally delayed and limited
+- The demo and home page example use closing prices from a stated past date. They show what the screener can do. They are not the current list, a recommendation or financial advice
 
 ## Pricing
 - Stedrok Pro: US$5/month - full access to all dashboard views (Core, AI Hybrid), the full ranked list, and CSV export

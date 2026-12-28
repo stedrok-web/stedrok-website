@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (profile && (profile.subscription_status === 'active')) {
     const paidUntil = profile.paid_until
-      ? new Date(profile.paid_until).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+      ? new Date(profile.paid_until).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
       : null;
     statusDiv.innerHTML = `
       <p style="color: var(--accent-green); font-weight:600;">&#10003; Pro Plan — Active</p>
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         and cancel your Stedrok subscription. Your access continues until the end of the current billing period.
       </p>
       <p style="color: var(--text-secondary); margin-top:10px; font-size:13px;">
-        StedrokGPT Equity Research Lab is included with Pro. It can be stricter than Core or AI Hybrid because additional structural hard-stop checks are enforced before output is accepted.
+        StedrokGPT Research Lab is included with Pro. It applies extra checks, so its result can be stricter than Core or AI Hybrid.
       </p>
       <a href="stedrokgpt-cli.html" class="btn-secondary" style="margin-top:12px; display:inline-block;">
         Open StedrokGPT Research Lab &rarr;
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } else {
     statusDiv.innerHTML = `
       <p style="color: var(--text-secondary); font-weight:600;">Free Plan</p>
-      <p style="color: var(--text-secondary); margin-top:6px; font-size:13px;">You&#39;re tracking up to 3 stocks. Upgrade to unlock unlimited stocks, full analytics, StedrokGPT Research Lab access, and priority support.</p>
+      <p style="color: var(--text-secondary); margin-top:6px; font-size:13px;">You can see 3 companies from the current list. Pro adds the full Core and AI Hybrid lists, a research note for each company, StedrokGPT Research Lab and priority support.</p>
       <a href="pricing.html" class="btn-primary" style="margin-top:12px; display:inline-block;">
         Upgrade to Pro &mdash; US$5/month
       </a>
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const messageDiv = document.getElementById('deleteMessage');
     if (messageDiv) {
-      messageDiv.textContent = 'To confirm deletion, email contact@stedrok.org with the subject "Delete My Account". We\'ll remove your data within 48 hours. You\'ll be signed out now.';
+      messageDiv.textContent = 'To confirm deletion, email contact@stedrok.org with the subject "Delete My Account". We\'ll confirm within two business days. You\'ll be signed out now.';
       messageDiv.style.display = 'block';
     }
 

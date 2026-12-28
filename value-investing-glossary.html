@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v2">
+  <link rel="stylesheet" href="css/site.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -37,7 +37,7 @@
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
     "name": "Value Investing Glossary",
-    "description": "Plain language definitions of key value investing and fundamental analysis terms used in the Stedrok scoring framework, including Pick Score, Total Score, Value Score, Quality Score, Risk Score, Dip Score, Fair Value, and Discount %.",
+    "description": "Plain language definitions of key value investing and fundamental analysis terms used in the Stedrok scoring framework, including Pick Score, Total Score, Value Score, Quality Score, Resilience Score, Dip Score, Fair Value, and Discount %.",
     "url": "https://stedrok.org/value-investing-glossary.html"
   }
   </script>
@@ -110,7 +110,7 @@
         </p>
 
         </div>
-<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#capital-allocation">Capital Allocation</a><a href="#current-ratio">Current Ratio</a><a href="#dcf">DCF (Discounted Cash Flow)</a><a href="#debt-to-equity">Debt to Equity Ratio</a><a href="#dip-score">Dip Score</a><a href="#discount-pct">Discount %</a><a href="#drawdown">Drawdown</a><a href="#economic-moat">Economic Moat</a><a href="#enterprise-value">Enterprise Value (EV)</a><a href="#ev-ebitda">EV/EBITDA</a><a href="#fair-value">Fair Value</a><a href="#free-cash-flow">Free Cash Flow (FCF)</a><a href="#free-cash-flow-yield">Free Cash Flow Yield</a><a href="#graham-number">Graham Number</a><a href="#interest-coverage">Interest Coverage Ratio</a><a href="#intrinsic-value">Intrinsic Value</a><a href="#margin-of-safety">Margin of Safety</a><a href="#net-asset-value">Net Asset Value (NAV)</a><a href="#net-debt-ebitda">Net Debt / EBITDA</a><a href="#peg-ratio">PEG Ratio</a><a href="#pick-score">Pick Score</a><a href="#piotroski-f-score">Piotroski F-Score</a><a href="#pb-ratio">Price-to-Book Ratio (P/B)</a><a href="#pe-ratio">Price to Earnings Ratio (P/E)</a><a href="#price-to-fcf">Price to Free Cash Flow (P/FCF)</a><a href="#quality-score">Quality Score</a><a href="#return-on-equity">Return on Equity (ROE)</a><a href="#roic">Return on Invested Capital (ROIC)</a><a href="#risk-score">Risk Score</a><a href="#total-score">Total Score</a><a href="#value-score">Value Score</a></div></details></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><details><summary>On this page</summary><div><a href="#capital-allocation">Capital Allocation</a><a href="#current-ratio">Current Ratio</a><a href="#dcf">DCF (Discounted Cash Flow)</a><a href="#debt-to-equity">Debt to Equity Ratio</a><a href="#dip-score">Dip Score (Price Context)</a><a href="#discount-pct">Discount %</a><a href="#drawdown">Drawdown</a><a href="#economic-moat">Economic Moat</a><a href="#enterprise-value">Enterprise Value (EV)</a><a href="#ev-ebitda">EV/EBITDA</a><a href="#fair-value">Fair Value</a><a href="#free-cash-flow">Free Cash Flow (FCF)</a><a href="#free-cash-flow-yield">Free Cash Flow Yield</a><a href="#graham-number">Graham Number</a><a href="#interest-coverage">Interest Coverage Ratio</a><a href="#intrinsic-value">Intrinsic Value</a><a href="#margin-of-safety">Margin of Safety</a><a href="#net-asset-value">Net Asset Value (NAV)</a><a href="#net-debt-ebitda">Net Debt / EBITDA</a><a href="#peg-ratio">PEG Ratio</a><a href="#pick-score">Pick Score</a><a href="#piotroski-f-score">Piotroski F-Score</a><a href="#pb-ratio">Price-to-Book Ratio (P/B)</a><a href="#pe-ratio">Price to Earnings Ratio (P/E)</a><a href="#price-to-fcf">Price to Free Cash Flow (P/FCF)</a><a href="#quality-score">Quality Score</a><a href="#return-on-equity">Return on Equity (ROE)</a><a href="#roic">Return on Invested Capital (ROIC)</a><a href="#risk-score">Resilience Score</a><a href="#total-score">Total Score</a><a href="#value-score">Value Score</a></div></details></nav>
 <div class="prose"><article class="card">
           <h2 id="capital-allocation">Capital Allocation</h2>
           <p>
@@ -159,7 +159,7 @@
         </article>
 
         <article class="card">
-          <h2 id="dip-score">Dip Score</h2>
+          <h2 id="dip-score">Dip Score (Price Context)</h2>
           <p>
             The Dip Score is Stedrok&#8217;s price context pillar score. It looks at how far the price sits below its 52-week high, whether the shares look oversold (RSI), and where the price sits against its 200-day average.
             A moderate pullback &#8212; where the stock has retreated meaningfully from its
@@ -188,7 +188,7 @@
           <p>
             Discount % is the most direct output of the valuation pillar. Stocks with a high
             positive Discount % can earn a Passed rating when the Quality
-            Score and Risk Score also pass their respective thresholds.
+            Score and Resilience Score also pass their respective thresholds.
           </p>
         </article>
 
@@ -506,13 +506,13 @@
         </article>
 
         <article class="card">
-          <h2 id="risk-score">Risk Score</h2>
+          <h2 id="risk-score">Resilience Score</h2>
           <p>
-            The Risk Score is Stedrok&#8217;s internal score for the balance sheet resilience
+            The Resilience Score is Stedrok&#8217;s internal score for the balance sheet resilience
             pillar. It evaluates a company&#8217;s ability to withstand financial stress using the Altman Z-Score, debt-to-equity, current and quick ratios, and how well profits are backed by cash.
           </p>
           <p>
-            The Risk Score acts as a gate in the composite rating system. If a company fails
+            The Resilience Score acts as a gate in the composite rating system. If a company fails
             to meet the minimum resilience threshold, it cannot be rated Passed, regardless of how strong the Value Score and Quality Score are. This design
             reflects a core principle of the Stedrok framework: a cheap price does not justify
             a fragile balance sheet. Capital preservation is a prerequisite for compounding
@@ -582,8 +582,8 @@
   <script src="js/glossary-schema-sync.js?v=20260317"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
-  <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/screener-view.js?v=20261228v2" defer></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/public-auth-nav.js?v=20261228v3"></script>
+  <script src="js/screener-view.js?v=20261228v3" defer></script>
 </body>
 </html>

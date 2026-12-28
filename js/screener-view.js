@@ -31,8 +31,9 @@
       $('dGap').style.width = `${d.gap}%`;
       const keys = Object.keys(names).sort((a, b) => num(li, b) - num(li, a));
       const top = keys[0];
-      const low = keys[3];
-      $('dSay').textContent = `The price was ${d.gap}% below the estimated value. Its strongest score is ${names[top]} and its weakest is ${names[low]}.`;
+      const low = keys.filter((k) => num(li, k) === num(li, keys[3])).map((k) => names[k]);
+      const weakest = low.length === 1 ? `its weakest is ${low[0]}` : `its weakest are ${low.join(' and ')}`;
+      $('dSay').textContent = `The price was ${d.gap}% below the estimated value. Its strongest score is ${names[top]} and ${weakest}.`;
       Object.keys(names).forEach((k) => {
         $(`d_${k}`).textContent = d[k];
         $(`b_${k}`).style.width = `${d[k]}%`;

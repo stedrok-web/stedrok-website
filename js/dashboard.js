@@ -1489,6 +1489,21 @@ function setupTickerInsightUI(accessToken) {
     if (event.key === 'Escape') {
       hideTickerInsight(true);
     }
+    // Keep Tab inside the open research note
+    if (event.key === 'Tab' && panel?.classList.contains('is-open')) {
+      const items = [...panel.querySelectorAll('a[href], button:not([disabled]), summary')].filter(el => el.offsetParent);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = panel.contains(document.activeElement);
+      if (event.shiftKey && (!inside || document.activeElement === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (!inside || document.activeElement === last)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   const tbody = document.getElementById('stocksTableBody');
@@ -1952,7 +1967,7 @@ function renderNoteFigures(stock, isPreview) {
   const times = v => (v == null || v <= 0 ? null : v.toFixed(1));
   const facts = [
     ['Exchange and currency', listing || null],
-    ['Data as of', formatAsOf(stock.data_date || listDataDate) || null],
+    ['List updated', formatAsOf(stock.data_date || listDataDate) || null],
     ['Confidence in the estimate', stock.confidence != null ? `${Math.round(stock.confidence)}%` : null],
     ['Price to earnings', times(num('peRatio', 'pe_ratio'))],
     ['Price to book', times(num('pbRatio', 'pb_ratio'))],
@@ -2103,7 +2118,7 @@ function renderTable(stocks) {
         : stock.valuation_status === 'ok'
           ? `<b class="d-pos">${Math.round(discountValue)}%</b>`
           : '<b>No discount</b>';
-      const priceMeta = [resolveCurrencyCode(stock), formatAsOf(stock.data_date || listDataDate, true)].filter(Boolean).join(', ');
+      const priceMeta = resolveCurrencyCode(stock);
       tr.innerHTML = `${identityHtml('insight')}
         <td class="d-rt"><span class="badge ${decisionClass}">${_escHtml(ratingLabel || '-')}</span></td>
         <td class="d-mc" data-l="Market cap" data-value="${formatNumericDataValue(stock.market_cap)}">${formatMarketCap(stock.market_cap, stock)}</td>
@@ -2199,10 +2214,11 @@ function exportToCSV() {
   }
 
   // Generate CSV
-  const headers = ['Ticker', 'Company', 'Country', 'Sector', 'Exchange', 'Currency', 'Data As Of', 'Market Cap', 'Confidence', 'Price', 'Estimated Value',
-                   'Estimate Low', 'Estimate High', 'Discount %', 'Value Score', 'Quality Score', 'Risk Score', 'Dip Score', 
+  const headers = ['Ticker', 'Company', 'Country', 'Sector', 'Exchange', 'Currency', 'List Updated', 'Market Cap', 'Confidence %', 'Price', 'Estimated Value',
+                   'Estimate Low', 'Estimate High', 'Discount %', 'Value Score', 'Quality Score', 'Resilience Score', 'Dip Score',
                    'Rating', 'Data Warnings'];
   
+  const round = (value, places) => value == null || value === '' || !Number.isFinite(Number(value)) ? '' : Number(Number(value).toFixed(places));
   const rows = allStocks.map(s => [
     s.ticker,
     s.company_name,
@@ -2211,17 +2227,17 @@ function exportToCSV() {
     s.exchange,
     resolveCurrencyCode(s),
     formatAsOf(s.data_date || listDataDate),
-    s.market_cap || 0,
-    s.confidence || 0,
-    s.current_price,
-    s.fair_value,
-    s.estimate_low,
-    s.estimate_high,
+    round(s.market_cap || 0, 0),
+    round(s.confidence || 0, 1),
+    round(s.current_price, 2),
+    round(s.fair_value, 2),
+    round(s.estimate_low, 2),
+    round(s.estimate_high, 2),
     s.discount_pct == null ? '' : s.discount_pct.toFixed(1),
-    s.value_score,
-    s.quality_score,
-    s.risk_score,
-    s.dip_score,
+    round(s.value_score, 0),
+    round(s.quality_score, 0),
+    round(s.risk_score, 0),
+    round(s.dip_score, 0),
     ratingDisplayLabel(s.decision),
     dataWarnings(s).join('; ')
   ]);
@@ -2242,10 +2258,12 @@ function exportToCSV() {
 }
 
 function normalizeExchangeLabel(exchange) {
-  return String(exchange || '')
+  const label = String(exchange || '')
     .replace(/\s+/g, ' ')
     .replace(/\u00a0/g, ' ')
     .trim();
+  // The AI Hybrid list sends plain "US": same exchange group, priced in US dollars.
+  return /^US$/i.test(label) ? US_EXCHANGE : label;
 }
 
 function normalizeCountryName(country) {

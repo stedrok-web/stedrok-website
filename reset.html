@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
+  <link rel="stylesheet" href="css/main.css?v=20261228v3">
   <link rel="stylesheet" href="css/tokens.css?v=20260316b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v2">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   
   <script type="application/ld+json">
@@ -110,7 +110,7 @@
       </div>
 
       <h1>Set New Password</h1>
-      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">Your password is encrypted end-to-end and never stored in plain text.</p>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">Your password is stored only as a secure hash, never in plain text.</p>
 
       <div id="success-alert" class="callout callout--success" style="display:none;" role="status" aria-live="polite">
         <strong>Password updated!</strong>
@@ -118,6 +118,7 @@
       </div>
 
       <div id="error-alert" class="error-message" style="display:none;" role="alert" aria-live="polite"></div>
+      <p style="margin:12px 0;font-size:15px">Link expired or not working? <a href="reset-password.html">Request a new reset link</a>.</p>
 
       <div id="loading-state" style="text-align:center; padding:20px;" role="status" aria-live="polite">
         <p style="color: var(--text-secondary);">Verifying reset link...</p>
@@ -221,6 +222,6 @@
       submitBtn.textContent = 'Update Password';
     });
   </script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
 </body>
 </html>

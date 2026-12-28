@@ -18,6 +18,8 @@
     if (fcf <= 0) return { error: 'A DCF needs positive free cash flow. For loss-making companies the result would be meaningless.' };
     if (r <= tg) return { error: 'The discount rate must be higher than the terminal growth rate.' };
     if (r < 0.01 || r > 0.5) return { error: 'Use a discount rate between 1% and 50%.' };
+    if (g1 < -0.5 || g1 > 0.5 || g2 < -0.5 || g2 > 0.5) return { error: 'Use growth rates between -50% and 50% a year. Few companies grow faster than that for five years.' };
+    if (tg < -0.05 || tg > 0.05) return { error: 'Use a terminal growth rate between -5% and 5%. No company can outgrow the whole economy forever.' };
     var rows = [], pv = 0, cf = fcf;
     for (var y = 1; y <= 10; y++) {
       cf = cf * (1 + (y <= 5 ? g1 : g2));
@@ -28,6 +30,7 @@
     var terminal = cf * (1 + tg) / (r - tg);
     var terminalPv = terminal / Math.pow(1 + r, 10);
     var value = pv + terminalPv + netCash;
+    if (value <= 0) return { error: 'With these figures the debt is larger than the value of the cash flows, so there is no positive value per share.' };
     return { value: value, pvCashFlows: pv, terminalValue: terminal, terminalPv: terminalPv,
              terminalShare: terminalPv / (pv + terminalPv), rows: rows };
   }
@@ -45,6 +48,7 @@
     cash = isFinite(cash) ? cash : 0;
     if (![ebit, taxRate, debt, equity].every(isFinite)) return { error: 'Fill in every field with a number.' };
     if (taxRate < 0 || taxRate >= 1) return { error: 'Use a tax rate between 0% and 99%.' };
+    if (debt < 0 || cash < 0) return { error: 'Enter debt and cash as zero or a positive number.' };
     var invested = debt + equity - cash;
     if (invested <= 0) return { error: 'Invested capital (debt + equity - cash) must be positive.' };
     var nopat = ebit * (1 - taxRate);
@@ -57,7 +61,8 @@
     if (value <= 0) return { error: 'The value estimate must be positive.' };
     if (price <= 0) return { error: 'The price must be positive.' };
     var out = { value: (value - price) / value };
-    if (isFinite(target) && target >= 0 && target < 1) out.buyBelow = value * (1 - target);
+    if (isFinite(target) && (target < 0 || target >= 1)) return { error: 'Use a target margin between 0% and 99%.' };
+    if (isFinite(target)) out.buyBelow = value * (1 - target);
     return out;
   }
 
@@ -157,3 +162,25 @@
     });
   });
 })(typeof window !== 'undefined' ? window : this);
+
+// Copy button for the embed code
+(() => {
+  const code = document.getElementById('embed-code');
+  if (!code || !navigator.clipboard) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn-secondary';
+  button.textContent = 'Copy code';
+  button.style.marginTop = '12px';
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.value);
+      button.textContent = 'Copied';
+    } catch {
+      code.select();
+      button.textContent = 'Press Ctrl+C or Cmd+C';
+    }
+    setTimeout(() => { button.textContent = 'Copy code'; }, 2500);
+  });
+  code.insertAdjacentElement('afterend', button);
+})();

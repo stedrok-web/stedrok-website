@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/main.css?v=20260409c">
+  <link rel="stylesheet" href="css/main.css?v=20261228v3">
   <link rel="stylesheet" href="css/tokens.css?v=20260317b">
-  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v2">
+  <link rel="stylesheet" href="css/theme-overrides.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
   <style>
     *,
@@ -1376,6 +1376,7 @@
     /* plain look, matching the rest of the site */
     .report-hero{background:var(--bg-surface)!important}
     .report-hero h1{text-shadow:none;font-size:clamp(36px,4.6vw,58px)}
+    .hero .hero-notice,main .hero-notice{margin:20px auto 0}
     .hero-notice,.access-notice,.report-panel{box-shadow:none;background:var(--bg-card);border-color:var(--border-color)}
     .analyze-btn{background:var(--accent-green);border-color:transparent;font-weight:600}
     .cta-section{background:#163f34!important;padding:88px 0!important;border:0!important}
@@ -1460,7 +1461,7 @@
       <div class="container">
         <h1>StedrokGPT Equity Research Lab</h1>
         <p>Fast market snapshot first, then deeper valuation and thesis analysis for long-term equity research.</p>
-        <p class="hero-notice"><strong>Research mode disclaimer:</strong> This lab can be stricter than Core or AI Hybrid. It applies additional structural hard-stop checks and may suppress forward projections when source consistency, valuation integrity, or forensic quality checks do not pass.</p>
+        <p class="hero-notice"><strong>Research only.</strong> Research Lab runs extra checks on the data. If they do not pass, it holds back its estimate, so its answer can be stricter than Core or AI Hybrid.</p>
       </div>
     </section>
 
@@ -1500,13 +1501,12 @@
   
   <section class="section cta-section">
     <div class="container" style="text-align:center">
-      <h2>Ready to Start Screening?</h2>
-      <p class="lead">5,000+ stocks scored each weekday. See 3 ranked stocks free, with no card and no time limit.</p>
+      <h2>Compare with Your Lists</h2>
+      <p class="lead">Research Lab is part of Pro. See the same company next to the rest of the Core and AI Hybrid lists.</p>
       <div class="cta-buttons">
-        <a href="register.html" class="btn btn-primary">Start Free &#8212; No Card Required</a>
-        <a href="demo.html" class="btn btn-secondary">View No-Login Demo</a>
+        <a href="dashboard.html" class="btn btn-primary">Open the Dashboard</a>
+        <a href="pricing.html" class="btn btn-secondary">What Pro Includes</a>
       </div>
-      <p style="margin:18px auto 0;font-size:15px;text-align:center">Cancel anytime &middot; No lock-in &middot; No hidden fees</p>
     </div>
   </section>
 </main>
@@ -1528,8 +1528,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
-  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/public-auth-nav.js?v=20261228v3"></script>
   <script src="js/stedrokgpt-cli.js?v=20261228v2"></script>
 </body>
 </html>

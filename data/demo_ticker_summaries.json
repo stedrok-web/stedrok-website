@@ -2,7 +2,7 @@
   "meta": {
     "source": "stedrok delayed public demo summary subset",
     "generated_at_utc": "2026-02-26T21:18:38Z",
-    "note": "Public demo summary subset. Delayed and limited by design.",
+    "note": "An old example from 25 February 2026 that shows the data format. Not the current list, not a recommendation and not financial advice.",
     "symbols_included": 3,
     "symbols_requested": 3,
     "missing_symbols": []
@@ -11,7 +11,7 @@
     "ACN": {
       "symbol": "ACN",
       "company_name": "Accenture plc",
-      "decision": "BUY",
+      "decision": "PASSED",
       "headline": "Accenture plc passed the screen on 25 February 2026.",
       "summary_300w": "Accenture provides consulting and technology services. It is in the Technology sector and based in Ireland.\n\nOn 25 February 2026 the share price was $196.29 and the model's fair value estimate was $273.15, a gap of 28.1%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 73, quality 60, resilience 76, price context 53. The highest was resilience and the lowest was price context. The value score combines several measures, so it can be modest even when the gap to fair value is wide.\n\nFair value is an estimate and can be wrong. Before relying on a result like this, read the latest company report and check what has changed since the data date.",
       "summary_short": "Accenture provides consulting and technology services. It is in the Technology sector and based in Ireland.\n\nOn 25 February 2026 the share price was $196.29 and the model's fair value estimate was $273.15, a gap of 28.1%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 73, quality 60, resilience 76, price context 53. The highest was resilience and the lowest was price context. The value score combines several measures, so it can be modest even when the gap to fair value is wide.",
@@ -34,7 +34,7 @@
     "EVO.ST": {
       "symbol": "EVO.ST",
       "company_name": "Evolution AB (publ)",
-      "decision": "BUY",
+      "decision": "PASSED",
       "headline": "Evolution AB (publ) passed the screen on 25 February 2026.",
       "summary_300w": "Evolution makes online casino games. It is in the Consumer Cyclical sector and based in Sweden.\n\nOn 25 February 2026 the share price was kr556.20 and the model's fair value estimate was kr700.60, a gap of 20.6%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 64, quality 83, resilience 80, price context 50. The highest was quality and the lowest was price context. The value score combines several measures, so it can be modest even when the gap to fair value is wide.\n\nStedrok has since excluded gambling companies, so Evolution would not pass today. It stays here only as part of the original sample.\n\nFair value is an estimate and can be wrong. Before relying on a result like this, read the latest company report and check what has changed since the data date.",
       "summary_short": "Evolution makes online casino games. It is in the Consumer Cyclical sector and based in Sweden.\n\nOn 25 February 2026 the share price was kr556.20 and the model's fair value estimate was kr700.60, a gap of 20.6%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 64, quality 83, resilience 80, price context 50. The highest was quality and the lowest was price context. The value score combines several measures, so it can be modest even when the gap to fair value is wide.\n\nStedrok has since excluded gambling companies, so Evolution would not pass today. It stays here only as part of the original sample.",
@@ -57,7 +57,7 @@
     "MSFT": {
       "symbol": "MSFT",
       "company_name": "Microsoft Corporation",
-      "decision": "BUY",
+      "decision": "PASSED",
       "headline": "Microsoft Corporation passed the screen on 25 February 2026.",
       "summary_300w": "Microsoft sells software and cloud services. It is in the Technology sector and based in the United States.\n\nOn 25 February 2026 the share price was $400.60 and the model's fair value estimate was $539.83, a gap of 25.8%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 50, quality 75, resilience 77, price context 67. The highest was resilience and the lowest was value. The value score combines several measures, so it can be modest even when the gap to fair value is wide.\n\nFair value is an estimate and can be wrong. Before relying on a result like this, read the latest company report and check what has changed since the data date.",
       "summary_short": "Microsoft sells software and cloud services. It is in the Technology sector and based in the United States.\n\nOn 25 February 2026 the share price was $400.60 and the model's fair value estimate was $539.83, a gap of 25.8%. The model asks for at least 20%, or 12% when quality and resilience are strong, so the company passed on price.\n\nScores out of 100: value 50, quality 75, resilience 77, price context 67. The highest was resilience and the lowest was value. The value score combines several measures, so it can be modest even when the gap to fair value is wide.",

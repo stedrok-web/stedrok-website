@@ -35,7 +35,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v2">
+  <link rel="stylesheet" href="css/site.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <!-- JSON-LD: TechArticle / methodology -->
@@ -163,7 +163,7 @@
             research tools to help you focus your own analysis.
           </p>
         </div>
-        <figure class="mfig"><p>One company, four checks</p><div class="bars"><div><span>Value</span><i><u style="width:58%"></u></i><b>58</b></div><div><span>Quality</span><i><u style="width:68%"></u></i><b>68</b></div><div><span>Resilience</span><i><u style="width:93%"></u></i><b>93</b></div><div><span>Price context</span><i><u style="width:83%"></u></i><b>83</b></div></div><figcaption>Grand Canyon Education on 17 November 2026: price $119.31, estimate $159.47, result Passed. A past model result, not a recommendation.</figcaption></figure>
+        <figure class="mfig"><p>One company, four checks</p><div class="bars"><div><span>Value</span><i><u style="width:58%"></u></i><b>58</b></div><div><span>Quality</span><i><u style="width:68%"></u></i><b>68</b></div><div><span>Resilience</span><i><u style="width:93%"></u></i><b>93</b></div><div><span>Price context</span><i><u style="width:83%"></u></i><b>83</b></div></div><figcaption>Grand Canyon Education in our 17 November 2026 run, at the 16 November close: price $119.31, estimate $159.47, result Passed. A past model result, not a recommendation.</figcaption></figure>
       </div>
     </section>
 
@@ -215,7 +215,7 @@
               A Passed rating usually needs a discount to intrinsic value of at least 20%. The bar is lower for some large or high-quality companies and higher for smaller ones trading near their past-year high. Outlier estimates are capped before aggregation to limit noise. The same inputs always give the same estimate. We do not publish the exact weight of each score.
             </p>
             <p class="pillar-note">
-              Typical inputs include trailing and forward earnings, book value per share, analyst price targets, and the 52-week price range.
+              <strong>Inputs to the Value score:</strong> discount to the estimate, earnings yield (the P/E ratio turned upside down), free cash flow yield, EV/EBITDA, price-to-book and price against the Graham number. The estimate itself uses trailing and forward earnings, book value per share, analyst price targets, expected growth and the 52-week price range.
             </p>
           </article>
 
@@ -225,7 +225,7 @@
               The model looks for steady margins and healthy reinvestment. It prefers durable economics over spikes. It avoids stories that only work in perfect conditions.
             </p>
             <p class="pillar-note">
-              We give greater emphasis to enduring performance and returns on equity and assets than to short bursts of growth.
+              <strong>Inputs to the Quality score:</strong> return on equity, return on assets, and gross, operating and net margins. Limits are adjusted by sector, because a normal margin for a supermarket is a poor one for a software company.
             </p>
           </article>
 
@@ -235,8 +235,7 @@
               The model checks debt, liquidity, and solvency using academically grounded methods, including the Altman Z-Score. Companies in the distress zone are capped at Watch or Did not pass regardless of how cheap they appear. Cheap and weak is not a bargain.
             </p>
             <p class="pillar-note">
-              If a company fails to meet basic resilience expectations, its
-              overall rating is constrained regardless of how cheap it looks.
+              <strong>Inputs to the Resilience score:</strong> the Altman Z-Score, debt-to-equity, current ratio, quick ratio, and how well profits are backed by cash (accruals).
             </p>
           </article>
 
@@ -245,8 +244,7 @@
             <p>
               The model places today's price in a calm historical view. It avoids clear collapse while still allowing drawdowns that may be interesting for further research. It does not try to predict short-term moves. Shares moderately below their past-year high score best. A low score often means the price is still close to that high.</p>
             <p class="pillar-note">
-              The aim is to highlight situations where sentiment has softened
-              while the underlying business remains sound.
+              <strong>Inputs to the Price Context score:</strong> how far the price is below its 52-week high, whether the shares look oversold (RSI), and the price against its 200-day average.
             </p>
           </article>
         </div>
@@ -459,7 +457,7 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
-  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/public-auth-nav.js?v=20261228v3"></script>
 </body>
 </html>

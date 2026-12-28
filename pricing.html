@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok value stock screener dashboard preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v2">
+  <link rel="stylesheet" href="css/site.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <!--JSON-LD: SoftwareApplication / Product -->
@@ -172,7 +172,7 @@
       "name": "What is AI Hybrid?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AI Hybrid (beta) is a separate list for Pro members. It looks at companies that are not on the Core list, scores them, then uses AI to check them against current data and news before they are published. A company can be on the AI Hybrid list without passing Core, and AI Hybrid never changes a Core rating. The two lists do not overlap. Pro members also get StedrokGPT Equity Research Lab. Research Lab may be stricter than Core or AI Hybrid because it applies additional structural hard-stop checks and can suppress forward projections when data integrity checks fail."
+        "text": "AI Hybrid (beta) is a separate list for Pro members. It looks at companies that are not on the Core list, scores them, then uses AI to check them against current data and news before they are published. A company can be on the AI Hybrid list without passing Core, and AI Hybrid never changes a Core rating. The two lists do not overlap. Pro members also get StedrokGPT Equity Research Lab. Research Lab may be stricter than Core or AI Hybrid because it runs extra data checks, and it holds back an estimate when the data does not pass them."
       }
     },
     {
@@ -265,7 +265,7 @@
             <ul class="benefits">
               <li><strong>Full ranked daily list</strong> &#8212; every company that passed, from 5,000+ checked. The number changes daily (45 on 17 November 2026)</li>
               <li>Core and AI Hybrid (beta) dashboard views included. AI Hybrid is a separate list of different companies, checked by AI</li>
-              <li>StedrokGPT Equity Research Lab (beta) with strict structural hard-stop checks, for a closer look at one company at a time</li>
+              <li>StedrokGPT Equity Research Lab (beta) with extra data checks, for a closer look at one company at a time</li>
               <li>Weekday updates with fresh market data</li>
               <li>Price, estimate, four scores and a written note for every company</li>
               <li>Export full list to CSV</li>
@@ -397,7 +397,7 @@
             Your subscription renews monthly until you cancel. Cancel at any time from your Account Settings or directly through PayPal &#8212; no lock-in contracts, no cancellation fees. Your Pro access continues until the end of the current billing period.
           </p>
         </div>
-        <blockquote class="pq"><p>&#8220;The stock market is a device for transferring money from the impatient to the patient. A systematic value framework is how you stay patient with conviction.&#8221;</p><footer>Value investing principle. The Stedrok framework is built around this idea.</footer></blockquote>
+        <blockquote class="pq"><p>A clear set of rules makes it easier to stay patient when prices move.</p><footer>The idea behind the Stedrok framework.</footer></blockquote>
         <p>The five-dollar monthly price covers data, cloud hosting, authentication services, payment processing and ongoing development. There are no add-ons, no upsells and no advertising. We set the price low enough that most long-term investors can treat it as a minor research expense &#8212; about the price of a coffee &#8212; while still keeping the service sustainable.</p>
       </div>
     </section>
@@ -407,7 +407,7 @@
       <h2>The Real Cost of Institutional Research</h2>
       <p class="section-lead">Bloomberg Terminal, FactSet and the full LSEG Workspace desktop are commonly reported at more than $10,000 a year for each user. Stedrok Pro is <strong>US$60 per year</strong> (US$5/month).</p>
       <p>They are much broader products. Stedrok focuses on what individual investors actually need: a rigorous, transparent fundamental screener updated each weekday. No newsfeeds, no FX desks, no features you'll never use. Institutional pricing figures are approximate and based on publicly available information.</p>
-      <div class="cta-buttons c"><a href="#pricing-plans" class="btn-primary">See Plans &amp; Pricing</a><a href="demo.html" class="btn-secondary">View Demo First</a></div>
+      <div class="cta-buttons c"><a href="register.html" class="btn-primary">Start Free</a><a href="demo.html" class="btn-secondary">View Demo First</a></div>
     </div></section>
 
     <!-- Checkout Section -->
@@ -497,7 +497,7 @@
               AI Hybrid (beta) is a separate list for Pro members. It looks at companies that are not on the Core list, scores them, then uses AI to check them against current data and news before they are published. A company can be on the AI Hybrid list without passing Core, and AI Hybrid never changes a Core rating. The two lists do not overlap.
             </p>
             <p>
-              Pro members also get StedrokGPT Equity Research Lab. Research Lab may be stricter than Core or AI Hybrid because it applies additional structural hard-stop checks and can suppress forward projections when data integrity checks fail.
+              Pro members also get StedrokGPT Equity Research Lab. Research Lab may be stricter than Core or AI Hybrid because it runs extra data checks, and it holds back an estimate when the data does not pass them.
             </p>
           </div>
 
@@ -555,8 +555,8 @@
   <!-- Supabase Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
-  <script src="js/public-auth-nav.js?v=20260317"></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/public-auth-nav.js?v=20261228v3"></script>
 
   <script>
     const client = window.supabaseClient;
@@ -575,7 +575,7 @@
       const showState = (kind, title, detail = '', showAction = false) => {
         if (!stateBox || !stateTitle || !stateDetail || !stateAction) return;
         stateBox.style.display = 'block';
-        stateBox.className = kind === 'success' ? 'status-msg status-success' : 'status-msg status-error';
+        stateBox.className = kind === 'success' ? 'status-msg status-success' : kind === 'info' ? 'status-msg' : 'status-msg status-error';
         stateTitle.textContent = title;
         stateDetail.textContent = detail;
         stateAction.style.display = showAction ? 'inline-block' : 'none';
@@ -590,7 +590,7 @@
       };
 
       if (!session) {
-        showState('error', 'Sign in or create an account to upgrade to Pro.', 'New to Stedrok? Create a free account first &#8212; no card required. Already registered? Log in to continue.', true);
+        showState('info', 'Sign in or create an account to upgrade to Pro.', 'New to Stedrok? Create a free account first. No card required. Already registered? Log in to continue.', true);
         const linksDiv = document.getElementById('checkout-state-links');
         if (linksDiv) {
           linksDiv.style.display = 'flex';
@@ -611,7 +611,7 @@
       if (profile?.subscription_status === 'active' && profile?.paid_until) {
         const paidUntil = new Date(profile.paid_until);
         const isExpired = paidUntil < new Date();
-        const paidUntilStr = paidUntil.toLocaleDateString();
+        const paidUntilStr = paidUntil.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
         if (!isExpired) {
           showState('success', 'Pro access already active.', 'Paid until: ' + paidUntilStr, false);
           const linksDiv = document.getElementById('checkout-state-links');
@@ -625,9 +625,9 @@
           return;
         }
         showState('error', 'Pro subscription expired.', 'Expired: ' + paidUntilStr + '. Re-subscribe below to restore access.', false);
+      } else {
+        hideState();
       }
-
-      hideState();
 
       // Load PayPal SDK dynamically with correct client ID
       const script = document.createElement('script');

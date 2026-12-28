@@ -7,15 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const navbar = mobileMenuToggle.closest('.navbar');
   const logoLink = navbar ? navbar.querySelector('.logo') : null;
-  const isMobileViewport = () => window.innerWidth <= 768;
+  const isMobileViewport = () => window.innerWidth <= 1100;
   const routeAliases = new Map([
     ['index.html', '__home__'],
     ['index.audit.html', '__home__'],
     ['/', '__home__'],
     ['philosophy.html', 'philosophy.html'],
-    ['about.html', 'philosophy.html'],
-    ['authors.html', 'philosophy.html'],
-    ['research-trust-disclosures.html', 'philosophy.html'],
     ['methodology.html', 'methodology.html'],
     ['learn.html', 'learn.html'],
     ['etfs.html', 'methodology.html'],
@@ -39,11 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['what-is-margin-of-safety.html', 'learn.html'],
     ['what-is-the-graham-number.html', 'learn.html'],
     ['pricing.html', 'pricing.html'],
-    ['contact.html', 'contact.html'],
-    ['site-map.html', 'contact.html'],
-    ['terms.html', 'contact.html'],
-    ['privacy.html', 'contact.html'],
-    ['404.html', 'contact.html']
+    ['contact.html', 'contact.html']
   ]);
 
   const normalizePath = (value) => {
@@ -154,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > 1100) {
       closeMenu();
       navLinks.removeAttribute('aria-hidden');
     } else {

@@ -1718,3 +1718,5 @@ footer {
   color: var(--accent-green, #4ade80);
   margin-bottom: 6px;
 }
+/* Tablets use the phone menu: the full menu needs about 1100px */
+@media (min-width:769px) and (max-width: 1100px){.mobile-menu-toggle{display: flex;}.navbar{position: relative; flex-wrap: wrap; align-items: center;}.nav-links{width: 100%; order: 3; flex-direction: column; gap: 12px; margin-top: 12px; padding: 14px 0 0; border-top: 1px solid var(--border-color); display: none;}.nav-links.active{display: flex;}.nav-links a{display: block; padding: 4px 0;}.auth-buttons{display: none; width: 100%; order: 4; flex-direction: column; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-color);}.navbar.menu-open .auth-buttons{display: flex;}.auth-buttons .btn-primary,.auth-buttons .btn-secondary,.auth-buttons button{width: 100%; text-align: center;}}

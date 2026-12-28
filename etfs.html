@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://stedrok.org/etfs.html">
   <link rel="alternate" hreflang="x-default" href="https://stedrok.org/etfs.html">
   <meta name="stedrok:data-source" content="Public Stedrok ETF picks API endpoint: /api/etf-picks.">
-  <meta name="stedrok:data-refresh-cadence" content="At least once per trading day via ETF research process and latest_etfs view.">
+  <meta name="stedrok:data-refresh-cadence" content="At least once per trading day via ETF research process.">
   <meta name="stedrok:data-point-in-time" content="Rows reflect the latest completed ETF batch and are for research workflows only.">
 
   <meta property="og:type" content="article">
@@ -32,7 +32,7 @@
   <meta name="twitter:image" content="https://stedrok.org/img/og-home.jpg">
   <meta name="twitter:image:alt" content="Stedrok ETF research coverage preview">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=20261228v2">
+  <link rel="stylesheet" href="css/site.css?v=20261228v3">
   <link rel="stylesheet" href="css/footer.css?v=20261228v1">
 
   <script type="application/ld+json">
@@ -156,7 +156,7 @@
               <div class="status-value" id="cadenceValue">Trading-day schedule</div>
             </div>
             <div class="status-item">
-              <div class="status-label">Source Check</div>
+              <div class="status-label">Funds Listed</div>
               <div class="status-value" id="validationValue">Loading...</div>
             </div>
           </div>
@@ -165,8 +165,8 @@
         <h2 id="how-to-use-this-research-page">How to Use This Research Page</h2>
         <ol class="list-clean">
           <li>Start with the portfolio role you need to fill: core equity, income support, defensive ballast, or diversification.</li>
-          <li>Review research status, conviction, confidence, and timing together before forming a view on portfolio fit.</li>
-          <li>Treat the entry profile as pacing context rather than an instruction to trade immediately.</li>
+          <li>Review the rating, confidence and timing together before forming a view on portfolio fit.</li>
+          <li>Treat the next step as pacing context rather than an instruction to trade immediately.</li>
           <li>Check holdings overlap so that multiple ETFs do not create hidden concentration in the same exposures.</li>
           <li>Confirm tax, currency, liquidity, and product-structure implications before acting through a broker.</li>
         </ol>
@@ -182,7 +182,7 @@
         </p>
 
         <div class="filters etf-filters" role="group" aria-label="ETF coverage filters">
-          <input id="searchInput" type="search" aria-label="Search ETF table" placeholder="Search symbol, fund name, category, research status, or conviction">
+          <input id="searchInput" type="search" aria-label="Search ETF table" placeholder="Search by symbol, fund name or category">
           <select id="recommendationFilter" aria-label="Filter by research status">
             <option value="ALL">All Research States</option>
             <option value="BUY">Passed</option>
@@ -201,34 +201,29 @@
 
         <div class="table-container" id="tableWrap" style="display:none" tabindex="0" role="region" aria-label="Horizontally scrollable ETF research coverage table">
           <table class="stock-table" id="etfTable">
-            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">ETF research coverage table showing symbol, fund name, research status, conviction, score, confidence, timing, and price context.</caption>
+            <caption style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">ETF research coverage table showing symbol, fund name, rating, next step, score, confidence, timing, yield and price.</caption>
             <thead>
               <tr>
                 <th scope="col">Symbol</th>
                 <th scope="col">Fund Name</th>
                 <th scope="col">Category</th>
-                <th scope="col">Research Status</th>
-                <th scope="col">Entry Profile</th>
-                <th scope="col">Conviction</th>
+                <th scope="col">Rating</th>
+                <th scope="col">Next step</th>
                 <th scope="col">Total Score</th>
                 <th scope="col">Confidence</th>
                 <th scope="col">Timing</th>
-                <th scope="col">Price vs SMA200 %</th>
-                <th scope="col">Yield %</th>
-                <th scope="col">Pullback %</th>
-                <th scope="col">Price (USD)</th>
+                <th scope="col">Yield</th>
+                <th scope="col">Below 52-week high</th>
+                <th scope="col">Price (US$)</th>
               </tr>
             </thead>
             <tbody id="etfTbody">
   <tr class="etf-fallback-row">
-    <td><strong>QQQ</strong></td><td>Invesco QQQ Trust</td><td>Nasdaq-100</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
-  </tr>
+    <td><strong>QQQ</strong></td><td>Invesco QQQ Trust</td><td>Nasdaq-100</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td></tr>
   <tr class="etf-fallback-row">
-    <td><strong>VTV</strong></td><td>Vanguard Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
-  </tr>
+    <td><strong>VTV</strong></td><td>Vanguard Morningstar Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td></tr>
   <tr class="etf-fallback-row">
-    <td><strong>IWD</strong></td><td>iShares Russell 1000 Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td>
-  </tr>
+    <td><strong>IWD</strong></td><td>iShares Russell 1000 Value ETF</td><td>Value</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td></tr>
 </tbody>
           </table>
         </div>
@@ -236,24 +231,24 @@
         <h2 id="how-to-read-the-coverage">How to Read the Coverage</h2>
         <div class="glossary-grid">
           <article class="glossary-item">
-            <h3>Research Status</h3>
+            <h3>Rating</h3>
             <p>Passed and Watch are Stedrok research states that help prioritize review. They are not personal advice or suitability assessments.</p>
           </article>
           <article class="glossary-item">
-            <h3>Entry Profile</h3>
-            <p>Entry profile gives pacing context for a long-term investor. It is a risk-management cue, not a command.</p>
+            <h3>Next Step</h3>
+            <p>The next step gives pacing context for a long-term investor. It is a risk-management cue, not a command.</p>
           </article>
           <article class="glossary-item">
-            <h3>Conviction and Confidence</h3>
-            <p>These fields describe model strength and evidence consistency. Higher values still reflect probability, not certainty.</p>
+            <h3>Confidence</h3>
+            <p>Confidence describes how strong and consistent the evidence is. Higher values still reflect probability, not certainty.</p>
           </article>
           <article class="glossary-item">
             <h3>Total Score</h3>
-            <p>Total score is a composite ranking built from valuation, defense, execution, timing, and income inputs.</p>
+            <p>Total score combines five groups of inputs: price trend and return for the risk taken, steadiness in weak markets, cost and ease of trading, timing, and income. It does not measure whether a fund is cheap.</p>
           </article>
           <article class="glossary-item">
             <h3>Timing and Price Context</h3>
-            <p>Trend versus SMA200, pullback, and related timing fields help frame price context so investors do not chase strength blindly.</p>
+            <p>Timing and the distance below the 52-week high help frame price context so investors do not chase strength blindly.</p>
           </article>
           <article class="glossary-item">
             <h3>Yield and Income Context</h3>
@@ -264,7 +259,7 @@
         <h2 id="how-etf-research-differs-from-stock-research">How ETF Research Differs from Stock Research</h2>
         <ul class="list-clean">
           <li><strong>Passed and Watch only — ETFs have no Did not pass rating.</strong> A poorly-timed entry on an ETF is a price and sizing decision, not a judgment that the fund is fundamentally impaired.</li>
-          <li><strong>Scores are built from fund-level inputs.</strong> ETF scoring draws on expense ratio, yield, diversification breadth, trend behaviour, and relative cost efficiency — not company earnings, management quality, or balance sheet strength.</li>
+          <li><strong>Scores are built from fund-level inputs.</strong> ETF scoring draws on price trend, past volatility, running cost, ease of trading, timing and yield — not company earnings, management quality, or balance sheet strength.</li>
           <li><strong>Passed and Watch reflect portfolio role fit</strong> at current price context, not a recommendation to overweight the underlying sector or asset class.</li>
           <li><strong>Holding similar ETFs does not multiply diversification.</strong> Multiple ETFs with overlapping mandates can silently concentrate exposure. Always verify holdings overlap before combining.</li>
         </ul>
@@ -316,7 +311,7 @@
         </ul>
 
         <div class="callout">
-          <strong>Overlap Warning — Value and Dividend ETFs:</strong> Several widely-held ETFs share substantial holdings. VTV (Vanguard Value ETF), IWD (iShares Russell 1000 Value ETF), VYM (Vanguard High Dividend Yield ETF), and SCHD (Schwab U.S. Dividend Equity ETF) all hold many of the same large-cap value and dividend stocks. Pairing two or more of these adds little genuine diversification and may quietly overweight the same sector and factor exposures. Review fund holdings before combining any ETFs in a single portfolio.
+          <strong>Overlap Warning — Value and Dividend ETFs:</strong> Several widely-held ETFs share substantial holdings. VTV (Vanguard Morningstar Value ETF), IWD (iShares Russell 1000 Value ETF), VYM (Vanguard High Dividend Yield ETF), and SCHD (Schwab U.S. Dividend Equity ETF) all hold many of the same large-cap value and dividend stocks. Pairing two or more of these adds little genuine diversification and may quietly overweight the same sector and factor exposures. Review fund holdings before combining any ETFs in a single portfolio.
         </div>
 
         <h2 id="common-questions">Common Questions</h2>
@@ -530,17 +525,15 @@
             '<tr>',
             '<td>' + renderEtfSymbolCell(row) + '</td>',
             '<td>' + (row.name || '-') + '</td>',
-            '<td>' + (row.category || '-') + '</td>',
-            '<td>' + recommendationTag(row.recommendation) + '</td>',
-            '<td>' + formatEntryAction(row.entryAction) + '</td>',
-            '<td>' + convictionTag(row.conviction) + '</td>',
-            '<td data-value="' + (total === null ? '' : String(total)) + '">' + fmtNum(total, 1) + '</td>',
-            '<td data-value="' + (conf === null ? '' : String(conf)) + '">' + fmtNum(conf, 1) + '</td>',
-            '<td data-value="' + (timing === null ? '' : String(timing)) + '">' + fmtNum(timing, 1) + '</td>',
-            '<td data-value="' + (trend === null ? '' : String(trend)) + '">' + fmtPct(trend, 2) + '</td>',
-            '<td data-value="' + (yieldPct === null ? '' : String(yieldPct)) + '">' + fmtPct(yieldPct, 2) + '</td>',
-            '<td data-value="' + (pullback === null ? '' : String(pullback)) + '">' + fmtPct(pullback, 2) + '</td>',
-            '<td data-value="' + (price === null ? '' : String(price)) + '">' + fmtNum(price, 2) + '</td>',
+            '<td data-l="Category">' + (row.category || '-') + '</td>',
+            '<td data-l="Rating">' + recommendationTag(row.recommendation) + '</td>',
+            '<td data-l="Next step">' + formatEntryAction(row.entryAction) + '</td>',
+            '<td data-l="Total score" data-value="' + (total === null ? '' : String(total)) + '">' + fmtNum(total, 1) + '</td>',
+            '<td data-l="Confidence" data-value="' + (conf === null ? '' : String(conf)) + '">' + fmtNum(conf, 1) + '</td>',
+            '<td data-l="Timing" data-value="' + (timing === null ? '' : String(timing)) + '">' + fmtNum(timing, 1) + '</td>',
+            '<td data-l="Yield" data-value="' + (yieldPct === null ? '' : String(yieldPct)) + '">' + fmtPct(yieldPct, 2) + '</td>',
+            '<td data-l="Below 52-week high" data-value="' + (pullback === null ? '' : String(pullback)) + '">' + fmtPct(pullback === null ? null : Math.abs(pullback), 1) + '</td>',
+            '<td data-l="Price" data-value="' + (price === null ? '' : String(price)) + '">' + fmtNum(price, 2) + '</td>',
             '</tr>'
           ].join('');
         }).join('');
@@ -585,13 +578,8 @@
           } else {
             asOfValue.textContent = 'Available (timestamp not published)';
           }
-
-          const source = String(apiPayload.source_table || 'etfs');
           const count = Number(apiPayload.count);
-          const newCount = Number(apiPayload.new_count);
-          validationValue.textContent = Number.isFinite(count)
-            ? 'Live source verified: ' + count + ' rows (' + source + ')' + (Number.isFinite(newCount) ? '; newly identified at top: ' + newCount : '')
-            : 'Live source verified: (' + source + ')';
+          validationValue.textContent = (Number.isFinite(count) ? count : rows.length) + ' funds on the list';
 
           applyFilters();
         } catch (err) {
@@ -612,8 +600,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
-  <script src="js/mobile-menu.js?v=20261228v2"></script>
-  <script src="js/public-auth-nav.js?v=20260317"></script>
-  <script src="js/screener-view.js?v=20261228v2" defer></script>
+  <script src="js/mobile-menu.js?v=20261228v3"></script>
+  <script src="js/public-auth-nav.js?v=20261228v3"></script>
+  <script src="js/screener-view.js?v=20261228v3" defer></script>
 </body>
 </html>
