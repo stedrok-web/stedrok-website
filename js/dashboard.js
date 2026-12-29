@@ -1393,14 +1393,9 @@ function cleanupInsightSummary(rawText, headlineText) {
       const paraWords = looseNorm.split(/\s+/).slice(0, 6);
       const matchCount = headWords.filter((w, idx) => paraWords[idx] === w).length;
       if (matchCount >= 4) {
-        const sentenceBreak = paragraph.indexOf('. ');
-        if (sentenceBreak > 0 && sentenceBreak < paragraph.length - 10) {
-          const remaining = paragraph.slice(sentenceBreak + 2).trim();
-          if (remaining) {
-            cleaned.push(remaining);
-            continue;
-          }
-        }
+        // Split by sentence so "Inc." in a company name is not read as the end of one.
+        const remaining = noteSentences(paragraph).slice(1).join(' ');
+        if (remaining) cleaned.push(remaining);
         continue;
       }
     }
@@ -1559,11 +1554,49 @@ function findStockByTicker(ticker) {
 
 // Company notes describe results. Any sentence that reads like a prompt to trade is left out.
 const TRADE_PROMPT = /\b(buy|buys|buying|accumulat\w*|staged|sizing|disciplined adds|add on weakness|entry|entries|position size|investment view|classification is)\b/i;
+function noteSentences(paragraph) {
+  return String(paragraph || '')
+    .replace(/(\S+[.!?])\s+(?=[A-Z])/g, (all, word) => (/^\(?(Ltd|Inc|Corp|Co|Cos|Plc|S\.A|N\.V|U\.S|St|vs|No)\.$/i.test(word) ? all : `${word}\n`))
+    .split('\n').map(sentence => sentence.trim()).filter(Boolean);
+}
 function withoutTradePrompts(text) {
   return String(text || '')
     .replace(/\bfair value\b/gi, 'estimated value')
-    .replace(/(\S+[.!?])\s+(?=[A-Z])/g, (all, word) => (/^\(?(Ltd|Inc|Corp|Co|Cos|Plc|S\.A|N\.V|U\.S|St|vs|No)\.$/i.test(word) ? all : `${word}\n`))
-    .split('\n').filter(sentence => !TRADE_PROMPT.test(sentence)).join(' ').trim();
+    .split(/\n\s*\n+/)
+    .map(paragraph => noteSentences(paragraph).filter(sentence => !TRADE_PROMPT.test(sentence)).join(' '))
+    .filter(Boolean).join('\n\n').trim();
+}
+
+// Stored notes contain stock phrases that say nothing about the company, or that report a missing news feed as if there were no news.
+const NO_NEWS_LINE = /^News signal is limited|headline (coverage|relevance|signal)|\bnews feed\b|^(Sparse|Limited)\b[^.]*\b(feed|coverage)\b|company coverage is (limited|not available)/i;
+const EMPTY_LINE = /^News guidance keeps|^Primary watchpoint remains clear|constructive side of the thesis remains clear|latest (model )?refresh|^(Core support remains intact|Fundamental support remains constructive|The thesis still has clear support)\.$|^The AI review supports this \w+ through quality discipline, risk control, and valuation context\.$/i;
+// The price, estimate and scores are drawn above the text, so a sentence that argues with them is left out.
+const VALUATION_LEAD = /^(The pricing backdrop is|Valuation remains central|From a valuation perspective)/i;
+const VALUATION_CLASH = /closer to (fair|estimated) value|near (fair|estimated) value|(fair|estimated) value traits|(fair|estimated)-value score|expensive|stretched|premium|full,|mixed|balanced|not perfectly aligned/i;
+function tidyStoredNote(text, stock, company) {
+  const name = String(company || '').trim();
+  const capitalised = name ? name.charAt(0).toUpperCase() + name.slice(1) : '';
+  const below = Number(stock?.discount_pct) > 0;
+  const seen = new Set();
+  let newsMissing = false;
+  const body = String(text || '').split(/\n\s*\n+/).map(paragraph => noteSentences(paragraph).filter(sentence => {
+    if (NO_NEWS_LINE.test(sentence)) { newsMissing = true; return false; }
+    if (EMPTY_LINE.test(sentence)) return false;
+    if (VALUATION_LEAD.test(sentence) && VALUATION_CLASH.test(sentence)) return false;
+    if (below && /\b(fair|premium|expensive) valuation\b|\b(fair|estimated)-value characteristics\b/i.test(sentence)) return false;
+    const key = normalizeForLooseComparison(sentence);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).join(' ')
+    .replace(/,? (and serves|serving) demand pathways across [^.]*(?=\.)/gi, '')).filter(Boolean).join('\n\n');
+  const cased = capitalised && capitalised !== name ? body.split(capitalised).join(name) : body;
+  return { text: cased, newsMissing };
+}
+// Outlook adds only what the note has not already said.
+function withoutRepeats(text, noteText) {
+  const said = new Set(noteSentences(String(noteText || '').replace(/\n+/g, ' ')).map(normalizeForLooseComparison));
+  return noteSentences(text).filter(sentence => !said.has(normalizeForLooseComparison(sentence))).join(' ');
 }
 
 function buildFallbackSummary(stock) {
@@ -1804,7 +1837,9 @@ function renderTickerInsight(summary, stock) {
   renderNoteFigures(stock, isPreview);
 
   const summaryTextRaw = notShown ? '' : withoutTradePrompts(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w);
-  const summaryTextFull = cleanupInsightSummary(summaryTextRaw, headlineEl?.textContent || '');
+  const note = tidyStoredNote(cleanupInsightSummary(summaryTextRaw, headlineEl?.textContent || ''), stock, company);
+  const summaryTextFull = isPreview || !note.text ? note.text
+    : `${note.text}${note.newsMissing && !summary?.ai_verdict ? '\n\nThis note does not cover company news.' : ''}`;
   if (summaryEl) {
     summaryEl.textContent = summaryTextFull;
     summaryEl.style.display = summaryEl.textContent ? 'block' : 'none';
@@ -1831,7 +1866,7 @@ function renderTickerInsight(summary, stock) {
     for (const _tp of _templatePhrases) {
       guidanceText = guidanceText.replace(_tp, '').trim();
     }
-    guidanceText = guidanceText.replace(/\s{2,}/g, ' ').trim();
+    guidanceText = withoutRepeats(tidyStoredNote(guidanceText, stock, company).text, summaryTextFull);
     const summaryComparable = normalizeForComparison(summaryTextFull);
     const guidanceComparable = normalizeForComparison(guidanceText);
     const shouldShowGuidance = Boolean(guidanceText) &&

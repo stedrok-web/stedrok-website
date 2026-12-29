@@ -126,3 +126,9 @@ main>.container:has(.is-free) .ticker-insight-hint{padding:0!important;margin:0 
 .d-head.d-head{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px;padding:48px 0 28px}
 .d-head.d-head>*{order:0}.d-head.d-head>.dashboard-lane-toggle{order:2;justify-self:center}.d-head.d-head>.d-meta{order:3;justify-content:center;flex-wrap:wrap;gap:4px 16px}.d-head.d-head>#dashboardLaneDescription{order:1;max-width:60ch;text-align:center!important}
 @media(max-width:768px){.d-head.d-head{padding:36px 0 20px}.d-head.d-head>.dashboard-lane-toggle{justify-self:stretch}}
+/* company note: name and Close stay on a solid strip above the scrolling text */
+.ticker-insight-card.ticker-insight-card{padding-top:0!important}
+.ticker-insight-card .ticker-insight-head{position:sticky!important;top:0;z-index:3;align-items:center;margin:0 -34px 18px!important;padding:max(20px,env(safe-area-inset-top)) 34px 14px!important;background:var(--bg-base)!important;border-bottom:1px solid var(--border-subtle)!important}
+.ticker-insight-card .ticker-insight-head>div{min-width:0;overflow-wrap:anywhere}.ticker-insight-card .ticker-insight-meta{margin-top:0!important}
+.ticker-insight-card.ticker-insight-card{padding-bottom:max(32px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+@media(max-width:768px){.ticker-insight-card .ticker-insight-head{margin:0 -20px 16px!important;padding:max(14px,env(safe-area-inset-top)) 20px 12px!important}.ticker-insight-card .ticker-insight-head h3{font-size:22px!important}}
