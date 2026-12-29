@@ -132,3 +132,5 @@ main>.container:has(.is-free) .ticker-insight-hint{padding:0!important;margin:0 
 .ticker-insight-card .ticker-insight-head>div{min-width:0;overflow-wrap:anywhere}.ticker-insight-card .ticker-insight-meta{margin-top:0!important}
 .ticker-insight-card.ticker-insight-card{padding-bottom:max(32px,env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
 @media(max-width:768px){.ticker-insight-card .ticker-insight-head{margin:0 -20px 16px!important;padding:max(14px,env(safe-area-inset-top)) 20px 12px!important}.ticker-insight-card .ticker-insight-head h3{font-size:22px!important}}
+/* Outlook reads at the same size as the note above it */
+.ticker-insight-card :is(.ticker-insight-news,.ticker-insight-newsline){font-size:17px!important;line-height:1.6!important}.ticker-insight-card .ticker-insight-updated{font-size:15px!important}
