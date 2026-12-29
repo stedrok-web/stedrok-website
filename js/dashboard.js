@@ -1569,7 +1569,7 @@ function withoutTradePrompts(text) {
 
 // Stored notes contain stock phrases that say nothing about the company, or that report a missing news feed as if there were no news.
 const NO_NEWS_LINE = /^News signal is limited|headline (coverage|relevance|signal)|\bnews feed\b|^(Sparse|Limited)\b[^.]*\b(feed|coverage)\b|company coverage is (limited|not available)/i;
-const EMPTY_LINE = /^News guidance keeps|^Primary watchpoint remains clear|constructive side of the thesis remains clear|latest (model )?refresh|^(Core support remains intact|Fundamental support remains constructive|The thesis still has clear support)\.$|^The AI review supports this \w+ through quality discipline, risk control, and valuation context\.$/i;
+const EMPTY_LINE = /^News guidance keeps|^Primary watchpoint remains clear|constructive side of the thesis remains clear|latest (model )?refresh|^(Core support remains intact|Fundamental support remains constructive|The thesis still has clear support)\.$|^The AI review supports this \w+ through quality discipline, risk control, and valuation context\.$|^This narrative is refreshed|^News context is \w+, with |^Signal quality is supported|^The leading storyline currently centers|^This (update can support near-term context|coverage is still useful context|headline is older)|^News context supports the thesis|^Recent news (flow is constructive|context appears)|^The hybrid analysis validates|position building\.$/i;
 // The price, estimate and scores are drawn above the text, so a sentence that argues with them is left out.
 const VALUATION_LEAD = /^(The pricing backdrop is|Valuation remains central|From a valuation perspective)/i;
 const VALUATION_CLASH = /closer to (fair|estimated) value|near (fair|estimated) value|(fair|estimated) value traits|(fair|estimated)-value score|expensive|stretched|premium|full,|mixed|balanced|not perfectly aligned/i;
@@ -1581,7 +1581,7 @@ function tidyStoredNote(text, stock, company) {
   let newsMissing = false;
   const body = String(text || '').split(/\n\s*\n+/).map(paragraph => noteSentences(paragraph).filter(sentence => {
     if (NO_NEWS_LINE.test(sentence)) { newsMissing = true; return false; }
-    if (EMPTY_LINE.test(sentence)) return false;
+    if (EMPTY_LINE.test(sentence) || !claimFits(sentence, stock)) return false;
     if (VALUATION_LEAD.test(sentence) && VALUATION_CLASH.test(sentence)) return false;
     if (below && /\b(fair|premium|expensive) valuation\b|\b(fair|estimated)-value characteristics\b/i.test(sentence)) return false;
     const key = normalizeForLooseComparison(sentence);
@@ -1591,7 +1591,71 @@ function tidyStoredNote(text, stock, company) {
   }).join(' ')
     .replace(/,? (and serves|serving) demand pathways across [^.]*(?=\.)/gi, '')).filter(Boolean).join('\n\n');
   const cased = capitalised && capitalised !== name ? body.split(capitalised).join(name) : body;
-  return { text: cased, newsMissing };
+  return { text: plainWording(cased), newsMissing };
+}
+// A headline scan cannot give a company the all-clear, so "no fraud found" claims are not shown. Any fact in the same sentence stays.
+const ALL_CLEAR = /\bno (?:evidence|unresolved|severe|major|material|unusual|significant)\b[^.]*\b(?:fraud|bankruptcy|risks?|sanctions?|probes?|judg(?:e)?ments?)\b/i;
+function withoutAllClear(text) {
+  return noteSentences(text).map(sentence => {
+    const mentions = sentence.match(/^Mentions of (.+?) do not constitute\b/i);
+    if (mentions) return `Recent headlines mention ${mentions[1]}.`;
+    if (/\bdo(?:es)? not (?:constitute|indicate|suggest|represent)\b[^.]*\b(?:risks?|distress|collapse|fraud)\b/i.test(sentence)) return '';
+    const calm = sentence.replace(/,? without (?:indicating|any sign of|signs of) [^.]*\b(?:distress|risks?|fraud)\b[^.]*(?=\.)/i, '');
+    if (!ALL_CLEAR.test(calm)) return calm;
+    const kept = calm.replace(/,? (?:but|with|and|though|while)(?: there (?:is|are))? no (?:evidence|unresolved|severe|major|material|unusual|significant)\b.*$/i, '');
+    return kept !== calm && !ALL_CLEAR.test(kept) ? `${kept}.` : '';
+  }).filter(Boolean).join(' ');
+}
+// Stock sentences that praise the business whatever its scores say, or name the same watchpoint for every company.
+const BLANKET_PRAISE = /^(Conviction across the fundamentals|Cross-checks confirm|The (overall assessment|fundamental picture) supports|Headline-driven moves rarely|Near-term volatility may create noise|Temporary dislocations happen|Market sentiment shifts are normal|Daily price swings are secondary)/i;
+const QUALITY_CLAIM = /^(The investment case is grounded in|Long-term conviction rests on|What matters most here is|The thesis centers on|Core positioning depends on)/i;
+// These describe how complete the data is, but read as if the company itself had been vetted.
+const EVIDENCE_LEAD = /^(The evidence base behind .+ is robust|Model evidence quality is a leading strength|.+ benefits from a strong evidence profile)\b/i;
+const SAME_WATCHPOINT = /^(Main risk checkpoint|Key watchpoint to monitor|Primary watchpoint): execution consistency\.$/i;
+function claimFits(sentence, stock) {
+  if (BLANKET_PRAISE.test(sentence) || SAME_WATCHPOINT.test(sentence) || EVIDENCE_LEAD.test(sentence)) return false;
+  if (QUALITY_CLAIM.test(sentence) && !(Number(stock?.quality_score) >= 70)) return false;
+  const industry = String(stock?.industry || '');
+  if (/Education/i.test(industry) && /inventory discipline/i.test(sentence)) return false;
+  if (/Insurance Brokers/i.test(industry) && /credit quality and capital allocation|funding resilience/i.test(sentence)) return false;
+  return true;
+}
+// One wording for the discount, whatever its size: the percentage is already shown above the note.
+function plainWording(text) {
+  return text
+    .replace(/ shows a sturdy risk profile, which strengthens long-horizon positioning\./gi, ' has a high resilience score.')
+    .replace(/Resilience is the defining feature in (.+?), with downside control supporting patient ownership\./g, '$1 has a high resilience score.')
+    .replace(/Balance sheet resilience leads the (.+?) setup and helps stabilize the thesis\./g, '$1 has a high resilience score.')
+    .replace(/the current pricing points to a high-conviction margin-of-safety setup/gi, 'the price is well below the estimated value')
+    .replace(/resembles a rare deep-discount opportunity/gi, 'looks discounted')
+    .replace(/looks deeply discounted and priced for imperfection/gi, 'looks discounted')
+    .replace(/deep-discount valuation/g, 'discounted valuation').replace(/Deep-discount valuation/g, 'Discounted valuation')
+    .replace(/cash runway discipline/gi, 'cash generation')
+    .replace(/((?:execution|consistency|resilience|quality|discipline)) remains central, and investors/g, '$1 remain central, and investors')
+    .replace(/\bSingapore, Singapore\b/g, 'Singapore');
+}
+// One company headline, in full where the stored line was shortened. The Outlook never repeats it.
+const HEADLINE_LINE = /Latest company headline is [^\n]+?(?= (?:Analyst|Institutional|This|These|News|Treat|Headline|Signal) |\s*(?:\n|$))/;
+function headlineLine(summary) {
+  const full = String(summary?.primary_news_headline || '').trim();
+  const stored = [summary?.summary_short, summary?.summary_300w, summary?.dashboard_story].map(text => String(text || '').match(HEADLINE_LINE)?.[0]).find(Boolean);
+  if (!stored) return '';
+  const start = stored.replace(/^Latest company headline is /, '').replace(/\.+$/, '');
+  return full.startsWith(start) ? `Latest company headline is ${full.replace(/\.+$/, '')}.` : stored;
+}
+function withoutHeadlineLine(text, line) {
+  const value = String(text || '');
+  return (line && value.includes(line) ? value.replace(line, '') : value.replace(HEADLINE_LINE, '')).replace(/ {2,}/g, ' ');
+}
+// The stored news check stops at 240 characters and has its numbers removed, which can leave half a sentence.
+function mendNewsCheck(text, check) {
+  const cut = String(check || '').trim();
+  let out = String(text || '');
+  if (cut.length >= 225 && !/[.!?]$/.test(cut) && out.includes(cut)) {
+    const before = noteSentences(cut).slice(0, -1).join(' ');
+    out = out.replace(cut, before || `${cut.slice(0, cut.lastIndexOf(',')).replace(/[\s,]+$/, '').replace(/, ([^,]+)$/, ', or $1')}.`).replace(/([.!?])\.+/g, '$1');
+  }
+  return out.replace(/ (over|from|in|within|during) the (past|last) (days|weeks|months)\b/gi, '').replace(/ -week (lows?|highs?)\b/gi, ' recent $1');
 }
 // Outlook adds only what the note has not already said.
 function withoutRepeats(text, noteText) {
@@ -1836,25 +1900,23 @@ function renderTickerInsight(summary, stock) {
 
   renderNoteFigures(stock, isPreview);
 
-  let storedText = String(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w || '');
-  // Hybrid notes keep the company headline only in their long form.
-  const newsLine = String(summary?.summary_300w || '').match(/Latest company headline is [^\n]+?(?= (?:Analyst|Institutional|This|These|News|Treat|Headline) |\s*(?:\n|$))/);
-  if (!isPreview && newsLine && !storedText.includes('Latest company headline is')) storedText += `\n\n${newsLine[0]}`;
+  // The headline stands on its own line at the end of the note, for Core and Hybrid alike.
+  const newsLine = isPreview || notShown ? '' : headlineLine(summary);
+  const storedText = withoutHeadlineLine(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w, newsLine);
   const summaryTextRaw = notShown ? '' : withoutTradePrompts(storedText);
   const note = tidyStoredNote(cleanupInsightSummary(summaryTextRaw, headlineEl?.textContent || ''), stock, company);
   const summaryTextFull = isPreview || !note.text ? note.text
-    : `${note.text}${note.newsMissing && !summary?.ai_verdict ? '\n\nThis note does not cover company news.' : ''}`;
+    : `${note.text}${newsLine ? `\n\n${newsLine}` : note.newsMissing && !summary?.ai_verdict ? '\n\nThis note does not cover company news.' : ''}`;
   if (summaryEl) {
     summaryEl.textContent = summaryTextFull;
     summaryEl.style.display = summaryEl.textContent ? 'block' : 'none';
   }
 
   if (guidanceEl) {
-    let guidanceText = notShown ? '' : withoutTradePrompts(stripPrimaryNewsLine(String(summary?.news_guidance || '').trim()));
+    let guidanceText = notShown ? '' : withoutTradePrompts(mendNewsCheck(withoutHeadlineLine(stripPrimaryNewsLine(String(summary?.news_guidance || '').trim()), newsLine), summary?.primary_news_headline));
     // Strip template guidance phrases that leak through from core summaries
     const _templatePhrases = [
       /Supplementary context[^.]*\./gi,
-      /Latest company headline is [^.]*\./gi,
       /Analyst positioning is [^.]*\./gi,
       /Institutional sponsorship is [^.]*\./gi,
       /Headline freshness is [^.]*\./gi,
@@ -1870,7 +1932,11 @@ function renderTickerInsight(summary, stock) {
     for (const _tp of _templatePhrases) {
       guidanceText = guidanceText.replace(_tp, '').trim();
     }
-    guidanceText = withoutRepeats(tidyStoredNote(guidanceText, stock, company).text, summaryTextFull);
+    guidanceText = withoutRepeats(tidyStoredNote(withoutAllClear(guidanceText), stock, company).text, summaryTextFull);
+    // With no headline and nothing left for the Outlook, say plainly that the note has no news in it.
+    if (summaryEl && note.text && !isPreview && !newsLine && !guidanceText && !summaryTextFull.includes('does not cover company news')) {
+      summaryEl.textContent = `${summaryTextFull}\n\nThis note does not cover company news.`;
+    }
     const summaryComparable = normalizeForComparison(summaryTextFull);
     const guidanceComparable = normalizeForComparison(guidanceText);
     const shouldShowGuidance = Boolean(guidanceText) &&
