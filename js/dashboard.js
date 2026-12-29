@@ -1836,7 +1836,11 @@ function renderTickerInsight(summary, stock) {
 
   renderNoteFigures(stock, isPreview);
 
-  const summaryTextRaw = notShown ? '' : withoutTradePrompts(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w);
+  let storedText = String(summary?.dashboard_story || summary?.summary_short || summary?.summary_300w || '');
+  // Hybrid notes keep the company headline only in their long form.
+  const newsLine = String(summary?.summary_300w || '').match(/Latest company headline is [^\n]+?(?= (?:Analyst|Institutional|This|These|News|Treat|Headline) |\s*(?:\n|$))/);
+  if (!isPreview && newsLine && !storedText.includes('Latest company headline is')) storedText += `\n\n${newsLine[0]}`;
+  const summaryTextRaw = notShown ? '' : withoutTradePrompts(storedText);
   const note = tidyStoredNote(cleanupInsightSummary(summaryTextRaw, headlineEl?.textContent || ''), stock, company);
   const summaryTextFull = isPreview || !note.text ? note.text
     : `${note.text}${note.newsMissing && !summary?.ai_verdict ? '\n\nThis note does not cover company news.' : ''}`;
