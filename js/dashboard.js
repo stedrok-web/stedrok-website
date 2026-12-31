@@ -1078,7 +1078,15 @@ async function loadDashboardLane(userToken, laneMode) {
     }
 
     listDataDate = allStocks.find(row => row.data_date)?.data_date || meta.last_updated || '';
-    setupExchangeGlobe(allStocks);
+    // The globe is an extra. A browser that cannot draw 3D graphics must still get the list.
+    try {
+      setupExchangeGlobe(allStocks);
+    } catch (error) {
+      console.warn('Exchange globe could not be drawn:', error);
+      globeView = null;
+      const globeEl = document.getElementById('exchangeGlobe');
+      if (globeEl) globeEl.innerHTML = '<p style="padding:16px;color:var(--text-secondary);">Globe unavailable. Use exchange chips to filter.</p>';
+    }
     applyFilters();
     // Stat bar is updated inside applyFilters() to stay aligned with visible rows.
 
