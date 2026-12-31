@@ -199,3 +199,45 @@
   .sh .sh-small{font-size:1.05rem}
   .sh .sh-intro a.sh-btn{font-size:1.2rem;min-height:56px;padding:0 30px}
 }
+
+/* ---- logo reveal ending ---- */
+@font-face{font-family:"Stedrok Marcellus";src:url("marcellus-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+.sh-dawn{display:none}
+.sh-flare{transform-origin:72.4% 13%;pointer-events:none}
+.sh-rays{transform-origin:304px 36px}
+.sh-logo.is-lit .sh-rays{animation:sh-turn 26s linear infinite}
+@keyframes sh-turn{to{transform:rotate(360deg)}}
+.sh .sh-logo{width:clamp(200px,min(62vw,38vh),420px)}
+.sh .sh-end{gap:14px;margin-bottom:clamp(6px,2.4vh,30px)}
+.sh .sh-word{font-family:"Stedrok Marcellus","Iowan Old Style",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,min(8vw,6.4vh),4rem);line-height:1;letter-spacing:.2em;padding-left:.2em;text-shadow:0 2px 18px rgba(2,6,10,.9)}
+.sh .sh-cta .sh-title{font-size:clamp(1.7rem,min(4.4vw,4.8vh),3.2rem);letter-spacing:-.03em;text-wrap:balance}
+.sh .sh-cta{gap:18px}
+.sh .sh-cta .sh-lede{color:#dbe9e3;text-shadow:0 1px 12px rgba(2,6,10,.95)}
+.sh .sh-cta .sh-small{color:#c9dbd3;text-shadow:0 1px 10px #020806}
+.sh .sh-cta a.sh-secondary{background:rgba(4,14,12,.55)}
+/* without the scroll animation (no script, reduced motion, very short screens) the ending is a still picture */
+.sh:not(.is-live) .sh-cta{background:linear-gradient(180deg,#07140f 0,rgba(7,20,15,.35) 18%,rgba(5,10,14,.6) 55%,rgba(5,10,14,.55) 82%,#07140f 100%),#07140f url("../img/reveal-land.webp") center/cover no-repeat}
+.sh.is-live .sh-dawn{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;background:#07140f url("../img/reveal-land-start.webp") center/cover no-repeat}
+.sh.is-live .sh-dawn.is-still{background-image:url("../img/reveal-land.webp")}
+.sh-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+.sh-dawn.is-still .sh-film{display:none}
+.sh-dawn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07140f 0,rgba(7,20,15,0) 16%,rgba(7,20,15,0) 70%,rgba(7,20,15,.55) 86%,#07140f 100%),radial-gradient(56% 40% at 50% 66%,rgba(5,10,14,.66),rgba(5,10,14,.38) 60%,rgba(5,10,14,0))}
+@media (max-aspect-ratio:9/10){
+  .sh:not(.is-live) .sh-cta{background-image:linear-gradient(180deg,#07140f 0,rgba(7,20,15,.35) 18%,rgba(5,10,14,.6) 55%,rgba(5,10,14,.55) 82%,#07140f 100%),url("../img/reveal-port.webp")}
+  .sh.is-live .sh-dawn{background-image:url("../img/reveal-port-start.webp")}
+  .sh.is-live .sh-dawn.is-still{background-image:url("../img/reveal-port.webp")}
+}
+@media (max-height:740px){
+  .sh.is-live .sh-logo{width:clamp(150px,34vh,270px)}
+  .sh.is-live .sh-end{gap:8px;margin-bottom:4px}
+  .sh.is-live .sh-word{font-size:clamp(1.8rem,5.6vh,2.6rem)}
+  .sh.is-live .sh-cta .sh-title{font-size:clamp(1.5rem,min(5vw,4.6vh),2.3rem)}
+  .sh.is-live .sh-cta .sh-lede{font-size:.98rem}
+  .sh.is-live .sh-cta a.sh-btn{min-height:44px;font-size:.98rem}
+}
+@media (max-height:620px) and (min-width:601px){
+  .sh.is-live .sh-logo{width:104px}
+  .sh.is-live .sh-word{font-size:1.5rem}
+  .sh.is-live .sh-cta{gap:8px;padding-block:12px}
+}
+@media (prefers-reduced-motion:reduce){.sh-logo.is-lit .sh-rays{animation:none}}

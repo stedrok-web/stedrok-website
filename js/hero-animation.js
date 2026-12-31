@@ -92,14 +92,48 @@
     rest.style.clipPath = v >= 1 ? 'none' : 'inset(-10% -10% ' + ((1 - e) * 110 - 10 * e).toFixed(1) + '% -10%)';
     rest.style.transform = e >= 1 ? 'none' : 'perspective(900px) translate3d(0,' + ((1 - e) * 26).toFixed(2) + 'px,0) rotateX(' + ((1 - e) * -22).toFixed(1) + 'deg)';
   });
+  /* the sky behind the ending: a short flight over the lake to the mountain, filmed in advance.
+     It is only fetched near the end of the story; if it cannot play, the last picture is shown. */
+  var sky = $('.sh-dawn'), film = $('.sh-film'), flare = $('.sh-flare'), filmShape = '', rolling = false;
+  function still() { sky.classList.add('is-still'); }
+  function loadFilm() {
+    var shape = stage.clientWidth / stage.clientHeight < 0.9 ? 'port' : 'land';
+    if (shape === filmShape) return;
+    filmShape = shape; rolling = false; sky.classList.remove('is-still');
+    if (navigator.connection && navigator.connection.saveData) { still(); return; }
+    film.textContent = ''; film.muted = true;
+    ['mp4', 'webm'].forEach(function (type) {
+      var s = document.createElement('source');
+      s.src = 'img/reveal-' + shape + '.' + type + '?v=20261231r1'; s.type = 'video/' + type;
+      if (type === 'webm') s.addEventListener('error', still);
+      film.appendChild(s);
+    });
+    film.load();
+  }
+  var DAWN = actor([], 0.7, 0.3, function (v) {
+    sky.style.opacity = v.toFixed(3);
+    sky.style.visibility = v > 0 ? 'visible' : 'hidden';
+    if (v > 0 && DAWN.want && !rolling) {
+      loadFilm(); rolling = true;
+      var went = film.play();
+      if (went && went.catch) went.catch(function (e) { if (!e || e.name !== 'AbortError') still(); });
+    } else if (v === 0 && rolling) {
+      rolling = false; film.pause();
+      try { film.currentTime = 0; } catch (e) {}
+    }
+  });
   var logoBox = $('.sh-logo'), brand = null, tip = $('.sh-tip'), mountain = $('.sh-mountain'), trend = $('.sh-trend'), star = $('.sh-star'), word = $('.sh-word');
   var B = actor([], 0.6, 0.2, function (v) {
     if (brand) brand.style.clipPath = v >= 1 ? 'none' : 'inset(0 ' + ((1 - ease(v)) * 100).toFixed(1) + '% 0 0)';
   });
   var CLIMB = [[53, 236], [107, 201], [123, 209], [171, 155], [208, 182], [236, 138], [294, 47], [304, 36]];
-  var LOGO = actor([], 1.7, 0.25, function (v) {
-    var up = out(seg(v, 0, 0.4)), run = ease(seg(v, 0.2, 0.74)), pop = seg(v, 0.72, 0.95), name = out(seg(v, 0.6, 1));
-    logoBox.style.transform = v >= 1 ? 'none' : 'perspective(700px) rotateY(' + ((1 - out(v)) * -58).toFixed(1) + 'deg) rotateX(' + ((1 - out(v)) * 16).toFixed(1) + 'deg)';
+  var LOGO = actor([], 3.2, 0.25, function (v) {
+    var up = out(seg(v, 0, 0.3)), run = ease(seg(v, 0.18, 0.72)), pop = seg(v, 0.7, 0.86), name = out(seg(v, 0.7, 0.96));
+    var lit = seg(v, 0.71, 0.9), flash = Math.sin(Math.PI * seg(v, 0.71, 0.93));
+    flare.style.opacity = v >= 1 ? '' : lit.toFixed(3);
+    flare.style.transform = v >= 1 ? 'none' : 'scale(' + (0.3 + 0.7 * out(lit) + 0.35 * flash).toFixed(3) + ')';
+    logoBox.classList.toggle('is-lit', v >= 0.86);
+    logoBox.style.transform = v >= 1 ? 'none' : 'perspective(700px) rotateY(' + ((1 - out(seg(v, 0, 0.45))) * -58).toFixed(1) + 'deg) rotateX(' + ((1 - out(seg(v, 0, 0.45))) * 16).toFixed(1) + 'deg)';
     mountain.style.clipPath = v >= 1 ? 'none' : 'inset(' + ((1 - up) * 100).toFixed(1) + '% 0 0 0)';
     trend.style.clipPath = v >= 1 || run >= 1 ? 'none' : 'inset(-10% ' + (100 - (53 + 251 * run) / 4.2).toFixed(1) + '% -10% 0)';
     trend.style.visibility = v > 0.12 ? '' : 'hidden';          // no stray line end before the climb starts
@@ -111,13 +145,13 @@
     var p0 = CLIMB[i - 1], p1 = CLIMB[i];
     tip.setAttribute('cx', x.toFixed(1));
     tip.setAttribute('cy', lerp(p0[1], p1[1], clamp((x - p0[0]) / (p1[0] - p0[0]))).toFixed(1));
-    tip.setAttribute('r', (17 * seg(v, 0.12, 0.24) * (1 - seg(v, 0.74, 0.84))).toFixed(1));
+    tip.setAttribute('r', (17 * seg(v, 0.14, 0.24) * (1 - seg(v, 0.72, 0.8))).toFixed(1));
   });
   var F = actor(bodies, 0.5, 0.24, function () {});   // the funnel (drawn on canvas)
   var C2 = cardActor(card2, 'two');
   var N = actor(bodies, 0.45, 0.25, function () {});  // the wall of figures
   var C3 = cardActor(card3, 'three');
-  var everyone = titles.concat(caps, bodies, [REST, B, LOGO]);
+  var everyone = titles.concat(caps, bodies, [REST, B, LOGO, DAWN]);
 
   var open = 0;                                        // the gap opening, 0 to 1
   function cast(p) {
@@ -129,11 +163,13 @@
     bodies.forEach(function (a) { a.want = a === b; });
     REST.want = LOGO.want = p >= CTA_AT && C3.v === 0;   // never on top of the card
     B.want = p < CTA_AT;
+    DAWN.want = p >= CTA_AT - 0.012;
+    if (p > NOISE_AT) loadFilm();
   }
   function direct(p, dt, instant) {
     cast(p);
     var busy = false;
-    [titles, caps, bodies, [REST], [B], [LOGO]].forEach(function (slot) {
+    [titles, caps, bodies, [REST], [B], [LOGO], [DAWN]].forEach(function (slot) {
       var free = slot.every(function (a) { return a.want || a.v === 0; });
       slot.forEach(function (a) {
         var to = a.want ? 1 : 0;
@@ -494,6 +530,7 @@
     gw = gap.offsetWidth;
     fill.style.transformOrigin = '50% 50%';
     measure(); buildDots(); buildNoise();
+    if (filmShape) loadFilm();
     if (!born) born = performance.now();
     current = progress(); lastClock = clock();
     direct(current, 0, true);
