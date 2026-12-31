@@ -4,6 +4,7 @@
 .how-mtn-stage picture,.how-mtn-stage img,.how-mtn-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .how-mtn-stage canvas{opacity:0}
 .how-mtn.is-drawn canvas{opacity:1}
+.how-mtn.is-live picture{visibility:hidden}
 .how-mtn.is-live .how-mtn-stage{position:sticky;top:var(--hm-top,0px)}
 @media(max-width:768px){.how-mtn{margin-left:-72px;margin-right:-20px}}
 @media(max-width:700px){.how-mtn-stage{width:min(100%,calc(86vh * .6));width:min(100%,calc(86svh * .6));aspect-ratio:3/5;border-radius:0}}

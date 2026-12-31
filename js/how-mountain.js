@@ -18,29 +18,39 @@
   };
   var LINE = [[53, 236], [107, 201], [123, 209], [171, 155], [208, 182], [236, 138], [294, 47], [304, 36]];
   var STAR = [[304, 4.76], [312.4, 24.92], [334.24, 28.28], [317.44, 41.72], [322.48, 63.56], [304, 51.8], [283.84, 63.56], [288.88, 41.72], [272.08, 28.28], [293.92, 24.92]];
-  var FRAMES = 37, key, set, imgs, near = false, queued = false, top = 0, fontReady = false;
+  var FRAMES = 73, VER = '20261231b', key, set, imgs, near = false, queued = false, top = 0, fontReady = false;
+  var cur = -1, last = 0, seenW = 0, seenH = 0, sprites = {};
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(p, a, b) { return clamp((p - a) / (b - a)); }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
+  function url(k, i) { return 'img/how/' + k + (i < 10 ? '0' : '') + i + '.webp?v=' + VER; }
   function pick() {
     var k = narrow.matches ? 'p' : 'l';
     if (k === key) return;
-    key = k; set = SETS[k]; cv.width = set.w; cv.height = set.h; imgs = [];
+    key = k; set = SETS[k]; cv.width = set.w; cv.height = set.h; imgs = []; sprites = {};
+    stage.style.background = '#94738f url("' + url(k, 0) + '") center / cover no-repeat';
     if (near) load();
   }
   function load() {
-    var mine = imgs, k = key;
+    var mine = imgs, k = key, order = [], seen = {}, step, i;
     if (mine.length) return;
-    for (var i = 0; i < FRAMES; i++) {
-      var im = new Image();
-      im.onload = schedule;
-      im.src = 'img/how/' + k + (i < 10 ? '0' : '') + i + '.webp?v=20261231';
-      mine.push(im);
+    mine.length = FRAMES;
+    for (step = 8; step >= 1; step = step >> 1) {          // a rough set first, then fill the gaps
+      for (i = 0; i < FRAMES; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
     }
+    order.forEach(function (n) {
+      var im = new Image();
+      im.onload = function () {
+        var done = function () { im.ok = true; schedule(); };
+        if (im.decode) im.decode().then(done, done); else done();   // decode before it is needed, not mid-scroll
+      };
+      im.src = url(k, n);
+      mine[n] = im;
+    });
   }
-  function ready(im) { return im && im.complete && im.naturalWidth > 0; }
+  function ready(im) { return im && im.ok; }
   function nearest(i) {
     for (var d = 0; d < FRAMES; d++) {
       if (ready(imgs[i - d])) return imgs[i - d];
@@ -50,24 +60,50 @@
   }
   function measure() {
     pick();
-    var h = stage.offsetHeight, vh = window.innerHeight;
+    var h = stage.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    // phone toolbars slide in and out while scrolling; re-laying out then makes the picture jump
+    if (vw === seenW && Math.abs(vh - seenH) < seenH * 0.2) return;
+    seenW = vw; seenH = vh;
     top = Math.max(0, Math.round((vh - h) / 2));
     fig.style.setProperty('--hm-top', top + 'px');
     fig.style.height = Math.round(h + vh * 2) + 'px';
+    cur = -1;
     schedule();
   }
   function font(weight, size) { ctx.font = weight + ' ' + size + 'px "Instrument Sans", system-ui, sans-serif'; }
-  function glowText(s, x, y, size, alpha) {
-    if (alpha <= 0) return;
-    ctx.save(); ctx.globalAlpha = alpha; font(700, size);
-    ctx.shadowColor = 'rgba(30,18,50,.8)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 3; ctx.fillStyle = '#f8faf9';
-    ctx.fillText(s, x, y); ctx.restore();
+  function sprite(name, w, h, paint) {
+    var c = sprites[name];
+    if (!c) {
+      c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d'), keep = ctx;
+      ctx = g; g.textAlign = 'center'; g.textBaseline = 'middle'; paint(); ctx = keep;
+      sprites[name] = c;
+    }
+    return c;
   }
-  function label(l, a) {
-    if (a <= 0) return;
-    var names = l[0], qs = l[1], x = l[2], y = l[3] + (1 - a) * 16, ex = l[4], ey = l[5];
+  function headline(name, lines, alpha) {
+    if (alpha <= 0.001) return;
+    var c = sprite(name, set.w, lines[lines.length - 1][1] + set.size, function () {
+      font(700, set.size); ctx.shadowColor = 'rgba(30,18,50,.8)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 3; ctx.fillStyle = '#f8faf9';
+      lines.forEach(function (l) { ctx.fillText(l[0], set.w / 2, l[1]); });
+    });
+    ctx.globalAlpha = alpha; ctx.drawImage(c, 0, 0); ctx.globalAlpha = 1;
+  }
+  function note() {
+    var c = sprite('note', set.w, 60, function () {
+      font(500, set.note); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(20,12,30,.9)'; ctx.shadowBlur = 8;
+      ctx.fillText('Illustration only. Layer size is not weight.', set.w / 2, 30);
+    });
+    ctx.drawImage(c, 0, set.h - 60);
+  }
+  function label(i, a) {
+    if (a <= 0.001) return;
+    var c = sprite('label' + i, set.w, set.h, function () { paintLabel(set.labels[i]); });
+    ctx.globalAlpha = a; ctx.drawImage(c, 0, Math.round((1 - a) * 16)); ctx.globalAlpha = 1;
+  }
+  function paintLabel(l) {
+    var names = l[0], qs = l[1], x = l[2], y = l[3], ex = l[4], ey = l[5];
     var nh = set.name * 1.15, qh = set.q * 1.2, w = 0, i;
-    ctx.save(); ctx.globalAlpha = a;
     font(700, set.name); for (i = 0; i < names.length; i++) w = Math.max(w, ctx.measureText(names[i]).width);
     font(500, set.q); for (i = 0; i < qs.length; i++) w = Math.max(w, ctx.measureText(qs[i]).width);
     w += 28;
@@ -87,7 +123,6 @@
     for (i = 0; i < names.length; i++) { ctx.fillText(names[i], cx, cy + nh / 2); cy += nh; }
     ctx.fillStyle = '#7de0b6'; font(500, set.q);
     for (i = 0; i < qs.length; i++) { ctx.fillText(qs[i], cx, cy + qh / 2); cy += qh; }
-    ctx.restore();
   }
   function logo(prog, star) {
     if (prog <= 0 && star <= 0) return;
@@ -123,25 +158,28 @@
     }
     ctx.restore();
   }
-  function draw() {
+  function draw(now) {
     queued = false;
-    if (!near) return;
+    if (!near) { cur = -1; return; }
     var r = fig.getBoundingClientRect();
-    var p = clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight));
-    var open = seg(p, 0.08, 0.34) - seg(p, 0.64, 0.78);
+    var want = clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight));
+    var dt = Math.min(64, last ? now - last : 16);
+    last = now;
+    cur = cur < 0 ? want : cur + (want - cur) * (1 - Math.exp(-dt / 110));   // glide instead of stepping
+    if (Math.abs(want - cur) < 0.0008) { cur = want; last = 0; } else schedule();
+    var p = cur;
+    var open = seg(p, 0.08, 0.34) - seg(p, 0.66, 0.78);
     var im = nearest(Math.round(clamp(open) * (FRAMES - 1)));
     if (!im) return;
     ctx.drawImage(im, 0, 0, set.w, set.h);
     fig.classList.add('is-drawn');
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var end = ease(seg(p, 0.88, 0.95)), i;
-    for (i = 0; i < set.head.length; i++) glowText(set.head[i][0], set.w / 2, set.head[i][1], set.size, 1 - end);
-    glowText(set.end[0], set.w / 2, set.end[1], set.size, end);
-    var fade = 1 - seg(p, 0.62, 0.66);
-    for (i = 0; i < 4; i++) label(set.labels[i], seg(p, 0.32 + 0.055 * i, 0.36 + 0.055 * i) * fade);
-    logo(ease(seg(p, 0.79, 0.90)), ease(seg(p, 0.89, 0.95)));
-    ctx.save(); font(500, set.note); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(20,12,30,.9)'; ctx.shadowBlur = 8;
-    ctx.fillText('Illustration only. Layer size is not weight.', set.w / 2, set.h - 30); ctx.restore();
+    var lines = set.head.slice(), i;
+    headline('head', lines, 1 - seg(p, 0.83, 0.88));       // the first headline is gone ...
+    headline('end', [set.end], seg(p, 0.89, 0.94));        // ... before the second appears
+    var fade = 1 - seg(p, 0.60, 0.65);                     // names leave before the layers move again
+    for (i = 0; i < 4; i++) label(i, seg(p, 0.345 + 0.045 * i, 0.39 + 0.045 * i) * fade);
+    logo(ease(seg(p, 0.79, 0.89)), ease(seg(p, 0.88, 0.94)));
+    note();
   }
   function schedule() { if (!queued) { queued = true; window.requestAnimationFrame(draw); } }
 
@@ -150,7 +188,7 @@
   measure();
   new IntersectionObserver(function (entries) {
     near = entries[0].isIntersecting;
-    if (near) { load(); if (!fontReady && document.fonts) { fontReady = true; Promise.all([document.fonts.load('700 40px "Instrument Sans"'), document.fonts.load('500 24px "Instrument Sans"')]).then(schedule, schedule); } schedule(); }
+    if (near) { load(); if (!fontReady && document.fonts) { fontReady = true; var redraw = function () { sprites = {}; schedule(); }; Promise.all([document.fonts.load('700 40px "Instrument Sans"'), document.fonts.load('500 24px "Instrument Sans"')]).then(redraw, redraw); } schedule(); }
   }, { rootMargin: '1200px 0px' }).observe(fig);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', measure);
