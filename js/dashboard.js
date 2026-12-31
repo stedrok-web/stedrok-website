@@ -1587,7 +1587,12 @@ function tidyStoredNote(text, stock, company) {
   const below = Number(stock?.discount_pct) > 0;
   const seen = new Set();
   let newsMissing = false;
-  const body = String(text || '').split(/\n\s*\n+/).map(paragraph => noteSentences(paragraph).filter(sentence => {
+  // The row does not always carry an industry, so it is read from the note's own "operates in X within the Y sector".
+  const placed = String(text || '').match(/operates in (.+?) within the (.+?) sector/i);
+  const industry = String(stock?.industry || placed?.[1] || '');
+  const sector = String(placed?.[2] || stock?.sector || '');
+  const body = String(text || '').split(/\n\s*\n+/).map(paragraph => noteSentences(withoutAllClear(paragraph)).filter(sentence => {
+    if (!sectorFits(sentence, sector, industry)) return false;
     if (NO_NEWS_LINE.test(sentence)) { newsMissing = true; return false; }
     if (EMPTY_LINE.test(sentence) || !claimFits(sentence, stock)) return false;
     if (VALUATION_LEAD.test(sentence) && VALUATION_CLASH.test(sentence)) return false;
@@ -1599,20 +1604,55 @@ function tidyStoredNote(text, stock, company) {
   }).join(' ')
     .replace(/,? (and serves|serving) demand pathways across [^.]*(?=\.)/gi, '')).filter(Boolean).join('\n\n');
   const cased = capitalised && capitalised !== name ? body.split(capitalised).join(name) : body;
-  return { text: plainWording(cased), newsMissing };
+  return { text: withoutFiller(withoutStrayName(plainWording(cased), name)), newsMissing };
 }
-// A headline scan cannot give a company the all-clear, so "no fraud found" claims are not shown. Any fact in the same sentence stays.
-const ALL_CLEAR = /\bno (?:evidence|unresolved|severe|major|material|unusual|significant)\b[^.]*\b(?:fraud|bankruptcy|risks?|sanctions?|probes?|judg(?:e)?ments?)\b/i;
+// A headline scan cannot give a company the all-clear, so any "no such risk" claim is not shown, however it is worded. Other facts in the sentence stay.
+const RISK_WORDS = '(?:fraud|bankruptcy|insolvency|distress|lawsuits?|litigation|legal (?:judg(?:e)?ments?|actions?|issues?|problems?|concerns?)|judg(?:e)?ments?|sanctions?|probes?|investigations?|risks?|red flags?|concerns?|collapses?|wrongdoing|adverse (?:news|developments?|events?))';
+// The words between the denial and the risk may not start a new thought, or name something else that was denied.
+const SAME_THOUGHT = '(?:(?!\\b(?:despite|but|although|though|while|after|as|because|comment|date|ruling|decision|hearing|update|settlement|timeline|resolution|response)\\b)[^.;])*?';
+const ALL_CLEAR = new RegExp(`\\b(?:no|none|nothing|without|free (?:of|from)|absence of|lack of|(?:not|n['\u2019]t) (?:\\w+ )?(?:indicat|show|suggest|reveal|signal|mention|identif|detect|find|found|point|report|includ|contain)\\w*)\\b${SAME_THOUGHT}\\b${RISK_WORDS}\\b|\\b${RISK_WORDS}\\b[^.;]*?\\b(?:not|never) (?:been )?(?:identified|found|detected|reported|observed|flagged|seen)\\b`, 'i');
 function withoutAllClear(text) {
   return noteSentences(text).map(sentence => {
     const mentions = sentence.match(/^Mentions of (.+?) do not constitute\b/i);
     if (mentions) return `Recent headlines mention ${mentions[1]}.`;
     if (/\bdo(?:es)? not (?:constitute|indicate|suggest|represent)\b[^.]*\b(?:risks?|distress|collapse|fraud)\b/i.test(sentence)) return '';
-    const calm = sentence.replace(/,? without (?:indicating|any sign of|signs of) [^.]*\b(?:distress|risks?|fraud)\b[^.]*(?=\.)/i, '');
-    if (!ALL_CLEAR.test(calm)) return calm;
-    const kept = calm.replace(/,? (?:but|with|and|though|while)(?: there (?:is|are))? no (?:evidence|unresolved|severe|major|material|unusual|significant)\b.*$/i, '');
-    return kept !== calm && !ALL_CLEAR.test(kept) ? `${kept}.` : '';
+    if (!ALL_CLEAR.test(sentence)) return sentence;
+    // A fact after "but" or "however" is kept on its own.
+    const clauses = sentence.replace(/[.!?]+$/, '').split(/[,;]\s*(?:but|although|though|however)[,\s]+/i);
+    if (clauses.length > 1) {
+      const facts = clauses.filter(clause => !ALL_CLEAR.test(clause)).join(', but ').trim();
+      if (facts.split(/\s+/).length >= 5) return `${facts.charAt(0).toUpperCase()}${facts.slice(1)}.`;
+      return '';
+    }
+    // "... volatility, with no signs of fraud" keeps the part before the denial.
+    const kept = sentence.replace(/,?\s+(?:(?:but|with|and|though|while)\s+(?:there (?:is|are|was|were)\s+|showing\s+)?(?:no|without|nothing)|without|showing no)\b.*$/i, '').replace(/[,;\s]+$/, '');
+    return kept !== sentence && !ALL_CLEAR.test(kept) && kept.split(/\s+/).length >= 5 ? `${kept}.` : '';
   }).filter(Boolean).join(' ');
+}
+// Generic sector sentences: each set of words is only shown for the sector it was written for.
+const SECTOR_WORDS = [
+  [/brand strength and demand resilience|pricing power discipline|inventory discipline and channel quality/i, (sector, industry) => /^Consumer/i.test(sector) && !/Education/i.test(industry)],
+  [/order quality and cycle-aware|backlog quality and margin conversion|free cash flow discipline and cost control/i, sector => /^Industrials$/i.test(sector)],
+  [/credit quality and capital allocation|book value stewardship|funding resilience and portfolio quality/i, (sector, industry) => /^Financial/i.test(sector) && !/Insurance Brokers/i.test(industry)],
+  [/platform adoption and product cycle|recurring revenue durability|customer retention quality and product momentum/i, sector => /^(Technology|Communication Services)$/i.test(sector)],
+  [/pipeline execution|commercial adoption quality|regulatory execution/i, sector => /^Healthcare$/i.test(sector)],
+  [/commodity cycle|operating leverage and cash conversion/i, sector => /^Energy$/i.test(sector)],
+];
+const SECTOR_SENTENCE = /^(In this sector,|The sector backdrop is|Long-term outcomes in this industry)/i;
+function sectorFits(sentence, sector, industry) {
+  return !SECTOR_SENTENCE.test(sentence) || !sector || SECTOR_WORDS.every(([words, fits]) => !words.test(sentence) || fits(sector, industry));
+}
+// One generic sector sentence is enough, and a summary of the scores is not said a second time.
+function withoutFiller(text) {
+  const scoresSummed = /Across the framework, value signal is/i.test(text);
+  let sectorShown = false;
+  return String(text || '').split('\n\n').map(paragraph => noteSentences(paragraph).filter(sentence => {
+    if (scoresSummed && /^(Discounted valuation remains in place while|The setup continues to show discounted valuation|The model keeps discounted valuation)/i.test(sentence)) return false;
+    if (!SECTOR_SENTENCE.test(sentence)) return true;
+    if (sectorShown) return false;
+    sectorShown = true;
+    return true;
+  }).join(' ')).filter(Boolean).join('\n\n');
 }
 // Stock sentences that praise the business whatever its scores say, or name the same watchpoint for every company.
 const BLANKET_PRAISE = /^(Conviction across the fundamentals|Cross-checks confirm|The (overall assessment|fundamental picture) supports|Headline-driven moves rarely|Near-term volatility may create noise|Temporary dislocations happen|Market sentiment shifts are normal|Daily price swings are secondary)/i;
@@ -1628,6 +1668,13 @@ function claimFits(sentence, stock) {
   if (/Insurance Brokers/i.test(industry) && /credit quality and capital allocation|funding resilience/i.test(sentence)) return false;
   return true;
 }
+// Stored notes can leave the company's name on its own in front of the next sentence: "Acme Ltd. The company operates".
+function withoutStrayName(text, company) {
+  const names = [company, company && company.charAt(0).toUpperCase() + company.slice(1)].filter(Boolean)
+    .map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!names.length) return text;
+  return text.replace(new RegExp(`(^|[.!?]\\s+)(?:${names.join('|')})\\s+(?=The (?:company|business)\\b)`, 'g'), '$1');
+}
 // One wording for the discount, whatever its size: the percentage is already shown above the note.
 function plainWording(text) {
   return text
@@ -1639,6 +1686,7 @@ function plainWording(text) {
     .replace(/looks deeply discounted and priced for imperfection/gi, 'looks discounted')
     .replace(/deep-discount valuation/g, 'discounted valuation').replace(/Deep-discount valuation/g, 'Discounted valuation')
     .replace(/cash runway discipline/gi, 'cash generation')
+    .replace(/\btiming is (?:a )?((?:[a-z]+ )?[a-z]+) pullback\b/gi, 'timing is $1 after a pullback')
     .replace(/((?:execution|consistency|resilience|quality|discipline)) remains central, and investors/g, '$1 remain central, and investors')
     .replace(/\bSingapore, Singapore\b/g, 'Singapore');
 }
@@ -1902,7 +1950,7 @@ function renderTickerInsight(summary, stock) {
   // A row that needs checking shows its figures and warning, not the stored story.
   const notShown = ['above', 'missing'].includes(stock?.valuation_status);
   if (headlineEl) {
-    headlineEl.textContent = notShown || TRADE_PROMPT.test(summary?.headline || '') ? '' : String(summary?.headline || '').trim().replace(/\bfair value\b/gi, 'estimated value');
+    headlineEl.textContent = notShown || TRADE_PROMPT.test(summary?.headline || '') || ALL_CLEAR.test(summary?.headline || '') ? '' : String(summary?.headline || '').trim().replace(/\bfair value\b/gi, 'estimated value');
     headlineEl.style.display = headlineEl.textContent ? 'block' : 'none';
   }
 
@@ -1940,7 +1988,7 @@ function renderTickerInsight(summary, stock) {
     for (const _tp of _templatePhrases) {
       guidanceText = guidanceText.replace(_tp, '').trim();
     }
-    guidanceText = withoutRepeats(tidyStoredNote(withoutAllClear(guidanceText), stock, company).text, summaryTextFull);
+    guidanceText = withoutRepeats(tidyStoredNote(guidanceText, stock, company).text, summaryTextFull);
     // With no headline and nothing left for the Outlook, say plainly that the note has no news in it.
     if (summaryEl && note.text && !isPreview && !newsLine && !guidanceText && !summaryTextFull.includes('does not cover company news')) {
       summaryEl.textContent = `${summaryTextFull}\n\nThis note does not cover company news.`;
@@ -1953,6 +2001,8 @@ function renderTickerInsight(summary, stock) {
     const guidanceParts = [];
     if (shouldShowGuidance) {
       guidanceParts.push(guidanceText);
+      // A quiet set of headlines is not proof that nothing is wrong.
+      if (currentLaneMode === 'hybrid') guidanceParts.push('This news check can miss items, including lawsuits.');
     }
     if (isPreview) {
       guidanceParts.push('This access tier includes an abbreviated company note. Pro includes the full research note.');
