@@ -31,11 +31,14 @@ Stedrok is an independent value stock research platform that screens undervalued
 - [What Is the Graham Number?](https://stedrok.org/what-is-the-graham-number.html)
 - [What Is a Good ROIC?](https://stedrok.org/what-is-a-good-roic.html)
 - [Value Investing for Beginners](https://stedrok.org/value-investing-for-beginners.html)
-- How to Pick Stocks: A Checklist for Long-Term Investors: https://stedrok.org/how-to-pick-stocks.html
+- [How to Pick Stocks: A Checklist for Long-Term Investors](https://stedrok.org/how-to-pick-stocks.html)
 - [Stocks Trading Below Intrinsic Value, dated sample from 17 November 2026](https://stedrok.org/lists/stocks-below-intrinsic-value.html)
 - [Stocks Below Their Graham Number, dated sample from 17 November 2026](https://stedrok.org/lists/stocks-below-graham-number.html)
 - [How to Find Undervalued Stocks](https://stedrok.org/how-to-find-undervalued-stocks.html)
-- Value Traps: 9 Warning Signs: https://stedrok.org/value-trap-warning-signs.html
+- [Value Traps: 9 Warning Signs](https://stedrok.org/value-trap-warning-signs.html)
+- [Stedrok vs Simply Wall St](https://stedrok.org/compare/simply-wall-st-alternative.html)
+- [Stedrok vs Alpha Spread](https://stedrok.org/compare/alpha-spread-alternative.html)
+- [Finviz Alternative for Value Investors](https://stedrok.org/compare/finviz-alternative-for-value-investors.html)
 - [Free Cash Flow Yield Explained](https://stedrok.org/free-cash-flow-yield.html)
 
 ## Sector Research Pages
