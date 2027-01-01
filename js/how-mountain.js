@@ -9,10 +9,10 @@
   cv.setAttribute('aria-hidden', 'true');
   var narrow = window.matchMedia('(max-width: 700px)');
   var SETS = {
-    p: { w: 720, h: 1200, corners: [[98.8, 441.5], [625.1, 441.8], [82.3, 791.9], [641.7, 791.9]], head: [['Four Checks.', 100], ['One Mountain.', 168]], end: ['One Shortlist.', 120], size: 58, name: 36, q: 27, note: 24,
+    p: { w: 720, h: 1200, corners: [[98.8, 441.5], [625.1, 441.8], [82.3, 791.9], [641.7, 791.9]], head: [['Four Checks.', 100], ['One Mountain.', 168]], end: ['One Shortlist.', 120], size: 58, name: 32, q: 24, note: 24, padW: 24, padH: 16, round: 12,
       labels: [[['Value'], ['Is it cheap?'], 108, 430, 283, 447], [['Quality'], ['Is it good?'], 612, 540, 498, 556],
-        [['Resilience'], ['Can it cope?'], 104, 650, 196, 668], [['Price', 'Context'], ['Where is', 'the price?'], 626, 735, 560, 780]] },
-    l: { w: 1280, h: 720, corners: [[380.7, 254.9], [903.1, 255.2], [360.7, 605.6], [923.4, 605.6]], head: [['Four Checks. One Mountain.', 70]], end: ['One Shortlist.', 90], size: 52, name: 32, q: 24, note: 21,
+        [['Resilience'], ['Can it cope?'], 93, 650, 196, 668], [['Price', 'Context'], ['Where is', 'the price?'], 642, 735, 546, 780]] },
+    l: { w: 1280, h: 720, corners: [[380.7, 254.9], [903.1, 255.2], [360.7, 605.6], [923.4, 605.6]], head: [['Four Checks. One Mountain.', 70]], end: ['One Shortlist.', 90], size: 52, name: 32, q: 24, note: 21, padW: 28, padH: 18, round: 14,
       labels: [[['Value'], ['Is it cheap?'], 420, 215, 578, 222], [['Quality'], ['Is it good?'], 884, 322, 768, 334],
         [['Resilience'], ['Can it cope?'], 318, 440, 458, 448], [['Price Context'], ['Where is the price?'], 1024, 556, 876, 566]] }
   };
@@ -106,8 +106,8 @@
     var nh = set.name * 1.15, qh = set.q * 1.2, w = 0, i;
     font(700, set.name); for (i = 0; i < names.length; i++) w = Math.max(w, ctx.measureText(names[i]).width);
     font(500, set.q); for (i = 0; i < qs.length; i++) w = Math.max(w, ctx.measureText(qs[i]).width);
-    w += 28;
-    var h = names.length * nh + qs.length * qh + 18, bx = Math.max(6, Math.min(set.w - w - 6, x - w / 2)), by = y - h / 2;
+    w += set.padW;
+    var h = names.length * nh + qs.length * qh + set.padH, bx = Math.max(6, Math.min(set.w - w - 6, x - w / 2)), by = y - h / 2;
     var sx = ex > x ? bx + w : bx, sy = y;
     if (names.length > 1) { sx = bx; sy = y + 20; }
     ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
@@ -115,10 +115,10 @@
     ctx.fillStyle = '#7de0b6'; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(17,14,34,.86)'; ctx.strokeStyle = 'rgba(125,224,182,.6)';
     ctx.beginPath();
-    var r = 14;
+    var r = set.round;
     ctx.moveTo(bx + r, by); ctx.arcTo(bx + w, by, bx + w, by + h, r); ctx.arcTo(bx + w, by + h, bx, by + h, r);
     ctx.arcTo(bx, by + h, bx, by, r); ctx.arcTo(bx, by, bx + w, by, r); ctx.closePath(); ctx.fill(); ctx.stroke();
-    var cx = bx + w / 2, cy = by + 9;
+    var cx = bx + w / 2, cy = by + set.padH / 2;
     ctx.fillStyle = '#f8faf9'; font(700, set.name);
     for (i = 0; i < names.length; i++) { ctx.fillText(names[i], cx, cy + nh / 2); cy += nh; }
     ctx.fillStyle = '#7de0b6'; font(500, set.q);
