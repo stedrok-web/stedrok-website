@@ -5,7 +5,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 ## What Stedrok Does
 - Screens global stocks for undervalued opportunities using fundamental analysis
 - Ranks value stocks by four pillars: Value Score, Quality Score, Risk Score, and Price Context (Dip) Score
-- Computes intrinsic value (fair value) as the median of five methods: PE-based, PB-based, PEG-based, analyst consensus target and a 52-week range anchor
+- Computes intrinsic value (fair value) as the median of up to five methods, depending on the data available: PE-based, PB-based, PEG-based, analyst consensus target and a 52-week range anchor
 - Applies 11+ hard gates including margin of safety, Altman Z-score, sector-aware PE/PB limits, and earnings quality
 - Provides two independent screening views: Core (deterministic) and AI Hybrid (beta: a separate list checked by AI against current data and news)
 - Updated each weekday
@@ -36,6 +36,7 @@ Stedrok is an independent value stock research platform that screens undervalued
 - [Stocks Below Their Graham Number, dated sample from 17 November 2026](https://stedrok.org/lists/stocks-below-graham-number.html)
 - [How to Find Undervalued Stocks](https://stedrok.org/how-to-find-undervalued-stocks.html)
 - [Value Traps: 9 Warning Signs](https://stedrok.org/value-trap-warning-signs.html)
+- [Value Trap Game: Real Discount, Or A Trap?](https://stedrok.org/value-trap-game.html)
 - [Stedrok vs Simply Wall St](https://stedrok.org/compare/simply-wall-st-alternative.html)
 - [Stedrok vs Alpha Spread](https://stedrok.org/compare/alpha-spread-alternative.html)
 - [Finviz Alternative for Value Investors](https://stedrok.org/compare/finviz-alternative-for-value-investors.html)
