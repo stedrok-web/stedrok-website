@@ -1,52 +1,42 @@
-/* The story clip: loads only when seen, silent, loops, can be paused. Still picture if motion or data saving is on. */
+/* Plays the real film in place. It loads (about 4 MB) only after a tap, and pauses when scrolled out of view.
+   Without this script the button is a plain link to the film. */
 (function(){
   var box=document.querySelector('.how-story-frame');
   if(!box) return;
-  var video=box.querySelector('video'), button=box.querySelector('.how-story-toggle');
-  var phone=window.matchMedia('(max-width: 700px)');
-  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var saver=!!(navigator.connection&&navigator.connection.saveData);
-  var wanted=!calm.matches&&!saver, seen=false, shape='';
+  var button=box.querySelector('.how-story-play'), frame=null, held=false;
 
-  function label(){
-    var on=!video.paused;
-    button.classList.toggle('is-playing',on);
-    button.setAttribute('aria-label',on?'Pause the animation':'Play the animation');
+  function film(){ try{ return frame.contentDocument; }catch(e){ return null; } }
+  function on(){
+    box.classList.remove('is-loading');
+    box.classList.add('is-on');
+    frame.focus({preventScroll:true});
   }
-  function load(){
-    var next=phone.matches?'port':'land';
-    if(next===shape) return;
-    shape=next;
-    box.classList.remove('is-playing','is-paused');
-    video.src='img/how/story-'+next+'.mp4?v=20270101';
-  }
-  function play(){
-    load();
-    var p=video.play();
-    if(p&&p.catch) p.catch(function(){ label(); if(video.readyState<2) video.preload='auto'; });
-  }
-  function update(){
-    if(wanted&&seen&&!document.hidden) play(); else video.pause();
-  }
-  video.muted=true;
-  video.addEventListener('playing',function(){ box.classList.add('is-playing'); box.classList.remove('is-paused'); label(); });
-  video.addEventListener('pause',function(){ if(box.classList.contains('is-playing')) box.classList.add('is-paused'); label(); });
-  /* Safari can refuse play() before the clip has loaded: try once more when it is ready. */
-  video.addEventListener('canplay',function(){ if(wanted&&seen&&!document.hidden&&video.paused) play(); });
-  button.addEventListener('click',function(){
-    wanted=video.paused; seen=true;
-    if(wanted) play(); else video.pause();
+  button.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+    e.preventDefault();
+    if(frame) return;
+    box.classList.add('is-loading');
+    button.textContent='Loading\u2026';
+    frame=document.createElement('iframe');
+    frame.title='Stedrok film and Value Trap Game';
+    frame.addEventListener('load',function(){
+      var d=film(), go=d&&d.getElementById('bFilm'), tries=0;
+      if(!go){ on(); return; }
+      go.click();
+      (function ready(){
+        if(d.documentElement.classList.contains('ready')||++tries>80) on(); else setTimeout(ready,100);
+      })();
+    });
+    frame.src=button.getAttribute('href');
+    box.appendChild(frame);
   });
-  function reshape(){ if(!shape) return; shape=''; video.removeAttribute('src'); video.load(); box.classList.remove('is-playing','is-paused'); label(); update(); }
-  if(phone.addEventListener) phone.addEventListener('change',reshape); else if(phone.addListener) phone.addListener(reshape);
-  function calmed(){ if(calm.matches){ wanted=false; update(); } }
-  if(calm.addEventListener) calm.addEventListener('change',calmed);
-  document.addEventListener('visibilitychange',update);
-  button.hidden=false;
-  label();
-  function watch(){
-    if(!('IntersectionObserver' in window)){ seen=true; update(); return; }
-    new IntersectionObserver(function(e){ seen=e[e.length-1].intersectionRatio>=.25; update(); },{threshold:[0,.25]}).observe(box);
+  /* out of view: pause the film; back in view: carry on, unless the visitor paused it */
+  function see(inView){
+    var d=frame&&film(), b=d&&d.getElementById('bPause');
+    if(!b||b.hidden) return;
+    var paused=b.getAttribute('aria-pressed')==='true';
+    if(!inView&&!paused){ b.click(); held=true; }
+    else if(inView&&held){ if(paused) b.click(); held=false; }
   }
-  if(document.readyState==='complete') watch(); else window.addEventListener('load',watch);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ see(e[e.length-1].intersectionRatio>=.2); },{threshold:[0,.2]}).observe(box);
 })();
